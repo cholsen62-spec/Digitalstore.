@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DigitalStore : eBooks et applications pour apprendre et développer tes projets.">
+  <title>DigitalStore – Boutique numérique</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DigitalStore – Boutique numérique">
+  <meta property="og:description" content="eBooks et applications pour apprendre et développer tes projets.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE + MENU ===== -->
+  <header class="entete">
+    <nav class="menu conteneur" aria-label="Navigation principale">
+      <a href="#accueil" class="logo">Digital<span>Store</span></a>
+
+      <button type="button" class="burger" id="burger"
+              aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens-menu">☰</button>
+
+      <ul class="liens" id="liens-menu">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#boutique">Boutique</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="actions">
+        <button type="button" id="bouton-theme" class="bouton-icone" aria-label="Activer le mode sombre">🌙</button>
+        <a href="#panier" class="bouton-panier">🛒 Panier <span id="nombre-panier">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section class="hero" id="accueil">
+      <div class="conteneur hero-grille">
+        <div class="hero-texte">
+          <h1>Le numérique à portée de main</h1>
+          <p>DigitalStore réunit des eBooks et des applications pour apprendre, progresser et lancer tes projets.</p>
+          <a href="#boutique" class="bouton bouton-clair">Découvrir la boutique</a>
+        </div>
+
+        <div class="visuel" aria-hidden="true">
+          <div class="mini"><span>📘</span><b>eBooks</b><small>Apprendre</small></div>
+          <div class="mini"><span>🧮</span><b>Applications</b><small>Organiser</small></div>
+          <div class="mini"><span>📈</span><b>Business</b><small>Entreprendre</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOUTIQUE ===== -->
+    <section class="section conteneur" id="boutique">
+      <h2>La boutique</h2>
+
+      <div class="outils">
+        <label class="recherche">
+          <span class="invisible">Rechercher un produit</span>
+          <input type="search" id="recherche-produit" placeholder="🔎 Rechercher un produit…" autocomplete="off">
+        </label>
+
+        <label class="tri">
+          <span class="invisible">Trier les produits</span>
+          <select id="tri-produits">
+            <option value="defaut">Trier : par défaut</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+          </select>
+        </label>
+
+        <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" class="filtre actif" data-filtre="tous">Tous</button>
+          <button type="button" class="filtre" data-filtre="business">Business</button>
+          <button type="button" class="filtre" data-filtre="informatique">Informatique</button>
+          <button type="button" class="filtre" data-filtre="applications">Applications</button>
+          <button type="button" class="filtre" data-filtre="favoris">★ Favoris</button>
+        </div>
+      </div>
+
+      <div class="catalogue" id="catalogue"></div>
+      <p class="message-vide" id="aucun-resultat" hidden>Aucun produit ne correspond. Essaie un autre mot ou un autre filtre.</p>
+    </section>
+
+    <!-- ===== PANIER ===== -->
+    <section class="section conteneur" id="panier">
+      <h2>Mon panier</h2>
+
+      <div class="panier-boite">
+        <div id="liste-panier"></div>
+
+        <div class="panier-total">
+          <span>Total</span>
+          <strong id="total-panier">0 €</strong>
+        </div>
+
+        <div id="zone-paypal" hidden>
+          <p class="message-commande">Paiement sécurisé avec PayPal :</p>
+          <div id="paypal-boutons"></div>
+        </div>
+
+        <div class="panier-boutons">
+          
+          <button type="button" class="bouton bouton-contour" id="bouton-vider">Vider le panier</button>
+        </div>
+        <p class="message-commande" id="message-commande" role="status"></p>
+        <div class="telechargements" id="telechargements" role="status"></div>
+      </div>
+    </section>
+
+    <section class="section conteneur page-legale" aria-label="Informations légales">
+    <h2 id="legal">Informations légales</h2>
+    <p>Modèles à compléter. Les passages en jaune sont à remplacer par tes vraies informations et à adapter aux lois de ton pays. Fais relire ces textes par un professionnel du droit avant de vendre.</p>
+
+    <section id="mentions">
+      <h2>Mentions légales</h2>
+      <p><strong>Éditeur du site :</strong> <span class="a-completer">ton nom ou celui de ta structure</span></p>
+      <p><strong>Contact :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
+      <p><strong>Adresse :</strong> <span class="a-completer">adresse postale, si la loi de ton pays l'exige</span></p>
+      <p><strong>Hébergeur :</strong> <span class="a-completer">GitHub Pages (GitHub, Inc.) ou ton hébergeur</span></p>
+    </section>
+
+    <section id="cgv">
+      <h2>Conditions de vente</h2>
+      <p><strong>Produits :</strong> eBooks et applications numériques, livrés par lien de téléchargement après paiement.</p>
+      <p><strong>Prix :</strong> affichés en euros, toutes taxes comprises <span class="a-completer">(à vérifier selon ta situation)</span>.</p>
+      <p><strong>Paiement :</strong> par PayPal. DigitalStore ne voit ni ne stocke tes données bancaires.</p>
+      <p><strong>Droit de rétractation :</strong> <span class="a-completer">précise la règle applicable aux contenus numériques dans ton pays</span>.</p>
+      <p><strong>Problème avec une commande :</strong> écris à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
+    </section>
+
+    <section id="confidentialite">
+      <h2>Confidentialité</h2>
+      <p>Ce site enregistre dans ton navigateur ton panier, tes favoris et ton choix de thème (clair ou sombre). Ces données restent sur ton appareil et ne sont pas envoyées à DigitalStore.</p>
+      <p>Le paiement est traité par PayPal, selon sa propre politique de confidentialité.</p>
+      <p>Pour toute question sur tes données : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
+    </section>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied" id="contact">
+    <div class="conteneur pied-grille">
+      <div>
+        <p class="logo">Digital<span>Store</span></p>
+        <p>Ta boutique d'eBooks et d'applications pour apprendre et créer.</p>
+      </div>
+      <div>
+        <h3>Liens utiles</h3>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#boutique">Boutique</a></li>
+          <li><a href="#panier">Panier</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#cgv">Conditions de vente</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
+        <!-- Remplace chaque # par le vrai lien de ton compte -->
+        <p class="reseaux">
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </p>
+      </div>
+    </div>
+    <p class="copyright">© <span id="annee">2026</span> DigitalStore – Tous droits réservés.</p>
+  </footer>
+
+  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails du produit">
+    <form method="dialog"><button class="fermer" aria-label="Fermer">✕</button></form>
+    <div id="details-contenu"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
