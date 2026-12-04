@@ -1,310 +1,312 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TCO Digital Hub / TCO Studio par TCHIBINDA CHRISLAIN OLSEN (T.C.O) : eBooks illustrés, livres, logiciels et locations.">
-  <meta name="keywords" content="TCO Digital Hub, TCO Studio, TCHIBINDA CHRISLAIN OLSEN, eBooks, livres, logiciels, applications, locations, Kigali">
-  <meta name="author" content="TCHIBINDA CHRISLAIN OLSEN (T.C.O)">
-  <meta name="theme-color" content="#091e42">
-  <title>TCO Digital Hub / TCO Studio – eBooks, Livres, Logiciels & Locations</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23091e42'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-size='44' fill='%23ffffff' font-family='sans-serif' font-weight='bold'>TCO</text></svg>">
-  <link rel="manifest" href="manifest.json">
+/* =====================================
+   1. PALETTE & VARIABLES
+   ===================================== */
+:root {
+  --bleu-fonce: #091e42;
+  --bleu: #1d5eff;
+  --bleu-clair: #7ab0ff;
+  --cyan: #0ea5e9;
+  --fond: #eef3fa;
+  --surface: #ffffff;
+  --surface-doux: #f8faff;
+  --texte: #0f1c33;
+  --texte-doux: #556582;
+  --bordure: #d6e0f0;
+  --bordure-forte: rgba(29, 94, 255, 0.38);
+  --ombre: 0 8px 24px rgba(9, 30, 66, 0.08);
+  --ombre-forte: 0 18px 38px rgba(9, 30, 66, 0.16);
+  --rayon: 16px;
+  --police-titre: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --police-corps: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --police-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TCO Digital Hub / TCO Studio">
-  <meta property="og:description" content="eBooks mis en page, livres, logiciels et locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).">
+:root[data-theme="sombre"] {
+  --fond: #070d19;
+  --surface: #111c33;
+  --surface-doux: #162442;
+  --texte: #edf3ff;
+  --texte-doux: #9db0d4;
+  --bordure: #24365c;
+  --bordure-forte: rgba(122, 176, 255, 0.45);
+  --ombre: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --ombre-forte: 0 18px 38px rgba(0, 0, 0, 0.62);
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
-  <div class="topbar">
-    <div class="conteneur topbar-inner">
-      <span>✔ Éditeur : <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> • ID PayPal : <code>#CBWCJUQ5KN9TU</code></span>
-      <span class="topbar-contact">
-        <a href="tel:+250796144304">+250796144304</a> • <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> • <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>
-      </span>
-    </div>
-  </div>
+body {
+  margin: 0;
+  font-family: var(--police-corps);
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+  transition: background 0.25s ease, color 0.25s ease;
+}
 
-  <header class="entete">
-    <nav class="menu conteneur" aria-label="Navigation principale">
-      <a href="#accueil" class="logo" aria-label="TCO Digital Hub / TCO Studio">
-        <svg class="logo-svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="tcoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1d5eff"/>
-              <stop offset="100%" stop-color="#0ea5e9"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#tcoGrad)" stroke="#93c5fd" stroke-width="1.5"/>
-          <path d="M10 13H30M20 13V28" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="30.5" cy="27.5" r="4.5" fill="#ffffff"/>
-        </svg>
-        <span class="logo-text">
-          <strong>TCO Digital Hub</strong>
-          <small>TCO Studio • T.C.O</small>
-        </span>
-      </a>
+h1, h2, h3, h4, .logo { font-family: var(--police-titre); line-height: 1.2; margin: 0 0 0.5em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.95rem); }
+p { margin: 0 0 0.85em; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
 
-      <button type="button" class="burger" id="burger"
-              aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens-menu">☰</button>
+code {
+  font-family: var(--police-code);
+  font-size: 0.85em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-doux);
+  border: 1px solid var(--bordure);
+}
 
-      <ul class="liens" id="liens-menu">
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-        <li><a href="#themes-ebooks">Thèmes eBooks</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#legal">Mentions &amp; CGV</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+.conteneur { width: min(1160px, 100% - 36px); margin-inline: auto; }
+.section { padding-block: 26px; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
 
-      <div class="actions">
-        <button type="button" id="bouton-installer" class="bouton-install" hidden>📲 Installer l'app</button>
-        <button type="button" id="bouton-theme" class="bouton-icone" aria-label="Activer le mode sombre">🌙</button>
-        <a href="#panier" class="bouton-panier">🛒 Panier <span id="nombre-panier">0</span></a>
-      </div>
-    </nav>
-  </header>
+.encadre-section {
+  padding: 28px;
+  border: 1.5px solid var(--bordure);
+  border-radius: calc(var(--rayon) + 4px);
+  background: var(--surface-doux);
+  box-shadow: var(--ombre);
+}
+.sous-titre { color: var(--texte-doux); margin-bottom: 20px; }
 
-  <main>
+/* TOPBAR & EN-TÊTE */
+.topbar { background: #06142d; color: #cfe0ff; font-size: 0.8rem; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.topbar code { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+.topbar a:hover { text-decoration: underline; color: #fff; }
 
-    <section class="hero" id="accueil">
-      <div class="conteneur hero-grille">
-        <div class="hero-texte">
-          <span class="sur-titre">TCO Studio • Édition Illustrée, Logiciels &amp; Locations</span>
-          <h1>eBooks mis en page, livres, logiciels &amp; locations</h1>
-          <p><strong>TCO Digital Hub / TCO Studio</strong> propose des eBooks illustrés et structurés débloqués après commande, des livres, des applications/logiciels et des offres de location.</p>
-          <div class="hero-actions">
-            <a href="#catalogue-section" class="bouton bouton-clair">Découvrir les offres</a>
-            <a href="#panier" class="bouton bouton-contour-clair">Panier &amp; Déblocage</a>
-          </div>
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9, 30, 66, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid rgba(122, 176, 255, 0.24);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+.menu { display: flex; align-items: center; gap: 16px; min-height: 68px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; margin: 0; }
+.logo-text { display: flex; flex-direction: column; }
+.logo-text strong { font-size: 1.06rem; }
+.logo-text small { font-family: var(--police-corps); font-size: 0.72rem; font-weight: 600; color: var(--bleu-clair); }
 
-          <div class="rassurance-grille">
-            <div class="rassurance-item"><strong>🔐 Accès après achat</strong><span>eBooks débloqués après validation</span></div>
-            <div class="rassurance-item"><strong>💳 PayPal T.C.O</strong><span><code>#CBWCJUQ5KN9TU</code></span></div>
-            <div class="rassurance-item"><strong>📱 Instagram</strong><span><a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a></span></div>
-          </div>
-        </div>
+.liens { display: flex; gap: 4px; margin-right: auto; }
+.liens a { display: block; padding: 8px 11px; border-radius: 10px; color: #dce8ff; font-size: 0.9rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
+.liens a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
 
-        <aside class="visuel" aria-label="Aperçu visuel TCO Studio">
-          <div class="mini"><span>📘</span><b>eBooks Illustrés</b><small>Mise en page, schémas &amp; chapitres</small></div>
-          <div class="mini"><span>💻</span><b>Logiciels &amp; Apps</b><small>Outils de calcul &amp; gestion</small></div>
-          <div class="mini"><span>🏢</span><b>Locations &amp; Livres</b><small>Espaces, créneaux &amp; ouvrages</small></div>
-        </aside>
-      </div>
-    </section>
+.actions { display: flex; align-items: center; gap: 8px; }
+.bouton-install {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px;
+  background: var(--cyan); color: #06142d; font: 700 0.82rem var(--police-corps);
+  border: 1px solid rgba(255, 255, 255, 0.35); cursor: pointer;
+}
+.bouton-install[hidden] { display: none; }
+.bouton-icone { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 50%; background: rgba(255, 255, 255, 0.12); font-size: 1.05rem; cursor: pointer; }
+.bouton-panier { display: inline-flex; gap: 7px; align-items: center; padding: 8px 15px; border-radius: 999px; background: var(--bleu); color: #fff; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(255, 255, 255, 0.25); }
+.bouton-panier span { min-width: 22px; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--bleu-fonce); font-size: 0.82rem; font-weight: 700; text-align: center; }
+.burger { display: none; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 10px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 1.3rem; cursor: pointer; }
 
-    <section class="section conteneur" id="catalogue-section">
-      <div class="encadre-section">
-        <h2>Catalogue &amp; Locations</h2>
-        <p class="sous-titre">Ajoute tes articles au panier puis valide ta commande pour débloquer la lecture et le téléchargement des eBooks.</p>
+/* BOUTONS & HERO */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 18px; border: 2px solid var(--bleu); border-radius: 999px;
+  background: var(--bleu); color: #fff; font: 600 0.88rem var(--police-corps);
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.bouton:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29, 94, 255, 0.35); }
+.bouton:disabled { opacity: 0.45; cursor: not-allowed; }
+.bouton-clair { background: #fff; border-color: #fff; color: var(--bleu-fonce); }
+.bouton-contour-clair { background: transparent; border-color: rgba(255, 255, 255, 0.7); color: #fff; }
+.bouton-contour-clair:hover { background: rgba(255, 255, 255, 0.14); }
+.bouton-contour { background: transparent; color: var(--bleu); }
+:root[data-theme="sombre"] .bouton-contour { color: var(--bleu-clair); border-color: var(--bleu-clair); }
 
-        <div class="outils">
-          <label class="recherche">
-            <span class="invisible">Rechercher une offre</span>
-            <input type="search" id="recherche-produit" placeholder="🔎 Rechercher un eBook, livre, logiciel ou location…" autocomplete="off">
-          </label>
+.hero {
+  background: linear-gradient(135deg, #071733 0%, var(--bleu-fonce) 48%, #1648b8 100%);
+  color: #fff; padding-block: 56px; border-bottom: 2px solid rgba(122, 176, 255, 0.25);
+}
+.hero-grille { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+.sur-titre {
+  display: inline-block; padding: 5px 14px; margin-bottom: 14px; border-radius: 999px;
+  background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(125, 211, 252, 0.45);
+  font-size: 0.8rem; font-weight: 600; color: #e0f2fe;
+}
+.hero h1 { font-size: clamp(1.9rem, 4.4vw, 2.85rem); }
+.hero p { max-width: 54ch; color: #e2ecff; font-size: 1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 
-          <label class="tri">
-            <span class="invisible">Trier les offres</span>
-            <select id="tri-produits">
-              <option value="defaut">Trier : par défaut</option>
-              <option value="prix-asc">Prix croissant</option>
-              <option value="prix-desc">Prix décroissant</option>
-            </select>
-          </label>
+.rassurance-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.rassurance-item { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); }
+.rassurance-item strong, .rassurance-item span { display: block; }
+.rassurance-item strong { font-size: 0.86rem; }
+.rassurance-item span { font-size: 0.78rem; color: #cfe0ff; }
+.rassurance-item code { background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+.rassurance-item a { text-decoration: underline; }
 
-          <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie">
-            <button type="button" class="filtre actif" data-filtre="tous">Tous</button>
-            <button type="button" class="filtre" data-filtre="ebooks">eBooks</button>
-            <button type="button" class="filtre" data-filtre="livres">Livres</button>
-            <button type="button" class="filtre" data-filtre="logiciels">Applications &amp; Logiciels</button>
-            <button type="button" class="filtre" data-filtre="locations">Locations</button>
-            <button type="button" class="filtre" data-filtre="favoris">★ Favoris</button>
-          </div>
-        </div>
+.visuel { display: grid; gap: 14px; }
+.mini {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center;
+  padding: 16px 20px; border-radius: var(--rayon);
+  background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+.mini span { grid-row: span 2; font-size: 1.9rem; }
+.mini small { color: #d6e4ff; font-size: 0.84rem; }
 
-        <div class="catalogue" id="catalogue"></div>
-        <p class="message-vide" id="aucun-resultat" hidden>Aucune offre ne correspond. Essaie un autre mot ou un autre filtre.</p>
-      </div>
-    </section>
+/* FILTRES & CARTES */
+.outils { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 24px; }
+.recherche { flex: 1 1 260px; }
+.recherche input {
+  width: 100%; padding: 11px 18px; border: 1.5px solid var(--bordure); border-radius: 999px;
+  background: var(--surface); color: var(--texte); font: 0.95rem var(--police-corps);
+}
+.tri select {
+  padding: 11px 16px; border: 1.5px solid var(--bordure); border-radius: 999px;
+  background: var(--surface); color: var(--texte); font: 500 0.9rem var(--police-corps); cursor: pointer;
+}
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtre {
+  padding: 8px 15px; border: 1.5px solid var(--bordure); border-radius: 999px;
+  background: var(--surface); color: var(--texte); font: 500 0.88rem var(--police-corps); cursor: pointer;
+}
+.filtre.actif { background: var(--bleu); border-color: var(--bleu); color: #fff; }
 
-    <section class="section conteneur" id="panier">
-      <div class="encadre-section">
-        <h2>Mon panier &amp; Déblocage</h2>
-        <p class="sous-titre">Valide ta commande (ou paie via PayPal / email) pour débloquer tes eBooks mis en page dans <strong>Mes achats débloqués</strong>.</p>
+.catalogue { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.carte {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--rayon);
+  background: var(--surface); border: 1.5px solid var(--bordure); box-shadow: var(--ombre);
+  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+}
+.carte:hover { transform: translateY(-4px); box-shadow: var(--ombre-forte); border-color: var(--bordure-forte); }
 
-        <div class="panier-boite">
-          <div id="liste-panier"></div>
+.couverture { position: relative; display: grid; place-items: center; height: 145px; font-size: 3.1rem; border-bottom: 1.5px solid var(--bordure); }
+.cat-ebooks { background: linear-gradient(135deg, #091e42, #1d5eff); }
+.cat-livres { background: linear-gradient(135deg, #132c5e, #2563eb); }
+.cat-logiciels { background: linear-gradient(135deg, #0c2a4d, #0ea5e9); }
+.cat-locations { background: linear-gradient(135deg, #162447, #4f46e5); }
 
-          <div class="panier-total">
-            <span>Total</span>
-            <strong id="total-panier">0 €</strong>
-          </div>
+.etiquette {
+  position: absolute; top: 12px; left: 12px; padding: 3px 11px; border-radius: 999px;
+  background: #fff; color: var(--bleu-fonce); font-size: 0.72rem; font-weight: 700;
+}
+.favori {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94); color: #8a94ad; font-size: 1.15rem; cursor: pointer;
+}
+.favori.actif { color: #f5a400; }
 
-          <div class="champs-commande">
-            <label>
-              <span>Ton nom ou prénom</span>
-              <input type="text" id="client-nom" placeholder="Ex. : Jean Dupont">
-            </label>
-            <label>
-              <span>Ton email</span>
-              <input type="email" id="client-email" placeholder="Ex. : client@exemple.com">
-            </label>
-            <label class="champ-large">
-              <span>Précision (créneau de location, adresse de livraison ou message)</span>
-              <input type="text" id="client-note" placeholder="Ex. : Location journée à Gisozi / Envoi livre">
-            </label>
-          </div>
+.carte-corps { display: flex; flex: 1; flex-direction: column; padding: 18px; }
+.type-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cyan); margin-bottom: 4px; }
+.carte h3 { font-size: 1.03rem; }
+.description { flex: 1; color: var(--texte-doux); font-size: 0.89rem; }
+.carte-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--bordure); }
+.prix { font-size: 1.18rem; font-weight: 700; color: var(--bleu); }
+.prix small { font-size: 0.78rem; font-weight: 500; color: var(--texte-doux); }
+:root[data-theme="sombre"] .prix { color: var(--bleu-clair); }
+.ancien-prix { margin-right: 4px; color: var(--texte-doux); font-size: 0.86rem; font-weight: 400; }
+.lien-titre { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lien-titre:hover { color: var(--bleu); text-decoration: underline; }
+.message-vide { padding: 28px; border-radius: var(--rayon); background: var(--surface); border: 1.5px dashed var(--bordure); text-align: center; color: var(--texte-doux); }
 
-          <div id="zone-paypal" hidden>
-            <p class="message-commande">Paiement PayPal (Compte <code>#CBWCJUQ5KN9TU</code> – Relevé <code>TCODIGITALH</code>) :</p>
-            <div id="paypal-boutons"></div>
-          </div>
+/* PANIER, THÈMES, FAQ & LÉGAL */
+.panier-boite { max-width: 840px; padding: 24px; border-radius: var(--rayon); background: var(--surface); border: 1.5px solid var(--bordure); box-shadow: var(--ombre); }
+.ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--bordure); }
+.ligne strong, .ligne small { display: block; }
+.ligne small { color: var(--texte-doux); }
+.ligne-actions { display: flex; align-items: center; gap: 8px; }
+.ligne-actions button { min-width: 34px; height: 34px; padding: 0 10px; border: 1.5px solid var(--bordure); border-radius: 8px; background: var(--surface-doux); color: var(--texte); font: 600 0.9rem var(--police-corps); cursor: pointer; }
+.ligne-actions .supprimer { color: #d33a3a; }
+.panier-vide { padding: 12px 0; color: var(--texte-doux); }
+.panier-vide a { color: var(--bleu); font-weight: 600; text-decoration: underline; }
+.panier-total { display: flex; justify-content: space-between; padding: 16px 0; font-size: 1.25rem; border-bottom: 1px solid var(--bordure); margin-bottom: 16px; }
 
-          <div class="panier-boutons">
-            <button type="button" class="bouton" id="bouton-valider-commande" disabled>Valider &amp; Débloquer mes achats</button>
-            <a href="#" class="bouton bouton-contour" id="bouton-commander-mail">Commander par email</a>
-            <button type="button" class="bouton bouton-contour" id="bouton-vider" disabled>Vider le panier</button>
-          </div>
+.champs-commande { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.champs-commande label { display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; font-weight: 600; }
+.champs-commande input {
+  padding: 10px 14px; border: 1.5px solid var(--bordure); border-radius: 10px;
+  background: var(--surface-doux); color: var(--texte); font: 0.9rem var(--police-corps);
+}
+.champ-large { grid-column: 1 / -1; }
+.panier-boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+.message-commande { margin: 14px 0 0; color: var(--texte-doux); font-size: 0.92rem; }
+#zone-paypal { max-width: 460px; margin-bottom: 16px; }
+.telechargements h3 { margin-top: 18px; }
+.telechargements li { margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-          <p class="message-commande" id="message-commande" role="status"></p>
-          <div class="telechargements" id="telechargements" role="status"></div>
-        </div>
-      </div>
-    </section>
+.themes-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.theme-carte { padding: 20px; border-radius: var(--rayon); background: var(--surface); border: 1.5px solid var(--bordure); box-shadow: var(--ombre); }
+.theme-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(29, 94, 255, 0.12); color: var(--bleu); margin-bottom: 8px; }
+:root[data-theme="sombre"] .theme-badge { background: rgba(122, 176, 255, 0.18); color: var(--bleu-clair); }
+.theme-carte p { color: var(--texte-doux); font-size: 0.9rem; margin: 0; }
 
-    <section class="section conteneur" id="themes-ebooks">
-      <div class="encadre-section">
-        <h2>Thèmes d'eBooks TCO Studio</h2>
-        <p class="sous-titre">Des pistes structurées avec mise en page éditoriale, visuels et chapitres pour enrichir ton catalogue.</p>
-        <div class="themes-grille">
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 01</span>
-            <h3>Entreprendre &amp; Signer ses 1ers Clients</h3>
-            <p>Validation d'idée, offre claire, tarification et prospection pas à pas avec schémas d'action.</p>
-          </article>
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 02</span>
-            <h3>Réseaux, Systèmes &amp; Logique IT</h3>
-            <p>Topologies, sous-réseaux, VLANs, diagnostic méthodique et bonnes pratiques illustrées.</p>
-          </article>
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 03</span>
-            <h3>Focus, Discipline &amp; Organisation</h3>
-            <p>Planification hebdomadaire, classement numérique, lutte contre la dispersion et suivi d'objectifs.</p>
-          </article>
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 04</span>
-            <h3>Budget, Trésorerie &amp; Croissance</h3>
-            <p>Suivi des revenus et charges, tableaux de bord simples et gestion saine des ressources.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+.faq { display: grid; gap: 12px; max-width: 860px; }
+.faq details { padding: 16px 20px; border-radius: var(--rayon); background: var(--surface); border: 1.5px solid var(--bordure); box-shadow: var(--ombre); }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details[open] summary { margin-bottom: 8px; color: var(--bleu); }
+.faq p { margin: 0; color: var(--texte-doux); }
+.faq a { color: var(--bleu); text-decoration: underline; }
 
-    <section class="section conteneur" id="faq">
-      <div class="encadre-section">
-        <h2>Questions fréquentes</h2>
-        <div class="faq">
-          <details>
-            <summary>Pourquoi les eBooks ne se téléchargent pas librement avant l'achat ?</summary>
-            <p>Les boutons de lecture et de téléchargement d'eBook sont réservés aux articles achetés/validés dans <strong>Mes achats débloqués</strong>. (Note : sur un site statique GitHub Pages, une protection anti-copie absolue côté serveur nécessite un système de paiement/livraison externe.)</p>
-          </details>
-          <details>
-            <summary>Comment sont mis en page les eBooks ?</summary>
-            <p>Chaque eBook dispose d'une couverture TCO Studio, d'une illustration vectorielle, de chapitres hiérarchisés, d'encadrés clés et d'un export structuré.</p>
-          </details>
-          <details>
-            <summary>Comment payer ou contacter T.C.O ?</summary>
-            <p>Compte PayPal : <code>#CBWCJUQ5KN9TU</code> (<code>tchibinda.christ@gmail.com</code>, relevé <code>TCODIGITALH</code>). Contact direct : <a href="tel:+250796144304">+250796144304</a>, <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>, Instagram <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>.</p>
-          </details>
-        </div>
-      </div>
-    </section>
+.page-legale .carte-legale { margin-bottom: 18px; padding: 20px 22px; border-radius: var(--rayon); background: var(--surface); border: 1.5px solid var(--bordure); box-shadow: var(--ombre); }
+.page-legale a { color: var(--bleu); text-decoration: underline; }
 
-    <section class="section conteneur page-legale" id="legal" aria-label="Informations légales">
-      <div class="encadre-section">
-        <h2>Mentions légales, Conditions de vente &amp; Confidentialité</h2>
-        <p class="sous-titre">Informations officielles de <strong>TCO Digital Hub / TCO Studio</strong>.</p>
+/* MODALE LECTEUR EBOOK MIS EN PAGE */
+.fenetre {
+  width: min(680px, 100% - 28px); max-height: 88vh; overflow-y: auto; padding: 24px;
+  border: 1.5px solid var(--bordure); border-radius: var(--rayon);
+  background: var(--surface); color: var(--texte); box-shadow: var(--ombre-forte);
+}
+.fenetre::backdrop { background: rgba(7, 13, 25, 0.68); }
+.fermer { position: sticky; top: 0; float: right; width: 36px; height: 36px; border: 1px solid var(--bordure); border-radius: 50%; background: var(--surface-doux); color: var(--texte); cursor: pointer; }
 
-        <section id="mentions" class="carte-legale">
-          <h3>1. Mentions légales</h3>
-          <p><strong>Plateforme :</strong> TCO Digital Hub / TCO Studio</p>
-          <p><strong>Éditeur :</strong> TCHIBINDA CHRISLAIN OLSEN — Signature : <strong>T.C.O</strong></p>
-          <p><strong>Activité :</strong> Services de programmation informatique, traitement de données et conception de systèmes intégrés — Libellé relevé : <code>TCODIGITALH</code> — ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
-          <p><strong>Adresse :</strong> Kigali, Gisozi, Kibanza 0000, RWANDA (Gisozi after school belge)</p>
-          <p><strong>Téléphone :</strong> <a href="tel:+250796144304">+250796144304</a></p>
-          <p><strong>Email :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> (PayPal : <code>tchibinda.christ@gmail.com</code>)</p>
-          <p><strong>Instagram :</strong> <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/kryslainritch/</a></p>
-          <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc.)</p>
-        </section>
+.ebook-livre {
+  margin-top: 12px; padding: 22px; border-radius: 14px;
+  background: var(--surface-doux); border: 1.5px solid var(--bordure-forte);
+}
+.ebook-entete {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1.5px solid var(--bordure);
+}
+.ebook-chapitre {
+  margin-bottom: 14px; padding: 14px 16px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--bordure);
+}
+.ebook-chapitre h4 { color: var(--bleu); font-size: 0.96rem; margin-bottom: 6px; }
+:root[data-theme="sombre"] .ebook-chapitre h4 { color: var(--bleu-clair); }
+.ebook-encadre {
+  margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+  background: rgba(14, 165, 233, 0.12); border-left: 4px solid var(--cyan); font-size: 0.88rem;
+}
 
-        <section id="cgv" class="carte-legale">
-          <h3>2. Conditions générales de vente, d'utilisation et de location</h3>
-          <p><strong>Objet :</strong> Fourniture d'eBooks mis en page, de livres, d'applications/logiciels et d'offres de location.</p>
-          <p><strong>Prix &amp; Accès :</strong> Tarifs affichés en euros (€). L'accès aux eBooks débloqués est destiné à l'acheteur.</p>
-          <p><strong>Livres &amp; Locations :</strong> Dates, créneaux et modalités de remise/retrait à Kigali confirmés avec l'éditeur.</p>
-        </section>
+.haut {
+  position: fixed; right: 18px; bottom: 18px; z-index: 15; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%; background: var(--bleu); color: #fff;
+  font-size: 1.3rem; box-shadow: var(--ombre-forte); opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.haut.visible { opacity: 1; pointer-events: auto; }
 
-        <section id="confidentialite" class="carte-legale">
-          <h3>3. Politique de confidentialité</h3>
-          <p>Stockage local dans ton navigateur (<code>localStorage</code>) pour le panier, les favoris, les achats débloqués et le thème. Les paiements PayPal suivent les règles de PayPal.</p>
-        </section>
-      </div>
-    </section>
+.pied { background: #071733; color: #cfe0ff; padding-top: 48px; margin-top: 24px; border-top: 2px solid rgba(122, 176, 255, 0.25); }
+.pied-grille { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 24px; }
+.pied-bloc { padding: 20px; border-radius: var(--rayon); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); }
+.pied h3 { color: #fff; font-size: 1rem; }
+.pied li { margin-bottom: 6px; font-size: 0.92rem; }
+.pied a:hover { color: #fff; text-decoration: underline; }
+.pied code { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+.reseaux { display: flex; flex-wrap: wrap; gap: 14px; }
+.copyright { margin: 32px 0 0; padding: 18px 20px; border-top: 1px solid rgba(255, 255, 255, 0.15); text-align: center; font-size: 0.85rem; }
 
-  </main>
-
-  <footer class="pied" id="contact">
-    <div class="conteneur pied-grille">
-      <div class="pied-bloc">
-        <p class="logo">
-          <span class="logo-text">
-            <strong>TCO Digital Hub</strong>
-            <small>TCO Studio • T.C.O</small>
-          </span>
-        </p>
-        <p>Édité par <strong>TCHIBINDA CHRISLAIN OLSEN</strong>.</p>
-        <p>Kigali, Gisozi, Kibanza 0000, RWANDA (Gisozi after school belge)</p>
-        <p>ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
-      </div>
-      <div class="pied-bloc">
-        <h3>Navigation &amp; Légal</h3>
-        <ul>
-          <li><a href="#accueil">Accueil</a></li>
-          <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-          <li><a href="#panier">Panier &amp; Déblocage</a></li>
-          <li><a href="#mentions">Mentions légales</a></li>
-          <li><a href="#cgv">Conditions de vente</a></li>
-          <li><a href="#confidentialite">Confidentialité</a></li>
-        </ul>
-      </div>
-      <div class="pied-bloc">
-        <h3>Contact direct</h3>
-        <p>Tél. : <a href="tel:+250796144304">+250796144304</a></p>
-        <p>Email : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
-        <p>PayPal : <code>tchibinda.christ@gmail.com</code></p>
-        <p class="reseaux">
-          <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">Instagram (@kryslainritch)</a>
-        </p>
-      </div>
-    </div>
-    <p class="copyright">© <span id="annee">2026</span> TCO Digital Hub / TCO Studio – TCHIBINDA CHRISLAIN OLSEN (T.C.O). Tous droits réservés.</p>
-  </footer>
-
-  <a href="#accueil" class="haut" id="retour-haut" aria-label="Retour en haut de la page">↑</a>
-
-  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails ou lecteur eBook">
-    <form method="dialog"><button class="fermer" aria-label="Fermer">✕</button></form>
-    <div id="details-contenu"></div>
-  </dialog>
-
-  <script src="script.js"></script>
-</body>
-</html>
+@media (max-width: 860px) {
+  .burger { display: block; order: 3; }
+  .menu { flex-wrap: wrap; gap: 10px; }
+  .logo { margin-right: auto; }
+  .actions { order: 2; }
+  .bouton-panier { padding: 8px 12px; }
+  .liens { display: none; flex-direction: column; width: 100%; order: 4; padding-bottom: 12px; }
+  .liens.ouvert { display: flex; }
+  .hero { padding-block: 44px; }
+  .hero-grille, .pied-grille, .rassurance-grille, .champs-commande { grid-template-columns: 1fr; }
+  .encadre-section { padding: 18px; }
+}
