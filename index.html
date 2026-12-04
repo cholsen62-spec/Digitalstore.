@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DigitalStore : eBooks et applications pour apprendre et développer tes projets.">
-  <title>DigitalStore – Boutique numérique</title>
+  <meta name="description" content="TCO Digital Hub – TCO Studio : eBooks et applications pour apprendre, s'organiser et développer tes projets.">
+  <meta name="theme-color" content="#0b2a5b">
+  <title>TCO Digital Hub – TCO Studio | Boutique numérique</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  <link rel="manifest" href="manifest.json">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DigitalStore – Boutique numérique">
+  <meta property="og:title" content="TCO Digital Hub – TCO Studio">
   <meta property="og:description" content="eBooks et applications pour apprendre et développer tes projets.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +22,7 @@
   <!-- ===== EN-TÊTE + MENU ===== -->
   <header class="entete">
     <nav class="menu conteneur" aria-label="Navigation principale">
-      <a href="#accueil" class="logo">Digital<span>Store</span></a>
+      <a href="#accueil" class="logo">TCO <span>Digital Hub</span> <small class="badge-studio">TCO Studio</small></a>
 
       <button type="button" class="burger" id="burger"
               aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens-menu">☰</button>
@@ -28,6 +30,8 @@
       <ul class="liens" id="liens-menu">
         <li><a href="#accueil">Accueil</a></li>
         <li><a href="#boutique">Boutique</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#legal">Infos légales</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -44,104 +48,151 @@
     <section class="hero" id="accueil">
       <div class="conteneur hero-grille">
         <div class="hero-texte">
+          <span class="sur-titre">TCO Studio • Édition numérique &amp; Applications</span>
           <h1>Le numérique à portée de main</h1>
-          <p>DigitalStore réunit des eBooks et des applications pour apprendre, progresser et lancer tes projets.</p>
-          <a href="#boutique" class="bouton bouton-clair">Découvrir la boutique</a>
+          <p><strong>TCO Digital Hub</strong> réunit des eBooks pratiques et des applications utiles pour apprendre, organiser ton quotidien et lancer tes projets.</p>
+          <div class="hero-actions">
+            <a href="#boutique" class="bouton bouton-clair">Découvrir la boutique</a>
+            <a href="#contact" class="bouton bouton-contour-clair">Contacter T.C.O</a>
+          </div>
         </div>
 
         <div class="visuel" aria-hidden="true">
-          <div class="mini"><span>📘</span><b>eBooks</b><small>Apprendre</small></div>
-          <div class="mini"><span>🧮</span><b>Applications</b><small>Organiser</small></div>
-          <div class="mini"><span>📈</span><b>Business</b><small>Entreprendre</small></div>
+          <div class="mini"><span>📘</span><b>eBooks</b><small>Apprendre &amp; progresser</small></div>
+          <div class="mini"><span>🧮</span><b>Applications</b><small>Calculer &amp; organiser</small></div>
+          <div class="mini"><span>📈</span><b>Business</b><small>Structurer &amp; lancer</small></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== COMMENT ÇA MARCHE ===== -->
+    <section class="section conteneur" id="etapes">
+      <div class="encadre-section">
+        <h2>Comment ça marche</h2>
+        <ol class="etapes">
+          <li><strong>1. Choisis</strong><span>Parcours les eBooks et applications et ajoute-les au panier.</span></li>
+          <li><strong>2. Valide ou paie</strong><span>Règle via PayPal (si activé) ou envoie ta commande directe par email/téléphone.</span></li>
+          <li><strong>3. Télécharge</strong><span>Retrouve tes liens de téléchargement dans la section panier ou via le support.</span></li>
+        </ol>
       </div>
     </section>
 
     <!-- ===== BOUTIQUE ===== -->
     <section class="section conteneur" id="boutique">
-      <h2>La boutique</h2>
+      <div class="encadre-section">
+        <h2>La boutique – TCO Digital Hub</h2>
+        <p class="sous-titre">Clique sur le titre d'un produit pour voir ses détails complets, ou ajoute-le directement à ton panier.</p>
 
-      <div class="outils">
-        <label class="recherche">
-          <span class="invisible">Rechercher un produit</span>
-          <input type="search" id="recherche-produit" placeholder="🔎 Rechercher un produit…" autocomplete="off">
-        </label>
+        <div class="outils">
+          <label class="recherche">
+            <span class="invisible">Rechercher un produit</span>
+            <input type="search" id="recherche-produit" placeholder="🔎 Rechercher un eBook ou une application…" autocomplete="off">
+          </label>
 
-        <label class="tri">
-          <span class="invisible">Trier les produits</span>
-          <select id="tri-produits">
-            <option value="defaut">Trier : par défaut</option>
-            <option value="prix-asc">Prix croissant</option>
-            <option value="prix-desc">Prix décroissant</option>
-          </select>
-        </label>
+          <label class="tri">
+            <span class="invisible">Trier les produits</span>
+            <select id="tri-produits">
+              <option value="defaut">Trier : par défaut</option>
+              <option value="prix-asc">Prix croissant</option>
+              <option value="prix-desc">Prix décroissant</option>
+            </select>
+          </label>
 
-        <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie">
-          <button type="button" class="filtre actif" data-filtre="tous">Tous</button>
-          <button type="button" class="filtre" data-filtre="business">Business</button>
-          <button type="button" class="filtre" data-filtre="informatique">Informatique</button>
-          <button type="button" class="filtre" data-filtre="applications">Applications</button>
-          <button type="button" class="filtre" data-filtre="favoris">★ Favoris</button>
+          <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie">
+            <button type="button" class="filtre actif" data-filtre="tous">Tous</button>
+            <button type="button" class="filtre" data-filtre="business">Business</button>
+            <button type="button" class="filtre" data-filtre="informatique">Informatique</button>
+            <button type="button" class="filtre" data-filtre="applications">Applications</button>
+            <button type="button" class="filtre" data-filtre="favoris">★ Favoris</button>
+          </div>
         </div>
-      </div>
 
-      <div class="catalogue" id="catalogue"></div>
-      <p class="message-vide" id="aucun-resultat" hidden>Aucun produit ne correspond. Essaie un autre mot ou un autre filtre.</p>
+        <div class="catalogue" id="catalogue"></div>
+        <p class="message-vide" id="aucun-resultat" hidden>Aucun produit ne correspond. Essaie un autre mot ou un autre filtre.</p>
+      </div>
     </section>
 
     <!-- ===== PANIER ===== -->
     <section class="section conteneur" id="panier">
-      <h2>Mon panier</h2>
+      <div class="encadre-section">
+        <h2>Mon panier</h2>
 
-      <div class="panier-boite">
-        <div id="liste-panier"></div>
+        <div class="panier-boite">
+          <div id="liste-panier"></div>
 
-        <div class="panier-total">
-          <span>Total</span>
-          <strong id="total-panier">0 €</strong>
+          <div class="panier-total">
+            <span>Total</span>
+            <strong id="total-panier">0 €</strong>
+          </div>
+
+          <div id="zone-paypal" hidden>
+            <p class="message-commande">Paiement sécurisé avec PayPal :</p>
+            <div id="paypal-boutons"></div>
+          </div>
+
+          <div class="panier-boutons">
+            <a href="#" class="bouton" id="bouton-commander-mail">Commander par email</a>
+            <button type="button" class="bouton bouton-contour" id="bouton-vider">Vider le panier</button>
+          </div>
+          <p class="message-commande" id="message-commande" role="status"></p>
+          <div class="telechargements" id="telechargements" role="status"></div>
         </div>
-
-        <div id="zone-paypal" hidden>
-          <p class="message-commande">Paiement sécurisé avec PayPal :</p>
-          <div id="paypal-boutons"></div>
-        </div>
-
-        <div class="panier-boutons">
-          
-          <button type="button" class="bouton bouton-contour" id="bouton-vider">Vider le panier</button>
-        </div>
-        <p class="message-commande" id="message-commande" role="status"></p>
-        <div class="telechargements" id="telechargements" role="status"></div>
       </div>
     </section>
 
-    <section class="section conteneur page-legale" aria-label="Informations légales">
-    <h2 id="legal">Informations légales</h2>
-    <p>Modèles à compléter. Les passages en jaune sont à remplacer par tes vraies informations et à adapter aux lois de ton pays. Fais relire ces textes par un professionnel du droit avant de vendre.</p>
-
-    <section id="mentions">
-      <h2>Mentions légales</h2>
-      <p><strong>Éditeur du site :</strong> <span class="a-completer">ton nom ou celui de ta structure</span></p>
-      <p><strong>Contact :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
-      <p><strong>Adresse :</strong> <span class="a-completer">adresse postale, si la loi de ton pays l'exige</span></p>
-      <p><strong>Hébergeur :</strong> <span class="a-completer">GitHub Pages (GitHub, Inc.) ou ton hébergeur</span></p>
+    <!-- ===== QUESTIONS FRÉQUENTES ===== -->
+    <section class="section conteneur" id="faq">
+      <div class="encadre-section">
+        <h2>Questions fréquentes</h2>
+        <div class="faq">
+          <details>
+            <summary>Comment je reçois mon achat ?</summary>
+            <p>Après validation de ta commande ou de ton paiement, les liens apparaissent dans « Mon panier » sous « Mes téléchargements », ou te sont transmis par contact direct.</p>
+          </details>
+          <details>
+            <summary>Comment contacter TCO Studio en cas de question ?</summary>
+            <p>Écris à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> ou appelle <strong>TCHIBINDA CHRISLAIN OLSEN</strong> au <a href="tel:+250796144304">+250796144304</a>.</p>
+          </details>
+          <details>
+            <summary>Quels moyens de paiement sont prévus ?</summary>
+            <p>Le paiement en ligne s'effectue via PayPal dès que le Client ID est renseigné, ou via commande directe par email.</p>
+          </details>
+          <details>
+            <summary>Mon panier disparaît-il si je ferme la page ?</summary>
+            <p>Non, ton panier, tes favoris et ton thème sont conservés dans le stockage local de ton navigateur.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
-    <section id="cgv">
-      <h2>Conditions de vente</h2>
-      <p><strong>Produits :</strong> eBooks et applications numériques, livrés par lien de téléchargement après paiement.</p>
-      <p><strong>Prix :</strong> affichés en euros, toutes taxes comprises <span class="a-completer">(à vérifier selon ta situation)</span>.</p>
-      <p><strong>Paiement :</strong> par PayPal. DigitalStore ne voit ni ne stocke tes données bancaires.</p>
-      <p><strong>Droit de rétractation :</strong> <span class="a-completer">précise la règle applicable aux contenus numériques dans ton pays</span>.</p>
-      <p><strong>Problème avec une commande :</strong> écris à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
-    </section>
+    <!-- ===== INFORMATIONS LÉGALES ===== -->
+    <section class="section conteneur page-legale" id="legal" aria-label="Informations légales">
+      <div class="encadre-section">
+        <h2>Informations légales – TCO Digital Hub / TCO Studio</h2>
+        <p class="sous-titre">Coordonnées officielles de l'éditeur et règles de fonctionnement de la boutique.</p>
 
-    <section id="confidentialite">
-      <h2>Confidentialité</h2>
-      <p>Ce site enregistre dans ton navigateur ton panier, tes favoris et ton choix de thème (clair ou sombre). Ces données restent sur ton appareil et ne sont pas envoyées à DigitalStore.</p>
-      <p>Le paiement est traité par PayPal, selon sa propre politique de confidentialité.</p>
-      <p>Pour toute question sur tes données : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
-    </section>
+        <section id="mentions" class="carte-legale">
+          <h3>Mentions légales</h3>
+          <p><strong>Éditeur :</strong> TCHIBINDA CHRISLAIN OLSEN — Signature : <strong>T.C.O</strong> (TCO Studio / TCO Digital Hub)</p>
+          <p><strong>Téléphone :</strong> <a href="tel:+250796144304">+250796144304</a></p>
+          <p><strong>Email :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
+          <p><strong>Adresse :</strong> Gisozi after school belge (Kigali), Rwanda</p>
+          <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc.)</p>
+        </section>
+
+        <section id="cgv" class="carte-legale">
+          <h3>Conditions de vente</h3>
+          <p><strong>Produits :</strong> eBooks et applications numériques proposés sur TCO Digital Hub.</p>
+          <p><strong>Prix :</strong> affichés en euros (€) sur le catalogue.</p>
+          <p><strong>Commande &amp; Assistance :</strong> via PayPal ou contact direct avec TCHIBINDA CHRISLAIN OLSEN (<a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> / <a href="tel:+250796144304">+250796144304</a>).</p>
+        </section>
+
+        <section id="confidentialite" class="carte-legale">
+          <h3>Confidentialité</h3>
+          <p>Ce site conserve uniquement dans ton navigateur (<code>localStorage</code>) ton panier, tes favoris, tes téléchargements locaux et le thème choisi (clair ou sombre).</p>
+          <p>Contact confidentialité et support : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> — <a href="tel:+250796144304">+250796144304</a>.</p>
+        </section>
+      </div>
     </section>
 
   </main>
@@ -149,11 +200,12 @@
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied" id="contact">
     <div class="conteneur pied-grille">
-      <div>
-        <p class="logo">Digital<span>Store</span></p>
-        <p>Ta boutique d'eBooks et d'applications pour apprendre et créer.</p>
+      <div class="pied-bloc">
+        <p class="logo">TCO <span>Digital Hub</span> <small class="badge-studio">TCO Studio</small></p>
+        <p>Édité par <strong>TCHIBINDA CHRISLAIN OLSEN</strong> (<strong>T.C.O</strong>).</p>
+        <p>Gisozi after school belge (Kigali), Rwanda</p>
       </div>
-      <div>
+      <div class="pied-bloc">
         <h3>Liens utiles</h3>
         <ul>
           <li><a href="#accueil">Accueil</a></li>
@@ -164,10 +216,10 @@
           <li><a href="#confidentialite">Confidentialité</a></li>
         </ul>
       </div>
-      <div>
+      <div class="pied-bloc">
         <h3>Contact</h3>
-        <p><a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
-        <!-- Remplace chaque # par le vrai lien de ton compte -->
+        <p>Tél. : <a href="tel:+250796144304">+250796144304</a></p>
+        <p>Email : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
         <p class="reseaux">
           <a href="#" aria-label="Facebook">Facebook</a>
           <a href="#" aria-label="Instagram">Instagram</a>
@@ -175,8 +227,10 @@
         </p>
       </div>
     </div>
-    <p class="copyright">© <span id="annee">2026</span> DigitalStore – Tous droits réservés.</p>
+    <p class="copyright">© <span id="annee">2026</span> TCO Digital Hub – TCO Studio (T.C.O). Tous droits réservés.</p>
   </footer>
+
+  <a href="#accueil" class="haut" id="retour-haut" aria-label="Retour en haut de la page">↑</a>
 
   <dialog id="fenetre-produit" class="fenetre" aria-label="Détails du produit">
     <form method="dialog"><button class="fermer" aria-label="Fermer">✕</button></form>
