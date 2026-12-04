@@ -425,3 +425,35 @@ const boutonHaut = document.getElementById("retour-haut");
 window.addEventListener("scroll", function () {
   boutonHaut.classList.toggle("visible", window.scrollY > 600);
 });
+
+// =====================================
+// 9. MODE APPLICATION (PWA & INSTALLATION)
+// =====================================
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+
+let deferredPrompt = null;
+const boutonInstaller = document.getElementById("bouton-installer");
+
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (boutonInstaller) boutonInstaller.hidden = false;
+});
+
+if (boutonInstaller) {
+  boutonInstaller.addEventListener("click", async function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    boutonInstaller.hidden = true;
+  });
+}
+
+window.addEventListener("appinstalled", function () {
+  if (boutonInstaller) boutonInstaller.hidden = true;
+});
