@@ -1,0 +1,20 @@
+{
+  "name": "TCO Digital Hub – TCO Studio",
+  "short_name": "TCO Hub",
+  "description": "eBooks, Livres, Applications, Logiciels & Locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#091e42",
+  "theme_color": "#091e42",
+  "categories": ["business", "books", "productivity", "shopping"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23091e42'/><rect x='36' y='36' width='440' height='440' rx='92' fill='%231d5eff' stroke='%237ab0ff' stroke-width='12'/><path d='M130 175H382M256 175V365' stroke='%23ffffff' stroke-width='36' stroke-linecap='round'/><circle cx='388' cy='360' r='52' fill='%230ea5e9'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
