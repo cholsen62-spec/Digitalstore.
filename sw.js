@@ -1,4 +1,4 @@
-const CACHE_NAME = "tco-digital-hub-v1";
+const CACHE_NAME = "tco-digital-hub-v2";
 const FICHIERS_APP = [
   "./",
   "./index.html",
@@ -7,7 +7,6 @@ const FICHIERS_APP = [
   "./manifest.json"
 ];
 
-// Installation et mise en cache initiale
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(FICHIERS_APP))
@@ -15,7 +14,6 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// Nettoyage des anciens caches lors des mises à jour
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -29,7 +27,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Stratégie : réseau en priorité, repli sur le cache si hors-ligne
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
