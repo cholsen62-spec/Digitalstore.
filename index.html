@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TCO Digital Hub / TCO Studio par TCHIBINDA CHRISLAIN OLSEN (T.C.O) : eBooks, livres, applications, logiciels et locations.">
+  <meta name="description" content="TCO Digital Hub / TCO Studio par TCHIBINDA CHRISLAIN OLSEN (T.C.O) : eBooks, livres, logiciels et locations.">
+  <meta name="keywords" content="TCO Digital Hub, TCO Studio, TCHIBINDA CHRISLAIN OLSEN, eBooks, livres, logiciels, applications, locations, Kigali">
+  <meta name="author" content="TCHIBINDA CHRISLAIN OLSEN (T.C.O)">
   <meta name="theme-color" content="#091e42">
   <title>TCO Digital Hub / TCO Studio – eBooks, Livres, Logiciels & Locations</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23091e42'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-size='44' fill='%23ffffff' font-family='sans-serif' font-weight='bold'>TCO</text></svg>">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23091e42'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='64' fill='%23ffffff' font-family='sans-serif' font-weight='bold'>TCO</text></svg>">
-  <!-- Polices externes (avec repli système dans style.css) -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TCO Digital Hub / TCO Studio">
+  <meta property="og:description" content="eBooks, livres, logiciels et locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,17 +22,15 @@
 </head>
 <body>
 
-  <!-- Barre supérieure d'annonce / confiance -->
   <div class="topbar">
     <div class="conteneur topbar-inner">
-      <span>✔ Éditeur vérifié : <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> • ID PayPal : <code>#CBWCJUQ5KN9TU</code></span>
+      <span>✔ Éditeur : <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> • ID PayPal : <code>#CBWCJUQ5KN9TU</code></span>
       <span class="topbar-contact">
-        <a href="tel:+250796144304">+250796144304</a> • <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>
+        <a href="tel:+250796144304">+250796144304</a> • <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> • <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>
       </span>
     </div>
   </div>
 
-  <!-- En-tête & Navigation -->
   <header class="entete">
     <nav class="menu conteneur" aria-label="Navigation principale">
       <a href="#accueil" class="logo" aria-label="TCO Digital Hub / TCO Studio">
@@ -54,7 +57,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-     <div class="actions">
+      <div class="actions">
         <button type="button" id="bouton-installer" class="bouton-install" hidden>📲 Installer l'app</button>
         <button type="button" id="bouton-theme" class="bouton-icone" aria-label="Activer le mode sombre">🌙</button>
         <a href="#panier" class="bouton-panier">🛒 Panier <span id="nombre-panier">0</span></a>
@@ -64,55 +67,47 @@
 
   <main>
 
-    <!-- Hero -->
     <section class="hero" id="accueil">
       <div class="conteneur hero-grille">
         <div class="hero-texte">
-          <span class="sur-titre">Marketplace Numérique, Édition &amp; Locations • Kigali / International</span>
-          <h1>eBooks, Livres, Logiciels &amp; Locations en un seul hub</h1>
-          <p><strong>TCO Digital Hub / TCO Studio</strong> réunit des eBooks et livres pratiques, des applications et logiciels, ainsi que des offres de location structurées (espaces, équipements, créneaux) avec un suivi clair.</p>
+          <span class="sur-titre">TCO Studio • eBooks, Livres, Logiciels &amp; Locations</span>
+          <h1>Le numérique, les livres et les locations réunis</h1>
+          <p><strong>TCO Digital Hub / TCO Studio</strong> te propose des eBooks complets prêts à lire, des livres, des logiciels et applications, ainsi que des offres de location structurées.</p>
           <div class="hero-actions">
             <a href="#catalogue-section" class="bouton bouton-clair">Explorer le catalogue</a>
-            <a href="#panier" class="bouton bouton-contour-clair">Voir mon panier / réservation</a>
+            <a href="#panier" class="bouton bouton-contour-clair">Voir mon panier</a>
           </div>
 
           <div class="rassurance-grille">
-            <div class="rassurance-item"><strong>⚡ Accès rapide</strong><span>Livraison &amp; confirmation claires</span></div>
-            <div class="rassurance-item"><strong>🔒 Cadre PayPal</strong><span>Compte <code>#CBWCJUQ5KN9TU</code></span></div>
-            <div class="rassurance-item"><strong>🎧 Support T.C.O</strong><span>Réponse directe &amp; personnalisée</span></div>
+            <div class="rassurance-item"><strong>⚡ Accès immédiat</strong><span>Lecture &amp; téléchargement</span></div>
+            <div class="rassurance-item"><strong>🔒 PayPal T.C.O</strong><span><code>#CBWCJUQ5KN9TU</code></span></div>
+            <div class="rassurance-item"><strong>📱 Instagram</strong><span><a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a></span></div>
           </div>
         </div>
 
-        <aside class="visuel encadre-hero" aria-label="Pôles TCO Digital Hub">
-          <div class="mini"><span>📘</span><b>eBooks &amp; Livres</b><small>Business, informatique, guides pratiques</small></div>
-          <div class="mini"><span>💻</span><b>Applications &amp; Logiciels</b><small>Outils de calcul, gestion &amp; productivité</small></div>
-          <div class="mini"><span>🏢</span><b>Locations (Style Hub)</b><small>Espaces, studios &amp; équipements à la demande</small></div>
+        <aside class="visuel" aria-label="Pôles TCO Digital Hub">
+          <div class="mini"><span>📘</span><b>eBooks &amp; Livres</b><small>Guides complets inclus &amp; téléchargeables</small></div>
+          <div class="mini"><span>💻</span><b>Applications &amp; Logiciels</b><small>Outils pratiques pour le quotidien</small></div>
+          <div class="mini"><span>🏢</span><b>Locations</b><small>Espaces, créneaux &amp; équipements</small></div>
         </aside>
       </div>
     </section>
 
-    <!-- Comment ça marche -->
     <section class="section conteneur" id="etapes">
       <div class="encadre-section">
-        <div class="section-entete">
-          <h2>Comment ça marche</h2>
-          <p class="sous-titre">Un parcours simple pensé pour l'achat numérique, la location et le contact direct.</p>
-        </div>
+        <h2>Comment ça marche</h2>
         <ol class="etapes">
-          <li><strong>1. Sélectionne ton offre</strong><span>Choisis un eBook, un livre, un logiciel ou une location et ajuste la quantité ou la durée.</span></li>
-          <li><strong>2. Règle ou réserve</strong><span>Utilise PayPal (dès que le Client ID est actif) ou valide ta commande/réservation directe.</span></li>
-          <li><strong>3. Accède &amp; reçois ton suivi</strong><span>Retrouve tes liens/récapitulatifs dans « Mon panier » ou reçois le suivi via <code>cholsen62@gmail.com</code>.</span></li>
+          <li><strong>1. Choisis</strong><span>Ajoute un eBook, un livre, un logiciel ou une location au panier.</span></li>
+          <li><strong>2. Valide ta commande</strong><span>Renseigne tes infos, valide en 1 clic, paie via PayPal ou envoie par email.</span></li>
+          <li><strong>3. Lis &amp; télécharge</strong><span>Ouvre tes eBooks directement dans le lecteur ou télécharge-les dans le panier.</span></li>
         </ol>
       </div>
     </section>
 
-    <!-- Catalogue & Locations -->
     <section class="section conteneur" id="catalogue-section">
       <div class="encadre-section">
-        <div class="section-entete">
-          <h2>Catalogue &amp; Locations</h2>
-          <p class="sous-titre">Filtre par univers : eBooks, Livres, Applications/Logiciels, Locations ou Favoris. Clique sur un titre pour voir tous les détails.</p>
-        </div>
+        <h2>Catalogue &amp; Locations</h2>
+        <p class="sous-titre">Filtre par catégorie, clique sur un titre pour lire les détails, ou clique sur <strong>Lire / Télécharger</strong> pour les eBooks.</p>
 
         <div class="outils">
           <label class="recherche">
@@ -140,24 +135,36 @@
         </div>
 
         <div class="catalogue" id="catalogue"></div>
-        <p class="message-vide" id="aucun-resultat" hidden>Aucune offre ne correspond à ta recherche. Essaie un autre mot-clé ou réinitialise les filtres.</p>
+        <p class="message-vide" id="aucun-resultat" hidden>Aucune offre ne correspond. Essaie un autre mot ou un autre filtre.</p>
       </div>
     </section>
 
-    <!-- Panier & Réservation -->
     <section class="section conteneur" id="panier">
       <div class="encadre-section">
-        <div class="section-entete">
-          <h2>Mon panier &amp; Réservation</h2>
-          <p class="sous-titre">Gère tes articles numériques et tes locations avant validation.</p>
-        </div>
+        <h2>Mon panier &amp; Commande</h2>
+        <p class="sous-titre">Complète tes informations si besoin, puis valide ta commande, utilise PayPal ou envoie par email.</p>
 
         <div class="panier-boite">
           <div id="liste-panier"></div>
 
           <div class="panier-total">
-            <span>Total estimé</span>
+            <span>Total</span>
             <strong id="total-panier">0 €</strong>
+          </div>
+
+          <div class="champs-commande">
+            <label>
+              <span>Ton nom ou prénom</span>
+              <input type="text" id="client-nom" placeholder="Ex. : Client TCO">
+            </label>
+            <label>
+              <span>Ton email</span>
+              <input type="email" id="client-email" placeholder="Ex. : client@exemple.com">
+            </label>
+            <label class="champ-large">
+              <span>Précision (créneau de location, adresse de livre ou message)</span>
+              <input type="text" id="client-note" placeholder="Ex. : Location le 10 décembre / Envoi Kigali">
+            </label>
           </div>
 
           <div id="zone-paypal" hidden>
@@ -166,68 +173,64 @@
           </div>
 
           <div class="panier-boutons">
-            <a href="#" class="bouton" id="bouton-commander-mail">Valider / Commander par email</a>
-            <button type="button" class="bouton bouton-contour" id="bouton-vider">Vider le panier</button>
+            <button type="button" class="bouton" id="bouton-valider-commande" disabled>Valider la commande</button>
+            <a href="#" class="bouton bouton-contour" id="bouton-commander-mail">Commander par email</a>
+            <button type="button" class="bouton bouton-contour" id="bouton-vider" disabled>Vider le panier</button>
           </div>
+
           <p class="message-commande" id="message-commande" role="status"></p>
           <div class="telechargements" id="telechargements" role="status"></div>
         </div>
       </div>
     </section>
 
-    <!-- Avis clients -->
     <section class="section conteneur" id="avis">
       <div class="encadre-section">
-        <div class="section-entete">
-          <h2>Retours &amp; Expérience TCO Studio</h2>
-          <p class="sous-titre">Ce que recherchent nos lecteurs, utilisateurs d'outils et porteurs de projets.</p>
-        </div>
+        <h2>Retours &amp; Expérience TCO Studio</h2>
         <div class="avis-grille">
           <article class="avis-carte">
             <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-            <p>« Des guides clairs et structurés pour passer de l'idée à l'action sans se perdre dans la théorie. »</p>
-            <strong>— Lecteur Business &amp; Startup</strong>
+            <p>« Des eBooks concrets, structurés et faciles à lire directement pour passer à l'action. »</p>
+            <strong>— Lecteur eBooks TCO</strong>
           </article>
           <article class="avis-carte">
             <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-            <p>« Les outils de calcul et de suivi budgétaire sont légers, rapides et faciles à utiliser au quotidien. »</p>
-            <strong>— Utilisateur Applications TCO</strong>
+            <p>« Des outils et logiciels simples qui aident à organiser ses chiffres et ses projets. »</p>
+            <strong>— Utilisateur Logiciels</strong>
           </article>
           <article class="avis-carte">
             <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-            <p>« Le fait de centraliser ressources numériques et locations sur une même interface rend le suivi très pratique. »</p>
-            <strong>— Partenaire &amp; Client Location</strong>
+            <p>« Un espace centralisé pour consulter les offres, réserver ou contacter directement T.C.O. »</p>
+            <strong>— Partenaire &amp; Location</strong>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="section conteneur" id="faq">
       <div class="encadre-section">
         <h2>Questions fréquentes</h2>
         <div class="faq">
           <details>
-            <summary>Que peut-on acheter ou réserver sur TCO Digital Hub / TCO Studio ?</summary>
-            <p>Tu y retrouves des <strong>eBooks</strong>, des <strong>livres</strong>, des <strong>applications &amp; logiciels</strong> ainsi que des offres de <strong>location</strong> (espaces, matériel, créneaux) organisées par catégorie.</p>
+            <summary>Comment se passe une commande ou une location sur le site ?</summary>
+            <p>Tu ajoutes tes articles au panier, tu renseignes éventuellement ton nom/email/créneau, puis tu cliques sur <strong>Valider la commande</strong> (pour débloquer immédiatement les eBooks/ressources et enregistrer ton reçu local) ou sur <strong>Commander par email</strong> pour envoyer le récapitulatif à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
           </details>
           <details>
-            <summary>Comment fonctionne le paiement PayPal ?</summary>
-            <p>Le compte marchand enregistré est <strong>TCO Digital Hub / TCO Studio</strong> (ID <code>#CBWCJUQ5KN9TU</code>, libellé relevé <code>TCODIGITALH</code>). Dès que ton <code>PAYPAL_CLIENT_ID</code> est collé dans <code>script.js</code>, le bouton PayPal officiel s'affiche dans le panier ; tu peux aussi envoyer ta commande directe par email.</p>
+            <summary>Comment lire ou télécharger les eBooks ?</summary>
+            <p>Chaque eBook dispose d'un bouton <strong>Lire / Télécharger</strong> sur sa fiche et apparaît dans <strong>Mes téléchargements &amp; accès</strong> après validation de commande.</p>
           </details>
           <details>
-            <summary>Comment se passe la livraison des eBooks, livres ou locations ?</summary>
-            <p>Les produits numériques et liens associés s'affichent dans « Mes téléchargements / suivis » après validation, et toute demande de livre physique ou de location est confirmée directement avec <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong>.</p>
+            <summary>Comment payer avec PayPal ?</summary>
+            <p>Le compte marchand enregistré est <strong>TCO Digital Hub / TCO Studio</strong> (ID <code>#CBWCJUQ5KN9TU</code>, email <code>tchibinda.christ@gmail.com</code>, relevé <code>TCODIGITALH</code>). Dès que ton <code>PAYPAL_CLIENT_ID</code> est collé dans <code>script.js</code>, les boutons PayPal officiels apparaissent dans le panier.</p>
           </details>
           <details>
-            <summary>Comment contacter directement l'éditeur ?</summary>
-            <p>Par téléphone au <a href="tel:+250796144304">+250796144304</a> ou par email à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> (compte PayPal : <code>tchibinda.christ@gmail.com</code>).</p>
+            <summary>Comment joindre l'éditeur directement ?</summary>
+            <p>Téléphone : <a href="tel:+250796144304">+250796144304</a> • Email : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> • Instagram : <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Mentions légales, CGV / CGU & Confidentialité -->
     <section class="section conteneur page-legale" id="legal" aria-label="Informations légales">
       <div class="encadre-section">
         <h2>Mentions légales, Conditions de vente &amp; Confidentialité</h2>
@@ -235,36 +238,33 @@
 
         <section id="mentions" class="carte-legale">
           <h3>1. Mentions légales</h3>
-          <p><strong>Nom de la plateforme / structure :</strong> TCO Digital Hub / TCO Studio</p>
-          <p><strong>Responsable / Éditeur :</strong> TCHIBINDA CHRISLAIN OLSEN — Signature officielle : <strong>T.C.O</strong></p>
-          <p><strong>Activité déclarée (profil marchand) :</strong> Services de programmation informatique, traitement de données et conception de systèmes intégrés — Libellé relevé : <code>TCODIGITALH</code> — ID marchand PayPal : <code>#CBWCJUQ5KN9TU</code></p>
+          <p><strong>Plateforme :</strong> TCO Digital Hub / TCO Studio</p>
+          <p><strong>Éditeur :</strong> TCHIBINDA CHRISLAIN OLSEN — Signature : <strong>T.C.O</strong></p>
+          <p><strong>Activité :</strong> Services de programmation informatique, traitement de données et conception de systèmes intégrés — Libellé relevé : <code>TCODIGITALH</code> — ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
           <p><strong>Adresse :</strong> Kigali, Gisozi, Kibanza 0000, RWANDA (Gisozi after school belge)</p>
           <p><strong>Téléphone :</strong> <a href="tel:+250796144304">+250796144304</a></p>
-          <p><strong>Email de contact :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> (Email compte PayPal : <code>tchibinda.christ@gmail.com</code>)</p>
+          <p><strong>Email :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> (PayPal : <code>tchibinda.christ@gmail.com</code>)</p>
+          <p><strong>Instagram :</strong> <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/kryslainritch/</a></p>
           <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc.)</p>
         </section>
 
         <section id="cgv" class="carte-legale">
-          <h3>2. Conditions générales de vente, d'utilisation et de location (CGV / CGU)</h3>
-          <p><strong>Objet :</strong> Mise à disposition d'eBooks, de livres, d'applications/logiciels et d'offres de location.</p>
-          <p><strong>Tarifs :</strong> Les montants affichés sur le catalogue sont indiqués en euros (€) à titre indicatif ou de facturation selon le mode de règlement choisi.</p>
-          <p><strong>Contenus numériques &amp; logiciels :</strong> L'accès ou le téléchargement est destiné à un usage personnel ou professionnel autorisé, sans redistribution non autorisée.</p>
-          <p><strong>Livres &amp; Locations :</strong> Pour toute expédition de livre ou réservation de location, les modalités précises (disponibilité, horaires/dates, remise ou retrait à Kigali) sont confirmées avec l'éditeur.</p>
-          <p><strong>Réclamations &amp; support :</strong> Toute question ou réclamation peut être adressée à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> ou au <a href="tel:+250796144304">+250796144304</a>.</p>
+          <h3>2. Conditions générales de vente, d'utilisation et de location</h3>
+          <p><strong>Objet :</strong> Fourniture d'eBooks, de livres, d'applications/logiciels et d'offres de location.</p>
+          <p><strong>Prix :</strong> Indiqués en euros (€) à titre indicatif/commercial selon les modalités convenues.</p>
+          <p><strong>Livres &amp; Locations :</strong> Les dates, créneaux, disponibilités et modalités de remise ou retrait à Kigali sont confirmés avec l'éditeur.</p>
+          <p><strong>Support :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> ou <a href="tel:+250796144304">+250796144304</a>.</p>
         </section>
 
         <section id="confidentialite" class="carte-legale">
           <h3>3. Politique de confidentialité</h3>
-          <p><strong>Données locales :</strong> Ce site enregistre dans le stockage local de ton navigateur (<code>localStorage</code>) ton panier, tes favoris, tes suivis/téléchargements enregistrés et le thème d'affichage (clair ou sombre).</p>
-          <p><strong>Paiement :</strong> Lorsqu'un paiement est effectué via PayPal, le traitement financier relève des services et de la politique de confidentialité de PayPal.</p>
-          <p><strong>Contact données :</strong> Pour toute demande d'information ou de suppression de suivi lié à ton échange avec le site, écris à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
+          <p>Ce site enregistre localement dans ton navigateur (<code>localStorage</code>) ton panier, tes favoris, tes commandes/accès et ton thème. Les paiements PayPal suivent les règles de confidentialité de PayPal.</p>
         </section>
       </div>
     </section>
 
   </main>
 
-  <!-- Pied de page -->
   <footer class="pied" id="contact">
     <div class="conteneur pied-grille">
       <div class="pied-bloc">
@@ -276,14 +276,14 @@
         </p>
         <p>Édité par <strong>TCHIBINDA CHRISLAIN OLSEN</strong>.</p>
         <p>Kigali, Gisozi, Kibanza 0000, RWANDA (Gisozi after school belge)</p>
-        <p class="code-ligne">ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
+        <p>ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
       </div>
       <div class="pied-bloc">
         <h3>Navigation &amp; Légal</h3>
         <ul>
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-          <li><a href="#panier">Panier &amp; Réservation</a></li>
+          <li><a href="#panier">Panier &amp; Commande</a></li>
           <li><a href="#mentions">Mentions légales</a></li>
           <li><a href="#cgv">Conditions de vente</a></li>
           <li><a href="#confidentialite">Confidentialité</a></li>
@@ -295,9 +295,7 @@
         <p>Email : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
         <p>PayPal : <code>tchibinda.christ@gmail.com</code></p>
         <p class="reseaux">
-          <a href="#" aria-label="Facebook">Facebook</a>
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="TikTok">TikTok</a>
+          <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">Instagram (@kryslainritch)</a>
         </p>
       </div>
     </div>
@@ -306,7 +304,7 @@
 
   <a href="#accueil" class="haut" id="retour-haut" aria-label="Retour en haut de la page">↑</a>
 
-  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails de l'offre">
+  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails et lecteur">
     <form method="dialog"><button class="fermer" aria-label="Fermer">✕</button></form>
     <div id="details-contenu"></div>
   </dialog>
