@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TCO Digital Hub / TCO Studio par TCHIBINDA CHRISLAIN OLSEN (T.C.O) : eBooks, livres, logiciels et locations.">
+  <meta name="description" content="TCO Digital Hub / TCO Studio par TCHIBINDA CHRISLAIN OLSEN (T.C.O) : eBooks illustrés, livres, logiciels et locations.">
   <meta name="keywords" content="TCO Digital Hub, TCO Studio, TCHIBINDA CHRISLAIN OLSEN, eBooks, livres, logiciels, applications, locations, Kigali">
   <meta name="author" content="TCHIBINDA CHRISLAIN OLSEN (T.C.O)">
   <meta name="theme-color" content="#091e42">
@@ -13,7 +13,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="TCO Digital Hub / TCO Studio">
-  <meta property="og:description" content="eBooks, livres, logiciels et locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).">
+  <meta property="og:description" content="eBooks mis en page, livres, logiciels et locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,10 +34,16 @@
   <header class="entete">
     <nav class="menu conteneur" aria-label="Navigation principale">
       <a href="#accueil" class="logo" aria-label="TCO Digital Hub / TCO Studio">
-        <svg class="logo-svg" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="36" height="36" rx="11" fill="#1d5eff" stroke="#7ab0ff" stroke-width="1.5"/>
+        <svg class="logo-svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tcoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1d5eff"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#tcoGrad)" stroke="#93c5fd" stroke-width="1.5"/>
           <path d="M10 13H30M20 13V28" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="31" cy="28" r="4.5" fill="#0ea5e9"/>
+          <circle cx="30.5" cy="27.5" r="4.5" fill="#ffffff"/>
         </svg>
         <span class="logo-text">
           <strong>TCO Digital Hub</strong>
@@ -51,7 +57,7 @@
       <ul class="liens" id="liens-menu">
         <li><a href="#accueil">Accueil</a></li>
         <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-        <li><a href="#avis">Avis</a></li>
+        <li><a href="#themes-ebooks">Thèmes eBooks</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#legal">Mentions &amp; CGV</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -70,44 +76,33 @@
     <section class="hero" id="accueil">
       <div class="conteneur hero-grille">
         <div class="hero-texte">
-          <span class="sur-titre">TCO Studio • eBooks, Livres, Logiciels &amp; Locations</span>
-          <h1>Le numérique, les livres et les locations réunis</h1>
-          <p><strong>TCO Digital Hub / TCO Studio</strong> te propose des eBooks complets prêts à lire, des livres, des logiciels et applications, ainsi que des offres de location structurées.</p>
+          <span class="sur-titre">TCO Studio • Édition Illustrée, Logiciels &amp; Locations</span>
+          <h1>eBooks mis en page, livres, logiciels &amp; locations</h1>
+          <p><strong>TCO Digital Hub / TCO Studio</strong> propose des eBooks illustrés et structurés débloqués après commande, des livres, des applications/logiciels et des offres de location.</p>
           <div class="hero-actions">
-            <a href="#catalogue-section" class="bouton bouton-clair">Explorer le catalogue</a>
-            <a href="#panier" class="bouton bouton-contour-clair">Voir mon panier</a>
+            <a href="#catalogue-section" class="bouton bouton-clair">Découvrir les offres</a>
+            <a href="#panier" class="bouton bouton-contour-clair">Panier &amp; Déblocage</a>
           </div>
 
           <div class="rassurance-grille">
-            <div class="rassurance-item"><strong>⚡ Accès immédiat</strong><span>Lecture &amp; téléchargement</span></div>
-            <div class="rassurance-item"><strong>🔒 PayPal T.C.O</strong><span><code>#CBWCJUQ5KN9TU</code></span></div>
+            <div class="rassurance-item"><strong>🔐 Accès après achat</strong><span>eBooks débloqués après validation</span></div>
+            <div class="rassurance-item"><strong>💳 PayPal T.C.O</strong><span><code>#CBWCJUQ5KN9TU</code></span></div>
             <div class="rassurance-item"><strong>📱 Instagram</strong><span><a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a></span></div>
           </div>
         </div>
 
-        <aside class="visuel" aria-label="Pôles TCO Digital Hub">
-          <div class="mini"><span>📘</span><b>eBooks &amp; Livres</b><small>Guides complets inclus &amp; téléchargeables</small></div>
-          <div class="mini"><span>💻</span><b>Applications &amp; Logiciels</b><small>Outils pratiques pour le quotidien</small></div>
-          <div class="mini"><span>🏢</span><b>Locations</b><small>Espaces, créneaux &amp; équipements</small></div>
+        <aside class="visuel" aria-label="Aperçu visuel TCO Studio">
+          <div class="mini"><span>📘</span><b>eBooks Illustrés</b><small>Mise en page, schémas &amp; chapitres</small></div>
+          <div class="mini"><span>💻</span><b>Logiciels &amp; Apps</b><small>Outils de calcul &amp; gestion</small></div>
+          <div class="mini"><span>🏢</span><b>Locations &amp; Livres</b><small>Espaces, créneaux &amp; ouvrages</small></div>
         </aside>
-      </div>
-    </section>
-
-    <section class="section conteneur" id="etapes">
-      <div class="encadre-section">
-        <h2>Comment ça marche</h2>
-        <ol class="etapes">
-          <li><strong>1. Choisis</strong><span>Ajoute un eBook, un livre, un logiciel ou une location au panier.</span></li>
-          <li><strong>2. Valide ta commande</strong><span>Renseigne tes infos, valide en 1 clic, paie via PayPal ou envoie par email.</span></li>
-          <li><strong>3. Lis &amp; télécharge</strong><span>Ouvre tes eBooks directement dans le lecteur ou télécharge-les dans le panier.</span></li>
-        </ol>
       </div>
     </section>
 
     <section class="section conteneur" id="catalogue-section">
       <div class="encadre-section">
         <h2>Catalogue &amp; Locations</h2>
-        <p class="sous-titre">Filtre par catégorie, clique sur un titre pour lire les détails, ou clique sur <strong>Lire / Télécharger</strong> pour les eBooks.</p>
+        <p class="sous-titre">Ajoute tes articles au panier puis valide ta commande pour débloquer la lecture et le téléchargement des eBooks.</p>
 
         <div class="outils">
           <label class="recherche">
@@ -141,8 +136,8 @@
 
     <section class="section conteneur" id="panier">
       <div class="encadre-section">
-        <h2>Mon panier &amp; Commande</h2>
-        <p class="sous-titre">Complète tes informations si besoin, puis valide ta commande, utilise PayPal ou envoie par email.</p>
+        <h2>Mon panier &amp; Déblocage</h2>
+        <p class="sous-titre">Valide ta commande (ou paie via PayPal / email) pour débloquer tes eBooks mis en page dans <strong>Mes achats débloqués</strong>.</p>
 
         <div class="panier-boite">
           <div id="liste-panier"></div>
@@ -155,15 +150,15 @@
           <div class="champs-commande">
             <label>
               <span>Ton nom ou prénom</span>
-              <input type="text" id="client-nom" placeholder="Ex. : Client TCO">
+              <input type="text" id="client-nom" placeholder="Ex. : Jean Dupont">
             </label>
             <label>
               <span>Ton email</span>
               <input type="email" id="client-email" placeholder="Ex. : client@exemple.com">
             </label>
             <label class="champ-large">
-              <span>Précision (créneau de location, adresse de livre ou message)</span>
-              <input type="text" id="client-note" placeholder="Ex. : Location le 10 décembre / Envoi Kigali">
+              <span>Précision (créneau de location, adresse de livraison ou message)</span>
+              <input type="text" id="client-note" placeholder="Ex. : Location journée à Gisozi / Envoi livre">
             </label>
           </div>
 
@@ -173,7 +168,7 @@
           </div>
 
           <div class="panier-boutons">
-            <button type="button" class="bouton" id="bouton-valider-commande" disabled>Valider la commande</button>
+            <button type="button" class="bouton" id="bouton-valider-commande" disabled>Valider &amp; Débloquer mes achats</button>
             <a href="#" class="bouton bouton-contour" id="bouton-commander-mail">Commander par email</a>
             <button type="button" class="bouton bouton-contour" id="bouton-vider" disabled>Vider le panier</button>
           </div>
@@ -184,24 +179,30 @@
       </div>
     </section>
 
-    <section class="section conteneur" id="avis">
+    <section class="section conteneur" id="themes-ebooks">
       <div class="encadre-section">
-        <h2>Retours &amp; Expérience TCO Studio</h2>
-        <div class="avis-grille">
-          <article class="avis-carte">
-            <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-            <p>« Des eBooks concrets, structurés et faciles à lire directement pour passer à l'action. »</p>
-            <strong>— Lecteur eBooks TCO</strong>
+        <h2>Thèmes d'eBooks TCO Studio</h2>
+        <p class="sous-titre">Des pistes structurées avec mise en page éditoriale, visuels et chapitres pour enrichir ton catalogue.</p>
+        <div class="themes-grille">
+          <article class="theme-carte">
+            <span class="theme-badge">Thème 01</span>
+            <h3>Entreprendre &amp; Signer ses 1ers Clients</h3>
+            <p>Validation d'idée, offre claire, tarification et prospection pas à pas avec schémas d'action.</p>
           </article>
-          <article class="avis-carte">
-            <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-            <p>« Des outils et logiciels simples qui aident à organiser ses chiffres et ses projets. »</p>
-            <strong>— Utilisateur Logiciels</strong>
+          <article class="theme-carte">
+            <span class="theme-badge">Thème 02</span>
+            <h3>Réseaux, Systèmes &amp; Logique IT</h3>
+            <p>Topologies, sous-réseaux, VLANs, diagnostic méthodique et bonnes pratiques illustrées.</p>
           </article>
-          <article class="avis-carte">
-            <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-            <p>« Un espace centralisé pour consulter les offres, réserver ou contacter directement T.C.O. »</p>
-            <strong>— Partenaire &amp; Location</strong>
+          <article class="theme-carte">
+            <span class="theme-badge">Thème 03</span>
+            <h3>Focus, Discipline &amp; Organisation</h3>
+            <p>Planification hebdomadaire, classement numérique, lutte contre la dispersion et suivi d'objectifs.</p>
+          </article>
+          <article class="theme-carte">
+            <span class="theme-badge">Thème 04</span>
+            <h3>Budget, Trésorerie &amp; Croissance</h3>
+            <p>Suivi des revenus et charges, tableaux de bord simples et gestion saine des ressources.</p>
           </article>
         </div>
       </div>
@@ -212,20 +213,16 @@
         <h2>Questions fréquentes</h2>
         <div class="faq">
           <details>
-            <summary>Comment se passe une commande ou une location sur le site ?</summary>
-            <p>Tu ajoutes tes articles au panier, tu renseignes éventuellement ton nom/email/créneau, puis tu cliques sur <strong>Valider la commande</strong> (pour débloquer immédiatement les eBooks/ressources et enregistrer ton reçu local) ou sur <strong>Commander par email</strong> pour envoyer le récapitulatif à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
+            <summary>Pourquoi les eBooks ne se téléchargent pas librement avant l'achat ?</summary>
+            <p>Les boutons de lecture et de téléchargement d'eBook sont réservés aux articles achetés/validés dans <strong>Mes achats débloqués</strong>. (Note : sur un site statique GitHub Pages, une protection anti-copie absolue côté serveur nécessite un système de paiement/livraison externe.)</p>
           </details>
           <details>
-            <summary>Comment lire ou télécharger les eBooks ?</summary>
-            <p>Chaque eBook dispose d'un bouton <strong>Lire / Télécharger</strong> sur sa fiche et apparaît dans <strong>Mes téléchargements &amp; accès</strong> après validation de commande.</p>
+            <summary>Comment sont mis en page les eBooks ?</summary>
+            <p>Chaque eBook dispose d'une couverture TCO Studio, d'une illustration vectorielle, de chapitres hiérarchisés, d'encadrés clés et d'un export structuré.</p>
           </details>
           <details>
-            <summary>Comment payer avec PayPal ?</summary>
-            <p>Le compte marchand enregistré est <strong>TCO Digital Hub / TCO Studio</strong> (ID <code>#CBWCJUQ5KN9TU</code>, email <code>tchibinda.christ@gmail.com</code>, relevé <code>TCODIGITALH</code>). Dès que ton <code>PAYPAL_CLIENT_ID</code> est collé dans <code>script.js</code>, les boutons PayPal officiels apparaissent dans le panier.</p>
-          </details>
-          <details>
-            <summary>Comment joindre l'éditeur directement ?</summary>
-            <p>Téléphone : <a href="tel:+250796144304">+250796144304</a> • Email : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> • Instagram : <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>.</p>
+            <summary>Comment payer ou contacter T.C.O ?</summary>
+            <p>Compte PayPal : <code>#CBWCJUQ5KN9TU</code> (<code>tchibinda.christ@gmail.com</code>, relevé <code>TCODIGITALH</code>). Contact direct : <a href="tel:+250796144304">+250796144304</a>, <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>, Instagram <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>.</p>
           </details>
         </div>
       </div>
@@ -250,15 +247,14 @@
 
         <section id="cgv" class="carte-legale">
           <h3>2. Conditions générales de vente, d'utilisation et de location</h3>
-          <p><strong>Objet :</strong> Fourniture d'eBooks, de livres, d'applications/logiciels et d'offres de location.</p>
-          <p><strong>Prix :</strong> Indiqués en euros (€) à titre indicatif/commercial selon les modalités convenues.</p>
-          <p><strong>Livres &amp; Locations :</strong> Les dates, créneaux, disponibilités et modalités de remise ou retrait à Kigali sont confirmés avec l'éditeur.</p>
-          <p><strong>Support :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> ou <a href="tel:+250796144304">+250796144304</a>.</p>
+          <p><strong>Objet :</strong> Fourniture d'eBooks mis en page, de livres, d'applications/logiciels et d'offres de location.</p>
+          <p><strong>Prix &amp; Accès :</strong> Tarifs affichés en euros (€). L'accès aux eBooks débloqués est destiné à l'acheteur.</p>
+          <p><strong>Livres &amp; Locations :</strong> Dates, créneaux et modalités de remise/retrait à Kigali confirmés avec l'éditeur.</p>
         </section>
 
         <section id="confidentialite" class="carte-legale">
           <h3>3. Politique de confidentialité</h3>
-          <p>Ce site enregistre localement dans ton navigateur (<code>localStorage</code>) ton panier, tes favoris, tes commandes/accès et ton thème. Les paiements PayPal suivent les règles de confidentialité de PayPal.</p>
+          <p>Stockage local dans ton navigateur (<code>localStorage</code>) pour le panier, les favoris, les achats débloqués et le thème. Les paiements PayPal suivent les règles de PayPal.</p>
         </section>
       </div>
     </section>
@@ -283,7 +279,7 @@
         <ul>
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-          <li><a href="#panier">Panier &amp; Commande</a></li>
+          <li><a href="#panier">Panier &amp; Déblocage</a></li>
           <li><a href="#mentions">Mentions légales</a></li>
           <li><a href="#cgv">Conditions de vente</a></li>
           <li><a href="#confidentialite">Confidentialité</a></li>
@@ -304,7 +300,7 @@
 
   <a href="#accueil" class="haut" id="retour-haut" aria-label="Retour en haut de la page">↑</a>
 
-  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails et lecteur">
+  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails ou lecteur eBook">
     <form method="dialog"><button class="fermer" aria-label="Fermer">✕</button></form>
     <div id="details-contenu"></div>
   </dialog>
