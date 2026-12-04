@@ -1,50 +1,65 @@
 "use strict";
 
 // =====================================
-// 1. CATALOGUE (eBooks créés, Livres, Logiciels & Locations)
+// 1. CATALOGUE (eBooks mis en page verrouillés jusqu'achat, Livres, Logiciels & Locations)
 // =====================================
 const PRODUITS = [
   {
     id: 1,
-    nom: "Entreprendre de Zéro à Client (eBook)",
+    nom: "Entreprendre de Zéro à Client",
     unite: "",
-    description: "Passer d'une idée concrète à tes premiers clients avec méthode.",
+    description: "eBook illustré : valider une idée, créer une offre et signer ses premiers clients.",
     prix: 5,
     ancienPrix: 8,
     categorie: "ebooks",
-    labelType: "eBook",
+    labelType: "eBook Illustré",
     icone: "📘",
     etiquette: "Populaire",
-    details: "eBook TCO Studio : valider un besoin réel, construire une offre claire, fixer un prix juste et prospecter efficacement.",
-    contenuEbook: "CHAPITRE 1 — PARTIR D'UN PROBLÈME RÉEL\nObserve ce que les gens cherchent à résoudre chaque jour plutôt que de deviner.\n\nCHAPITRE 2 — CONSTRUIRE UNE OFFRE CLAIRE\nDéfinis exactement ce que tu livres, en combien de temps et pour quel résultat.\n\nCHAPITRE 3 — PREMIERS CLIENTS & SUIVI\nPropose ton offre simplement, recueille les retours et améliore chaque version."
+    details: "eBook mis en page par TCO Studio avec schéma de lancement, chapitres pratiques et encadrés d'action.",
+    encadreCle: "Règle T.C.O : valide l'intérêt réel avant d'investir lourdement, puis livre une promesse claire.",
+    chapitres: [
+      { titre: "Chapitre 1 — Identifier un besoin concret", texte: "Observe les problèmes récurrents autour de toi et formule une proposition de valeur simple en une phrase." },
+      { titre: "Chapitre 2 — Construire une offre lisible", texte: "Précise ce que le client reçoit, le format, le délai et un tarif clair sans ambiguïté." },
+      { titre: "Chapitre 3 — Trouver ses premiers retours", texte: "Présente ton offre directement à des personnes ciblées, écoute leurs objections et affine ton produit." }
+    ]
   },
   {
     id: 2,
-    nom: "Fondamentaux Informatique & Réseaux (eBook)",
+    nom: "Fondamentaux Informatique & Réseaux",
     unite: "",
-    description: "Comprendre systèmes, réseaux, IP, DNS et logique numérique.",
+    description: "eBook illustré : systèmes, adressage, VLANs, diagnostic et bonnes pratiques.",
     prix: 8,
     ancienPrix: null,
     categorie: "ebooks",
-    labelType: "eBook",
+    labelType: "eBook Illustré",
     icone: "💻",
     etiquette: "Nouveau",
-    details: "eBook TCO Studio : comprendre comment communiquent les machines, comment fonctionne le web et structurer ses bases techniques.",
-    contenuEbook: "CHAPITRE 1 — ARCHITECTURE & DONNÉES\nComment un appareil stocke, traite et transmet l'information.\n\nCHAPITRE 2 — RÉSEAUX, ROUTAGE & VLANs\nComprendre les adresses, passerelles, sous-réseaux et segmentation.\n\nCHAPITRE 3 — BONNES PRATIQUES\nSauvegardes, sécurité de base et méthode de diagnostic pas à pas."
+    details: "eBook structuré par TCO Studio pour comprendre l'architecture des systèmes, la segmentation réseau et la méthode de dépannage.",
+    encadreCle: "Méthode T.C.O : vérifie toujours la couche physique, l'adressage et la résolution avant de conclure.",
+    chapitres: [
+      { titre: "Chapitre 1 — Architecture & traitement", texte: "Comprendre le rôle du processeur, de la mémoire, du stockage et des protocoles de communication." },
+      { titre: "Chapitre 2 — Segmentation & routage", texte: "Isoler les flux (comme les VLANs), définir les passerelles et contrôler la circulation des paquets." },
+      { titre: "Chapitre 3 — Diagnostic & fiabilité", texte: "Isoler une panne étape par étape, documenter la configuration et sécuriser les sauvegardes." }
+    ]
   },
   {
     id: 3,
-    nom: "Organisation, Focus & Exécution (eBook)",
+    nom: "Focus, Discipline & Organisation",
     unite: "",
-    description: "Structurer ses projets, ses fichiers et son rythme de travail.",
+    description: "eBook illustré : planification hebdomadaire, classement et constance.",
     prix: 6,
     ancienPrix: 9,
     categorie: "ebooks",
-    labelType: "eBook",
+    labelType: "eBook Illustré",
     icone: "📗",
     etiquette: "eBook",
-    details: "eBook TCO Studio : transformer des objectifs ambitieux en tâches simples et mesurables chaque semaine.",
-    contenuEbook: "CHAPITRE 1 — CLARIFIER SES PRIORITÉS\nChoisis 1 à 2 objectifs majeurs par période pour éviter l'éparpillement.\n\nCHAPITRE 2 — SYSTÈME DE NOTES & FICHIERS\nClasse tes documents de façon logique pour retrouver tout en quelques secondes.\n\nCHAPITRE 3 — REVUE HEBDOMADAIRE\nFais le point chaque semaine sur ce qui a avancé et ce qu'il faut ajuster."
+    details: "eBook mis en page avec méthode de revue hebdomadaire et organisation des dossiers numériques.",
+    encadreCle: "Règle T.C.O : limite-toi aux priorités essentielles de la semaine et clôture chaque session par une action concrète.",
+    chapitres: [
+      { titre: "Chapitre 1 — Trier l'essentiel", texte: "Distingue l'urgence bruyante de l'importance réelle pour ton projet et tes études." },
+      { titre: "Chapitre 2 — Classer ses fichiers", texte: "Utilise une arborescence sobre et des noms de fichiers clairs pour tout retrouver immédiatement." },
+      { titre: "Chapitre 3 — Tenir dans la durée", texte: "Installe un point fixe hebdomadaire pour ajuster ton rythme sans culpabilité." }
+    ]
   },
   {
     id: 4,
@@ -58,7 +73,7 @@ const PRODUITS = [
     icone: "📖",
     etiquette: "Livre",
     details: "Ouvrage dédié à la structuration de projet, la relation client et le suivi opérationnel.",
-    contenuEbook: ""
+    chapitres: []
   },
   {
     id: 5,
@@ -72,7 +87,7 @@ const PRODUITS = [
     icone: "📚",
     etiquette: "Édition TCO",
     details: "Un livre pratique pour organiser ses offres, suivre ses engagements et faire évoluer ses projets.",
-    contenuEbook: ""
+    chapitres: []
   },
   {
     id: 6,
@@ -86,7 +101,7 @@ const PRODUITS = [
     icone: "🧮",
     etiquette: "Outil",
     details: "Application web légère et rapide utilisable sur ordinateur comme sur mobile.",
-    contenuEbook: ""
+    chapitres: []
   },
   {
     id: 7,
@@ -100,7 +115,7 @@ const PRODUITS = [
     icone: "💰",
     etiquette: "Nouveau",
     details: "Outil de suivi budgétaire conçu pour garder une vision nette de ses entrées et sorties.",
-    contenuEbook: ""
+    chapitres: []
   },
   {
     id: 8,
@@ -114,7 +129,7 @@ const PRODUITS = [
     icone: "🏢",
     etiquette: "Location",
     details: "Offre de location à la journée pour travailler, préparer un projet ou recevoir un rendez-vous.",
-    contenuEbook: ""
+    chapitres: []
   },
   {
     id: 9,
@@ -128,13 +143,10 @@ const PRODUITS = [
     icone: "🎛️",
     etiquette: "Dispo",
     details: "Réservation de créneau et matériel pour sessions de travail, présentations ou démonstrations.",
-    contenuEbook: ""
+    chapitres: []
   }
 ];
 
-// =====================================
-// 2. IDENTITÉ & PAYPAL
-// =====================================
 const MARCHAND_TCO = {
   nomEntreprise: "TCO Digital Hub / TCO Studio",
   editeur: "TCHIBINDA CHRISLAIN OLSEN",
@@ -148,7 +160,7 @@ const MARCHAND_TCO = {
   instagram: "https://www.instagram.com/kryslainritch/"
 };
 
-// Colle ici ton Client ID REST PayPal (public) quand tu souhaites afficher les boutons SDK PayPal.
+// Colle ici ton Client ID REST PayPal (public) pour activer les boutons SDK PayPal.
 const PAYPAL_CLIENT_ID = "";
 
 const CLES = {
@@ -158,9 +170,6 @@ const CLES = {
   achats: "tco-hub-achats"
 };
 
-// =====================================
-// 3. OUTILS
-// =====================================
 function lire(cle, defaut) {
   try {
     const val = localStorage.getItem(cle);
@@ -190,22 +199,39 @@ function prixHtml(p) {
   return `<s class="ancien-prix">${formaterPrix(p.ancienPrix)}</s> ${formaterPrix(p.prix)}${unite}`;
 }
 
-function telechargerEbookFichier(p) {
-  const texte = `${p.nom}\nÉditeur : ${MARCHAND_TCO.editeur} (${MARCHAND_TCO.signature})\nPlateforme : ${MARCHAND_TCO.nomEntreprise}\n\n${p.details}\n\n----------------------------------------\n\n${p.contenuEbook}`;
-  const blob = new Blob([texte], { type: "text/plain;charset=utf-8" });
+function estDebloque(id) {
+  return achetes.includes(id);
+}
+
+function exporterEbookHtml(p) {
+  const chapitresHtml = (p.chapitres || []).map(function (c) {
+    return `<section style="margin-bottom:18px;padding:14px;border:1px solid #dbe4f0;border-radius:10px;">
+      <h2 style="margin:0 0 6px;font-size:1.05rem;color:#1d5eff;">${c.titre}</h2>
+      <p style="margin:0;line-height:1.6;">${c.texte}</p>
+    </section>`;
+  }).join("");
+
+  const htmlDoc = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>${p.nom} – ${MARCHAND_TCO.nomEntreprise}</title></head><body style="font-family:Arial,sans-serif;max-width:740px;margin:32px auto;padding:24px;color:#0f1c33;">
+    <div style="background:#091e42;color:#fff;padding:20px;border-radius:12px;margin-bottom:20px;">
+      <div style="font-size:0.8rem;opacity:0.85;">${MARCHAND_TCO.nomEntreprise} • ${MARCHAND_TCO.editeur} (${MARCHAND_TCO.signature})</div>
+      <h1 style="margin:8px 0 4px;">${p.nom}</h1>
+      <p style="margin:0;opacity:0.9;">${p.details}</p>
+    </div>
+    ${chapitresHtml}
+    <div style="background:#f0f9ff;border-left:4px solid #0ea5e9;padding:12px 14px;border-radius:8px;">${p.encadreCle || ""}</div>
+  </body></html>`;
+
+  const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
-  const lien = document.createElement("a");
-  lien.href = url;
-  lien.download = p.nom.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt";
-  document.body.appendChild(lien);
-  lien.click();
-  lien.remove();
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = p.nom.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-tco-studio.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 }
 
-// =====================================
-// 4. ÉTAT & DOM
-// =====================================
 let panier = lire(CLES.panier, []);
 let favoris = lire(CLES.favoris, []);
 let achetes = lire(CLES.achats, []);
@@ -240,9 +266,6 @@ const boutonTheme = document.getElementById("bouton-theme");
 const burger = document.getElementById("burger");
 const liensMenu = document.getElementById("liens-menu");
 
-// =====================================
-// 5. AFFICHAGE CATALOGUE
-// =====================================
 function afficherProduits() {
   const q = texteRecherche.trim().toLowerCase();
 
@@ -264,10 +287,7 @@ function afficherProduits() {
   catalogue.innerHTML = liste.map(function (p) {
     const estFav = favoris.includes(p.id);
     const badge = p.ancienPrix ? "-" + Math.round(100 - (p.prix / p.ancienPrix) * 100) + " %" : p.etiquette;
-    const actionLabel = p.categorie === "locations" ? "Réserver" : "Ajouter";
-    const boutonEbook = p.contenuEbook
-      ? `<button type="button" class="bouton bouton-contour bouton-petit" data-action="lire-ebook" data-id="${p.id}">Lire / Télécharger</button>`
-      : "";
+    const actionLabel = p.categorie === "locations" ? "Réserver" : "Ajouter au panier";
 
     return `
       <article class="carte">
@@ -285,22 +305,14 @@ function afficherProduits() {
           <h3><button type="button" class="lien-titre" data-action="details" data-id="${p.id}">${p.nom}</button></h3>
           <p class="description">${p.description}</p>
           <div class="carte-bas">
-            <div class="carte-prix-ligne">
-              <span class="prix">${prixHtml(p)}</span>
-            </div>
-            <div class="carte-actions">
-              <button type="button" class="bouton bouton-petit" data-action="ajouter" data-id="${p.id}">${actionLabel}</button>
-              ${boutonEbook}
-            </div>
+            <span class="prix">${prixHtml(p)}</span>
+            <button type="button" class="bouton" data-action="ajouter" data-id="${p.id}">${actionLabel}</button>
           </div>
         </div>
       </article>`;
   }).join("");
 }
 
-// =====================================
-// 6. PANIER & COMMANDE
-// =====================================
 function calculerTotal() {
   return panier.reduce(function (somme, l) { return somme + trouverProduit(l.id).prix * l.quantite; }, 0);
 }
@@ -393,9 +405,6 @@ function afficherPanier() {
   zonePaypal.hidden = panier.length === 0;
 }
 
-// =====================================
-// 7. LECTEUR EBOOK, DÉTAILS, PAYPAL & ACCÈS
-// =====================================
 function basculerFavori(id) {
   if (favoris.includes(id)) favoris = favoris.filter(function (f) { return f !== id; });
   else favoris.push(id);
@@ -409,20 +418,48 @@ function appliquerTheme(theme) {
   boutonTheme.setAttribute("aria-label", theme === "sombre" ? "Activer le mode clair" : "Activer le mode sombre");
 }
 
-function ouvrirDetails(id, focusEbook) {
+function renduLecteurEbook(p) {
+  const chapitresHtml = (p.chapitres || []).map(function (c) {
+    return `<div class="ebook-chapitre"><h4>${c.titre}</h4><p>${c.texte}</p></div>`;
+  }).join("");
+
+  return `
+    <div class="ebook-livre">
+      <div class="ebook-entete">
+        <div>
+          <span class="type-tag">Édition débloquée • ${MARCHAND_TCO.nomEntreprise}</span>
+          <h3 style="margin:4px 0 0;">${p.nom}</h3>
+          <small style="color:var(--texte-doux);">Par ${MARCHAND_TCO.editeur} (${MARCHAND_TCO.signature})</small>
+        </div>
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="50" height="50" rx="14" fill="#1d5eff"/>
+          <path d="M14 18H42M28 18V40" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="42" cy="39" r="6" fill="#0ea5e9"/>
+        </svg>
+      </div>
+      ${chapitresHtml}
+      ${p.encadreCle ? `<div class="ebook-encadre">${p.encadreCle}</div>` : ""}
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="bouton" data-action="telecharger-ebook" data-id="${p.id}">Télécharger l'eBook (.html)</button>
+      </div>
+    </div>`;
+}
+
+function ouvrirDetails(id, modeLecteur) {
   const p = trouverProduit(id);
   if (!p) return;
-  const blocEbook = p.contenuEbook
-    ? `
-      <div class="ebook-extrait">
-        <h4>Contenu de l'eBook — ${MARCHAND_TCO.nomEntreprise}</h4>
-        <p>${p.contenuEbook}</p>
-      </div>
-      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
-        <button type="button" class="bouton" data-action="telecharger-ebook" data-id="${p.id}">Télécharger l'eBook (.txt)</button>
-        <button type="button" class="bouton bouton-contour" data-action="ajouter-details" data-id="${p.id}">Ajouter au panier</button>
-      </div>`
-    : `<div style="margin-top:14px;"><button type="button" class="bouton" data-action="ajouter-details" data-id="${p.id}">Ajouter au panier</button></div>`;
+
+  if (modeLecteur && p.chapitres && p.chapitres.length > 0 && estDebloque(p.id)) {
+    document.getElementById("details-contenu").innerHTML = renduLecteurEbook(p);
+    dialogue.showModal();
+    return;
+  }
+
+  const statutEbook = p.chapitres && p.chapitres.length > 0
+    ? (estDebloque(p.id)
+        ? `<button type="button" class="bouton bouton-contour" data-action="lire-ebook" data-id="${p.id}">Ouvrir l'eBook débloqué</button>`
+        : `<p class="message-commande">🔒 eBook mis en page inclus : ajoute-le au panier et valide la commande pour débloquer la lecture et le téléchargement.</p>`)
+    : "";
 
   document.getElementById("details-contenu").innerHTML = `
     <div class="couverture cat-${p.categorie}"><span aria-hidden="true">${p.icone}</span></div>
@@ -430,14 +467,16 @@ function ouvrirDetails(id, focusEbook) {
     <h3>${p.nom}</h3>
     <p>${p.details}</p>
     <p class="prix">${prixHtml(p)}</p>
-    ${blocEbook}`;
+    ${statutEbook}
+    <div style="margin-top:14px;">
+      <button type="button" class="bouton" data-action="ajouter-details" data-id="${p.id}">Ajouter au panier</button>
+    </div>`;
   dialogue.showModal();
-  if (focusEbook) dialogue.scrollTop = 140;
 }
 
 function chargerPayPal() {
   if (!PAYPAL_CLIENT_ID) {
-    zonePaypal.innerHTML = `<p class="message-commande">Compte PayPal : <code>${MARCHAND_TCO.paypalMerchantId}</code> (<code>${MARCHAND_TCO.paypalEmail}</code>). Ajoute ton <code>PAYPAL_CLIENT_ID</code> dans <code>script.js</code> pour afficher les boutons SDK PayPal, ou utilise <strong>Valider la commande</strong> / <strong>Commander par email</strong>.</p>`;
+    zonePaypal.innerHTML = `<p class="message-commande">Compte PayPal : <code>${MARCHAND_TCO.paypalMerchantId}</code> (<code>${MARCHAND_TCO.paypalEmail}</code>). Ajoute ton <code>PAYPAL_CLIENT_ID</code> dans <code>script.js</code> pour activer le bouton PayPal, ou utilise <strong>Valider &amp; Débloquer mes achats</strong> / <strong>Commander par email</strong>.</p>`;
     return;
   }
   const script = document.createElement("script");
@@ -477,7 +516,7 @@ function terminerCommande() {
   ecrire(CLES.achats, achetes);
   panier = [];
   mettreAJourPanier();
-  messageCommande.textContent = "Commande enregistrée pour " + nomClient + (noteClient ? " (" + noteClient + ")" : "") + ". Tes accès / téléchargements sont disponibles ci-dessous.";
+  messageCommande.textContent = "Commande validée pour " + nomClient + (noteClient ? " (" + noteClient + ")" : "") + ". Tes accès débloqués sont ci-dessous.";
   afficherAchats();
 }
 
@@ -487,20 +526,17 @@ function afficherAchats() {
     return;
   }
   telechargements.innerHTML = `
-    <h3>Mes téléchargements &amp; suivis</h3>
+    <h3>Mes achats débloqués</h3>
     <ul>${achetes.map(function (id) {
       const p = trouverProduit(id);
       if (!p) return "";
-      if (p.contenuEbook) {
-        return `<li><strong>${p.nom}</strong> — <button type="button" data-action="lire-ebook" data-id="${p.id}">Lire</button> • <button type="button" data-action="telecharger-ebook" data-id="${p.id}">Télécharger (.txt)</button></li>`;
+      if (p.chapitres && p.chapitres.length > 0) {
+        return `<li><strong>${p.nom}</strong> — <button type="button" data-action="lire-ebook" data-id="${p.id}">Lire mis en page</button> • <button type="button" data-action="telecharger-ebook" data-id="${p.id}">Télécharger (.html)</button></li>`;
       }
       return `<li><strong>${p.nom} (${p.labelType})</strong> — Suivi via ${MARCHAND_TCO.contactEmail} / ${MARCHAND_TCO.telephone}</li>`;
     }).join("")}</ul>`;
 }
 
-// =====================================
-// 8. ÉVÉNEMENTS, PWA & DÉMARRAGE
-// =====================================
 catalogue.addEventListener("click", function (e) {
   const bouton = e.target.closest("[data-action]");
   if (!bouton) return;
@@ -514,7 +550,6 @@ catalogue.addEventListener("click", function (e) {
   }
   if (bouton.dataset.action === "favori") basculerFavori(id);
   if (bouton.dataset.action === "details") ouvrirDetails(id, false);
-  if (bouton.dataset.action === "lire-ebook") ouvrirDetails(id, true);
 });
 
 listePanier.addEventListener("click", function (e) {
@@ -533,7 +568,7 @@ telechargements.addEventListener("click", function (e) {
   const p = trouverProduit(Number(bouton.dataset.id));
   if (!p) return;
   if (bouton.dataset.action === "lire-ebook") ouvrirDetails(p.id, true);
-  if (bouton.dataset.action === "telecharger-ebook") telechargerEbookFichier(p);
+  if (bouton.dataset.action === "telecharger-ebook") exporterEbookHtml(p);
 });
 
 if (boutonValiderCommande) {
@@ -564,10 +599,14 @@ dialogue.addEventListener("click", function (e) {
     ajouterAuPanier(Number(btnAjouter.dataset.id));
     dialogue.close();
   }
+  const btnLire = e.target.closest("[data-action='lire-ebook']");
+  if (btnLire) {
+    ouvrirDetails(Number(btnLire.dataset.id), true);
+  }
   const btnDl = e.target.closest("[data-action='telecharger-ebook']");
   if (btnDl) {
     const p = trouverProduit(Number(btnDl.dataset.id));
-    if (p) telechargerEbookFichier(p);
+    if (p) exporterEbookHtml(p);
   }
 });
 
