@@ -1,7 +1,7 @@
 {
   "name": "TCO Digital Hub / TCO Studio",
   "short_name": "TCO Hub",
-  "description": "eBooks, Livres, Applications, Logiciels & Locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).",
+  "description": "eBooks mis en page, Livres, Applications, Logiciels & Locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
