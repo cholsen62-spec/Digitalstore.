@@ -464,3 +464,27 @@ code {
   .hero-grille, .pied-grille, .rassurance-grille { grid-template-columns: 1fr; }
   .encadre-section { padding: 18px; }
 }
+
+/* =====================================
+   10. BOUTON INSTALLATION APPLICATION (PWA)
+   ===================================== */
+.bouton-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #06142d;
+  font: 700 0.85rem var(--police-corps);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.bouton-install:hover {
+  transform: translateY(-2px);
+  background: #38bdf8;
+}
+.bouton-install[hidden] {
+  display: none;
+}
