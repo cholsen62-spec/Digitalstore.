@@ -1,310 +1,316 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TCO Digital Hub / TCO Studio par TCHIBINDA CHRISLAIN OLSEN (T.C.O) : eBooks illustrés, livres, logiciels et locations.">
-  <meta name="keywords" content="TCO Digital Hub, TCO Studio, TCHIBINDA CHRISLAIN OLSEN, eBooks, livres, logiciels, applications, locations, Kigali">
-  <meta name="author" content="TCHIBINDA CHRISLAIN OLSEN (T.C.O)">
-  <meta name="theme-color" content="#091e42">
-  <title>TCO Digital Hub / TCO Studio – eBooks, Livres, Logiciels &amp; Locations</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23091e42'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-size='44' fill='%23ffffff' font-family='sans-serif' font-weight='bold'>TCO</text></svg>">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060b1a">
   <link rel="manifest" href="manifest.json">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TCO Digital Hub / TCO Studio">
-  <meta property="og:description" content="eBooks mis en page, livres, logiciels et locations par TCHIBINDA CHRISLAIN OLSEN (T.C.O).">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>TCO Digital Hub — Catalogue &amp; Collection E-Books (N°01 à N°09)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#060b1a;color:#e6edf7;font:17px/1.75 Georgia,serif}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(6,11,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid #1f2a4d}
+    .topbar-in{max-width:1040px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font:bold 14px/1 Arial,sans-serif;color:#fff;letter-spacing:.08em}
+    .brand span{color:#22d3ee}
+    .nav{display:flex;flex-wrap:wrap;gap:6px}
+    .nav button,.btn-sm,.filter-btn{background:#0d1630;color:#e6edf7;border:1px solid #2a3b6e;border-radius:999px;padding:7px 12px;font:bold 12px/1 Arial,sans-serif;cursor:pointer;transition:.15s}
+    .nav button:hover,.btn-sm:hover,.filter-btn:hover{border-color:#22d3ee;color:#22d3ee}
+    .nav button[aria-selected="true"],.filter-btn.active{background:linear-gradient(135deg,#22d3ee,#d4af37);color:#041018;border-color:transparent}
+    .w{max-width:860px;margin:auto;padding:24px}
+    h1{font:2.3rem/1.1 Impact,Arial Black,sans-serif;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #ff2e88,6px 6px 0 #22d3ee;transform:rotate(-1.2deg);margin:14px 0 18px}
+    h2{font:1.5rem Impact,Arial Black,sans-serif;color:#fff;-webkit-text-stroke:1px #000;text-shadow:2px 2px 0 #ff2e88,4px 4px 0 #22d3ee;margin:2.2rem 0 .4rem}
+    .k{font:bold .75rem Arial;color:#d4af37;letter-spacing:.2em;margin-top:14px}
+    .ic{display:inline-block;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;background:#0d1630;border:2px dashed #d4af37;margin-right:8px;font-size:22px}
+    .lg svg{max-width:240px;height:auto}
+    .cv svg,.strip{width:100%;height:auto;border-radius:12px}
+    .hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0d1630,#1b0f3a);border:3px solid #22d3ee;border-radius:18px;padding:10px 18px;margin:20px 0}
+    .hero svg{width:110px;flex:none}
+    .sp{font:bold 17px Comic Sans MS,Arial}
+    .sp b{color:#ff2e88}
+    .cap{font:italic 13px Arial;color:#8aa0c8;text-align:center}
+    .chat{max-width:480px;margin:18px auto;background:#0d1630;border-radius:16px;padding:12px}
+    .chat p{margin:6px 0;padding:8px 12px;border-radius:14px;max-width:82%;font:15px/1.4 Arial}
+    .you{background:#1f2a4d}
+    .me{background:#22d3ee;color:#042;margin-left:auto}
+    .box{background:#0d1630;border:2px solid #d4af37;border-radius:14px;padding:6px 20px 14px;margin:1.8rem 0}
+    .box li{margin:8px 0}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}
+    .card{background:#0d1630;border:1px solid #22d3ee;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .badge{display:inline-block;font:bold 11px/1 Arial,sans-serif;padding:5px 9px;border-radius:999px;background:rgba(34,211,238,.16);color:#22d3ee;letter-spacing:.06em}
+    .card h3{margin:8px 0 6px;font:bold 18px/1.3 Arial,sans-serif;color:#fff}
+    .card p{margin:0;font:14px/1.55 Arial,sans-serif;color:#b8c7e4}
+    .prog-wrap{background:#152247;border-radius:999px;height:10px;overflow:hidden;margin:10px 0 14px}
+    .prog-bar{height:100%;width:0%;background:linear-gradient(90deg,#22d3ee,#d4af37);transition:width .25s}
+    .task-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:4px 0;cursor:pointer}
+    .task-btn.done{text-decoration:line-through;color:#8aa0c8}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:12px}
+    footer{border-top:1px solid #1f2a4d;margin-top:3rem;padding-top:14px;font:13px Arial;color:#8aa0c8;text-align:center}
+    @media (max-width:600px){
+      h1{font-size:1.85rem}
+      .hero{flex-direction:column;text-align:center}
+    }
+    @media print{
+      .topbar,.actions,.filters{display:none!important}
+      body{background:#fff;color:#111}
+      .box,.hero,.chat,.card{background:#fff}
+    }
+  </style>
 </head>
 <body>
-
-  <div class="topbar">
-    <div class="conteneur topbar-inner">
-      <span>✔ Éditeur : <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> • ID PayPal : <code>#CBWCJUQ5KN9TU</code></span>
-      <span class="topbar-contact">
-        <a href="tel:+250796144304">+250796144304</a> • <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> • <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>
-      </span>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">TCO STUDIO <span>· DIGITAL HUB</span></div>
+      <nav class="nav" role="tablist" aria-label="Navigation e-books et catalogue">
+        <button role="tab" aria-selected="true" data-view="catalog">Catalogue (1–9)</button>
+        <button role="tab" aria-selected="false" data-view="01">N°01 · Budget</button>
+        <button role="tab" aria-selected="false" data-view="02">N°02 · Réseaux</button>
+        <button role="tab" aria-selected="false" data-view="03">N°03 · Focus</button>
+        <button role="tab" aria-selected="false" data-view="04">N°04 · Argent</button>
+        <button role="tab" aria-selected="false" data-view="05">N°05 · Identité</button>
+        <button role="tab" aria-selected="false" data-view="06">N°06 · Vente</button>
+        <button role="tab" aria-selected="false" data-view="07">N°07 · IA</button>
+        <button role="tab" aria-selected="false" data-view="08">N°08 · Cyber</button>
+        <button role="tab" aria-selected="false" data-view="09">N°09 · Web</button>
+      </nav>
+      <button class="btn-sm" type="button" onclick="window.print()">Imprimer / PDF</button>
     </div>
-  </div>
-
-  <header class="entete">
-    <nav class="menu conteneur" aria-label="Navigation principale">
-      <a href="#accueil" class="logo" aria-label="TCO Digital Hub / TCO Studio">
-        <svg class="logo-svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="tcoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1d5eff"/>
-              <stop offset="100%" stop-color="#0ea5e9"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#tcoGrad)" stroke="#93c5fd" stroke-width="1.5"/>
-          <path d="M10 13H30M20 13V28" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="30.5" cy="27.5" r="4.5" fill="#ffffff"/>
-        </svg>
-        <span class="logo-text">
-          <strong>TCO Digital Hub</strong>
-          <small>TCO Studio • T.C.O</small>
-        </span>
-      </a>
-
-      <button type="button" class="burger" id="burger"
-              aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens-menu">☰</button>
-
-      <ul class="liens" id="liens-menu">
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-        <li><a href="#themes-ebooks">Thèmes eBooks</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#legal">Mentions &amp; CGV</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="actions">
-        <button type="button" id="bouton-installer" class="bouton-install" hidden>📲 Installer l'app</button>
-        <button type="button" id="bouton-theme" class="bouton-icone" aria-label="Activer le mode sombre">🌙</button>
-        <a href="#panier" class="bouton-panier">🛒 Panier <span id="nombre-panier">0</span></a>
-      </div>
-    </nav>
   </header>
 
-  <main>
+  <svg style="display:none">
+    <defs>
+      <symbol id="m" viewBox="0 0 160 200">
+        <rect x="35" y="120" width="90" height="75" rx="26" fill="#0e7490"/>
+        <text x="80" y="175" font-family="Arial Black" font-size="16" fill="#d4af37" text-anchor="middle">TCO</text>
+        <circle cx="80" cy="85" r="46" fill="#a0632f" stroke="#111" stroke-width="3"/>
+        <polygon points="32,70 40,18 62,48 80,8 98,48 120,18 128,70 110,52 80,60 50,52" fill="#111" stroke="#22d3ee" stroke-width="3"/>
+        <rect x="36" y="62" width="88" height="11" fill="#d4af37" stroke="#111" stroke-width="2"/>
+        <ellipse cx="62" cy="92" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="2"/>
+        <ellipse cx="98" cy="92" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="2"/>
+        <circle cx="64" cy="94" r="7" fill="#1e3a8a"/>
+        <circle cx="100" cy="94" r="7" fill="#1e3a8a"/>
+        <circle cx="67" cy="90" r="3" fill="#fff"/>
+        <circle cx="103" cy="90" r="3" fill="#fff"/>
+        <path d="M64 114 Q80 130 96 114" fill="#fff" stroke="#111" stroke-width="3"/>
+      </symbol>
+      <symbol id="n" viewBox="0 0 160 200">
+        <rect x="35" y="120" width="90" height="75" rx="26" fill="#be185d"/>
+        <path d="M118 40 Q158 40 150 110 Q140 80 126 70Z" fill="#d6246e" stroke="#111" stroke-width="3"/>
+        <circle cx="80" cy="85" r="46" fill="#8a5528" stroke="#111" stroke-width="3"/>
+        <path d="M32 85 Q30 20 80 14 Q130 20 128 85 Q120 50 80 48 Q42 50 32 85Z" fill="#d6246e" stroke="#111" stroke-width="3"/>
+        <circle cx="62" cy="92" r="14" fill="#fff" fill-opacity=".85" stroke="#111" stroke-width="3"/>
+        <circle cx="98" cy="92" r="14" fill="#fff" fill-opacity=".85" stroke="#111" stroke-width="3"/>
+        <path d="M76 92h8" stroke="#111" stroke-width="3"/>
+        <circle cx="64" cy="94" r="6" fill="#7c2d92"/>
+        <circle cx="100" cy="94" r="6" fill="#7c2d92"/>
+        <circle cx="66" cy="91" r="2.5" fill="#fff"/>
+        <circle cx="102" cy="91" r="2.5" fill="#fff"/>
+        <path d="M68 116 Q80 124 92 116" fill="none" stroke="#111" stroke-width="3"/>
+      </symbol>
+      <symbol id="d" viewBox="0 0 160 200">
+        <path d="M15 165 Q0 60 80 35 Q160 60 145 165 Q120 190 80 178 Q40 190 15 165Z" fill="#4b5563" stroke="#111" stroke-width="3"/>
+        <circle cx="58" cy="95" r="16" fill="#fff" stroke="#111" stroke-width="3"/>
+        <circle cx="102" cy="95" r="16" fill="#fff" stroke="#111" stroke-width="3"/>
+        <circle cx="62" cy="99" r="6" fill="#111"/>
+        <circle cx="98" cy="99" r="6" fill="#111"/>
+        <path d="M40 72 L72 86M120 72 L88 86" stroke="#111" stroke-width="5"/>
+        <path d="M50 135 L62 125 L74 137 L86 125 L98 137 L110 125" fill="none" stroke="#111" stroke-width="4"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <section class="hero" id="accueil">
-      <div class="conteneur hero-grille">
-        <div class="hero-texte">
-          <span class="sur-titre">TCO Studio • Édition Illustrée, Logiciels &amp; Locations</span>
-          <h1>eBooks mis en page, livres, logiciels &amp; locations</h1>
-          <p><strong>TCO Digital Hub / TCO Studio</strong> propose des eBooks illustrés et structurés débloqués après commande, des livres, des applications/logiciels et des offres de location.</p>
-          <div class="hero-actions">
-            <a href="#catalogue-section" class="bouton bouton-clair">Découvrir les offres</a>
-            <a href="#panier" class="bouton bouton-contour-clair">Panier &amp; Déblocage</a>
-          </div>
-
-          <div class="rassurance-grille">
-            <div class="rassurance-item"><strong>🔐 Accès après achat</strong><span>eBooks débloqués après validation</span></div>
-            <div class="rassurance-item"><strong>💳 PayPal T.C.O</strong><span><code>#CBWCJUQ5KN9TU</code></span></div>
-            <div class="rassurance-item"><strong>📱 Instagram</strong><span><a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a></span></div>
-          </div>
-        </div>
-
-        <aside class="visuel" aria-label="Aperçu visuel TCO Studio">
-          <div class="mini"><span>📘</span><b>eBooks Illustrés</b><small>Mise en page, schémas &amp; chapitres</small></div>
-          <div class="mini"><span>💻</span><b>Logiciels &amp; Apps</b><small>Outils de calcul &amp; gestion</small></div>
-          <div class="mini"><span>🏢</span><b>Locations &amp; Livres</b><small>Espaces, créneaux &amp; ouvrages</small></div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section conteneur" id="catalogue-section">
-      <div class="encadre-section">
-        <h2>Catalogue &amp; Locations</h2>
-        <p class="sous-titre">Ajoute tes articles au panier puis valide ta commande pour débloquer la lecture et le téléchargement des eBooks.</p>
-
-        <div class="outils">
-          <label class="recherche">
-            <span class="invisible">Rechercher une offre</span>
-            <input type="search" id="recherche-produit" placeholder="🔎 Rechercher un eBook, livre, logiciel ou location…" autocomplete="off">
-          </label>
-
-          <label class="tri">
-            <span class="invisible">Trier les offres</span>
-            <select id="tri-produits">
-              <option value="defaut">Trier : par défaut</option>
-              <option value="prix-asc">Prix croissant</option>
-              <option value="prix-desc">Prix décroissant</option>
-            </select>
-          </label>
-
-          <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie">
-            <button type="button" class="filtre actif" data-filtre="tous">Tous</button>
-            <button type="button" class="filtre" data-filtre="ebooks">eBooks</button>
-            <button type="button" class="filtre" data-filtre="livres">Livres</button>
-            <button type="button" class="filtre" data-filtre="logiciels">Applications &amp; Logiciels</button>
-            <button type="button" class="filtre" data-filtre="locations">Locations</button>
-            <button type="button" class="filtre" data-filtre="favoris">★ Favoris</button>
-          </div>
-        </div>
-
-        <div class="catalogue" id="catalogue"></div>
-        <p class="message-vide" id="aucun-resultat" hidden>Aucune offre ne correspond. Essaie un autre mot ou un autre filtre.</p>
-      </div>
-    </section>
-
-    <section class="section conteneur" id="panier">
-      <div class="encadre-section">
-        <h2>Mon panier &amp; Déblocage</h2>
-        <p class="sous-titre">Valide ta commande (ou paie via PayPal / email) pour débloquer tes eBooks mis en page dans <strong>Mes achats débloqués</strong>.</p>
-
-        <div class="panier-boite">
-          <div id="liste-panier"></div>
-
-          <div class="panier-total">
-            <span>Total</span>
-            <strong id="total-panier">0 €</strong>
-          </div>
-
-          <div class="champs-commande">
-            <label>
-              <span>Ton nom ou prénom</span>
-              <input type="text" id="client-nom" placeholder="Ex. : Jean Dupont">
-            </label>
-            <label>
-              <span>Ton email</span>
-              <input type="email" id="client-email" placeholder="Ex. : client@exemple.com">
-            </label>
-            <label class="champ-large">
-              <span>Précision (créneau de location, adresse de livraison ou message)</span>
-              <input type="text" id="client-note" placeholder="Ex. : Location journée à Gisozi / Envoi livre">
-            </label>
-          </div>
-
-          <div id="zone-paypal" hidden>
-            <p class="message-commande">Paiement PayPal (Compte <code>#CBWCJUQ5KN9TU</code> – Relevé <code>TCODIGITALH</code>) :</p>
-            <div id="paypal-boutons"></div>
-          </div>
-
-          <div class="panier-boutons">
-            <button type="button" class="bouton" id="bouton-valider-commande" disabled>Valider &amp; Débloquer mes achats</button>
-            <a href="#" class="bouton bouton-contour" id="bouton-commander-mail">Commander par email</a>
-            <button type="button" class="bouton bouton-contour" id="bouton-vider" disabled>Vider le panier</button>
-          </div>
-
-          <p class="message-commande" id="message-commande" role="status"></p>
-          <div class="telechargements" id="telechargements" role="status"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section conteneur" id="themes-ebooks">
-      <div class="encadre-section">
-        <h2>Thèmes d'eBooks TCO Studio</h2>
-        <p class="sous-titre">Des pistes structurées avec mise en page éditoriale, visuels et chapitres pour enrichir ton catalogue.</p>
-        <div class="themes-grille">
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 01</span>
-            <h3>Entreprendre &amp; Signer ses 1ers Clients</h3>
-            <p>Validation d'idée, offre claire, tarification et prospection pas à pas avec schémas d'action.</p>
-          </article>
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 02</span>
-            <h3>Réseaux, Systèmes &amp; Logique IT</h3>
-            <p>Topologies, sous-réseaux, VLANs, diagnostic méthodique et bonnes pratiques illustrées.</p>
-          </article>
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 03</span>
-            <h3>Focus, Discipline &amp; Organisation</h3>
-            <p>Planification hebdomadaire, classement numérique, lutte contre la dispersion et suivi d'objectifs.</p>
-          </article>
-          <article class="theme-carte">
-            <span class="theme-badge">Thème 04</span>
-            <h3>Budget, Trésorerie &amp; Croissance</h3>
-            <p>Suivi des revenus et charges, tableaux de bord simples et gestion saine des ressources.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section conteneur" id="faq">
-      <div class="encadre-section">
-        <h2>Questions fréquentes</h2>
-        <div class="faq">
-          <details>
-            <summary>Pourquoi les eBooks ne se téléchargent pas librement avant l'achat ?</summary>
-            <p>Les boutons de lecture et de téléchargement d'eBook sont réservés aux articles achetés/validés dans <strong>Mes achats débloqués</strong>. (Note : sur un site statique GitHub Pages, une protection anti-copie absolue côté serveur nécessite un système de paiement/livraison externe.)</p>
-          </details>
-          <details>
-            <summary>Comment sont mis en page les eBooks ?</summary>
-            <p>Chaque eBook dispose d'une couverture TCO Studio, d'une illustration vectorielle, de chapitres hiérarchisés, d'encadrés clés et d'un export structuré.</p>
-          </details>
-          <details>
-            <summary>Comment payer ou contacter T.C.O ?</summary>
-            <p>Compte PayPal : <code>#CBWCJUQ5KN9TU</code> (<code>tchibinda.christ@gmail.com</code>, relevé <code>TCODIGITALH</code>). Contact direct : <a href="tel:+250796144304">+250796144304</a>, <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>, Instagram <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">@kryslainritch</a>.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section conteneur page-legale" id="legal" aria-label="Informations légales">
-      <div class="encadre-section">
-        <h2>Mentions légales, Conditions de vente &amp; Confidentialité</h2>
-        <p class="sous-titre">Informations officielles de <strong>TCO Digital Hub / TCO Studio</strong>.</p>
-
-        <section id="mentions" class="carte-legale">
-          <h3>1. Mentions légales</h3>
-          <p><strong>Plateforme :</strong> TCO Digital Hub / TCO Studio</p>
-          <p><strong>Éditeur :</strong> TCHIBINDA CHRISLAIN OLSEN — Signature : <strong>T.C.O</strong></p>
-          <p><strong>Activité :</strong> Services de programmation informatique, traitement de données et conception de systèmes intégrés — Libellé relevé : <code>TCODIGITALH</code> — ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
-          <p><strong>Adresse :</strong> Kigali, Gisozi, Kibanza 0000, RWANDA (Gisozi after school belge)</p>
-          <p><strong>Téléphone :</strong> <a href="tel:+250796144304">+250796144304</a></p>
-          <p><strong>Email :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> (PayPal : <code>tchibinda.christ@gmail.com</code>)</p>
-          <p><strong>Instagram :</strong> <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/kryslainritch/</a></p>
-          <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc.)</p>
-        </section>
-
-        <section id="cgv" class="carte-legale">
-          <h3>2. Conditions générales de vente, d'utilisation et de location</h3>
-          <p><strong>Objet :</strong> Fourniture d'eBooks mis en page, de livres, d'applications/logiciels et d'offres de location.</p>
-          <p><strong>Prix &amp; Accès :</strong> Tarifs affichés en euros (€). L'accès aux eBooks débloqués est destiné à l'acheteur.</p>
-          <p><strong>Livres &amp; Locations :</strong> Dates, créneaux et modalités de remise/retrait à Kigali confirmés avec l'éditeur.</p>
-        </section>
-
-        <section id="confidentialite" class="carte-legale">
-          <h3>3. Politique de confidentialité</h3>
-          <p>Stockage local dans ton navigateur (<code>localStorage</code>) pour le panier, les favoris, les achats débloqués et le thème. Les paiements PayPal suivent les règles de PayPal.</p>
-        </section>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="pied" id="contact">
-    <div class="conteneur pied-grille">
-      <div class="pied-bloc">
-        <p class="logo">
-          <span class="logo-text">
-            <strong>TCO Digital Hub</strong>
-            <small>TCO Studio • T.C.O</small>
-          </span>
-        </p>
-        <p>Édité par <strong>TCHIBINDA CHRISLAIN OLSEN</strong>.</p>
-        <p>Kigali, Gisozi, Kibanza 0000, RWANDA (Gisozi after school belge)</p>
-        <p>ID PayPal : <code>#CBWCJUQ5KN9TU</code></p>
-      </div>
-      <div class="pied-bloc">
-        <h3>Navigation &amp; Légal</h3>
-        <ul>
-          <li><a href="#accueil">Accueil</a></li>
-          <li><a href="#catalogue-section">Catalogue &amp; Locations</a></li>
-          <li><a href="#panier">Panier &amp; Déblocage</a></li>
-          <li><a href="#mentions">Mentions légales</a></li>
-          <li><a href="#cgv">Conditions de vente</a></li>
-          <li><a href="#confidentialite">Confidentialité</a></li>
-        </ul>
-      </div>
-      <div class="pied-bloc">
-        <h3>Contact direct</h3>
-        <p>Tél. : <a href="tel:+250796144304">+250796144304</a></p>
-        <p>Email : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
-        <p>PayPal : <code>tchibinda.christ@gmail.com</code></p>
-        <p class="reseaux">
-          <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener noreferrer">Instagram (@kryslainritch)</a>
-        </p>
-      </div>
+  <div class="w">
+    <div class="lg">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/>
+            <stop offset="1" stop-color="#d4af37"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="120" rx="14" fill="#060b1a"/>
+        <polygon points="60,18 94,38 94,78 60,98 26,78 26,38" fill="none" stroke="url(#g)" stroke-width="4"/>
+        <text x="60" y="68" font-family="Arial Black,Arial" font-size="26" fill="url(#g)" text-anchor="middle">TCO</text>
+        <text x="115" y="56" font-family="Arial Black,Arial" font-size="30" fill="#fff" letter-spacing="3">TCO STUDIO</text>
+        <text x="116" y="82" font-family="Arial" font-size="13" fill="#22d3ee" letter-spacing="5">DIGITAL HUB · KIGALI</text>
+      </svg>
     </div>
-    <p class="copyright">© <span id="annee">2026</span> TCO Digital Hub / TCO Studio – TCHIBINDA CHRISLAIN OLSEN (T.C.O). Tous droits réservés.</p>
-  </footer>
 
-  <a href="#accueil" class="haut" id="retour-haut" aria-label="Retour en haut de la page">↑</a>
+    <main id="app"></main>
 
-  <dialog id="fenetre-produit" class="fenetre" aria-label="Détails ou lecteur eBook">
-    <form method="dialog"><button class="fermer" aria-label="Fermer">✕</button></form>
-    <div id="details-contenu"></div>
-  </dialog>
+    <footer>TCHIBINDA CHRISLAIN OLSEN (T.C.O) · +250796144304 · cholsen62@gmail.com · Gisozi, Kigali · Instagram @kryslainritch</footer>
+  </div>
 
-  <script src="script.js"></script>
-</body>
-</html>
+  <script>
+    const BOOKS = {
+      "01": {
+        ready: true,
+        track: "business",
+        edition: "ÉDITION TCO STUDIO · N°01",
+        title: "Lancer un projet avec un petit budget",
+        hue: "190",
+        line1: "Lancer un projet",
+        line2: "avec un petit budget",
+        subtitle: "Idée → Test → Offre → Client",
+        strip: [
+          { bg: "#fff8e7", char: "#m", x: 6, b1: "J'ai une idée géniale !", b2: "Je me lance demain !", bx: 146, stamp: "BAM!", stretch1: true },
+          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Et si personne", b2: "n'achète ? Hein ?", bx: 70, stamp: "GLOUP" },
+          { bg: "#fff8e7", char: "#n", x: 6, b1: "On teste d'abord :", b2: "20 messages, 0 euro.", bx: 146, stamp: "CLAC!" }
+        ],
+        sections: [
+          { ic: "💡", title: "1. L'idée ne vaut rien… toute seule", text: "Tout le monde a des idées. Ce qui compte, c'est qui est prêt à payer pour la tienne. Avant de dessiner un logo, pose-toi une question : quelqu'un a-t-il déjà ce problème ET dépense-t-il déjà de l'argent ou du temps pour le contourner ?" },
+          { ic: "🧪", title: "2. Le test à zéro franc", text: "Fais une affiche numérique, un message WhatsApp, une page simple. Annonce l'offre et demande un acompte symbolique. Un compliment est gratuit ; un acompte, lui, prouve quelque chose." },
+          { ic: "🛠️", title: "3. Le prix : ni cadeau, ni arnaque", text: "Calcule ce que ça te coûte, ce que ça rapporte au client, puis compare avec ce qui existe. Un prix trop bas fait fuir les clients sérieux : ils pensent que ça ne vaut rien." },
+          { ic: "🚀", title: "4. Ton armée de départ : 10 personnes", text: "Pas besoin de 10 000 abonnés. Dix personnes qui parlent de toi autour d'elles valent mieux. Livre vite, demande un avis écrit, montre-le. La confiance est ta monnaie." }
+        ],
+        chat: [
+          { cls: "you", msg: "Salut, c'est quoi ton offre ?" },
+          { cls: "me", msg: "Je t'aide à [résultat] en [délai]. Prix de lancement : [prix]." },
+          { cls: "you", msg: "Ok, je peux réserver ?" },
+          { cls: "me", msg: "Oui ! Un petit acompte bloque ta place." }
+        ],
+        rare: [
+          "Des abonnés sans offre claire ne paient pas : l'audience ne remplace pas la proposition.",
+          "Beaucoup font du bruit pendant des mois sans jamais demander un paiement.",
+          "Un petit raté de délai ou de qualité coûte plus cher en confiance qu'en argent."
+        ],
+        challenge: [
+          "Jour 1 : noter 10 irritants autour de toi",
+          "Jour 2 : choisir un problème, écrire ta phrase d'offre",
+          "Jours 3-4 : contacter 20 personnes",
+          "Jours 5-7 : proposer une pré-vente, noter les retours"
+        ]
+      },
+      "02": {
+        ready: true,
+        track: "tech",
+        edition: "ÉDITION TCO STUDIO · N°02",
+        title: "Informatique, réseaux & administration pratique",
+        hue: "200",
+        line1: "Informatique, réseaux",
+        line2: "& administration pratique",
+        subtitle: "Architecture · VLAN · Diagnostic · Sauvegarde",
+        strip: [
+          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Le Wi-Fi est tombé !", b2: "Panique générale !", bx: 146, stamp: "BZZT" },
+          { bg: "#fff8e7", char: "#n", x: 134, b1: "Calme. Câble, lien,", b2: "IP, DNS. Dans l'ordre.", bx: 70, stamp: "CLIC", stretch2: true },
+          { bg: "#fff8e7", char: "#m", x: 6, b1: "C'était juste", b2: "un câble débranché…", bx: 146, stamp: "OUPS" }
+        ],
+        sections: [
+          { ic: "💡", title: "1. Dessine avant de câbler", text: "Un réseau sans schéma, c'est une ville sans plan. Note : routeur, switch, postes, imprimante, caméra. Dix minutes de crayon évitent des heures de galère." },
+          { ic: "🧪", title: "2. VLAN : séparer pour protéger", text: "Invités, caméras, postes de travail : trois mondes qui ne doivent pas se mélanger. Un VLAN, c'est des cloisons dans un open space : chacun son espace, un seul bâtiment." },
+          { ic: "🛠️", title: "3. Diagnostic de détective", text: "Câble ? Lien allumé ? Adresse IP ? Passerelle ? DNS ? Teste dans cet ordre, change une chose à la fois, note ce que tu fais." },
+          { ic: "🚀", title: "4. Sauvegarde : la règle 3-2-1", text: "3 copies, 2 supports différents, 1 hors du lieu. Et teste la restauration : une sauvegarde jamais testée est un espoir, pas une sauvegarde." }
+        ],
+        chat: [
+          { cls: "you", msg: "Internet marche plus !!" },
+          { cls: "me", msg: "Les voyants du switch sont allumés ?" },
+          { cls: "you", msg: "Non, un est éteint." },
+          { cls: "me", msg: "Reconnecte le câble. On repart !" }
+        ],
+        rare: [
+          "Le mot de passe du routeur reste souvent celui d'usine : change-le dès le premier jour.",
+          "Beaucoup de pannes suivent un changement récent : demande d'abord « qu'est-ce qui a changé ? »",
+          "La documentation est souvent oubliée, puis regrettée."
+        ],
+        challenge: [
+          "Jour 1 : dessiner ton réseau",
+          "Jour 2 : changer les mots de passe par défaut",
+          "Jour 3 : séparer le Wi-Fi invités",
+          "Jours 4-7 : faire et tester une sauvegarde"
+        ]
+      },
+      "03": {
+        ready: true,
+        track: "business",
+        edition: "ÉDITION TCO STUDIO · N°03",
+        title: "Discipline, focus & organisation personnelle",
+        hue: "160",
+        line1: "Discipline, focus",
+        line2: "& organisation personnelle",
+        subtitle: "Sortir de la procrastination, pour de vrai",
+        strip: [
+          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Encore 5 minutes de", b2: "téléphone… promis.", bx: 146, stamp: "SCROLL" },
+          { bg: "#fff8e7", char: "#n", x: 134, b1: "Règle des 5 minutes :", b2: "tu commences, c'est tout.", bx: 70, stamp: "TIC TAC", stretch2: true },
+          { bg: "#fff8e7", char: "#m", x: 6, b1: "…ça fait 1 heure", b2: "que je bosse !?", bx: 146, stamp: "WOW!" }
+        ],
+        sections: [
+          { ic: "💡", title: "1. Procrastiner n'est pas être nul", text: "C'est souvent fuir une tâche floue ou stressante. Découpe-la jusqu'à ce qu'elle paraisse ridiculement petite : « ouvrir le fichier » plutôt que « finir le projet »." },
+          { ic: "🧪", title: "2. Ton environnement décide pour toi", text: "Téléphone dans une autre pièce, un seul onglet, un seul dossier par projet. La volonté s'épuise, le décor reste." },
+          { ic: "🛠️", title: "3. La revue du dimanche", text: "30 minutes : ce qui a avancé, ce qui bloque, trois priorités. Comme un entraîneur qui regarde le match d'hier." },
+          { ic: "🚀", title: "4. La constance bat l'intensité", text: "45 minutes par jour pendant un mois battent un week-end héroïque suivi de trois semaines de silence." }
+        ],
+        chat: [
+          { cls: "me", msg: "Pourquoi tu n'as pas commencé ?" },
+          { cls: "you", msg: "C'est trop gros…" },
+          { cls: "me", msg: "Quelle est la plus petite action ?" },
+          { cls: "you", msg: "Ouvrir le document." },
+          { cls: "me", msg: "Fais-la maintenant." }
+        ],
+        rare: [
+          "La motivation arrive souvent après le début, pas avant.",
+          "Les applis de productivité deviennent parfois une nouvelle façon de procrastiner.",
+          "Dormir assez est une technique de productivité, pas un luxe."
+        ],
+        challenge: [
+          "Jour 1 : un dossier par projet",
+          "Jour 2 : téléphone hors de portée 45 min",
+          "Jours 3-6 : 45 minutes par jour sur UNE tâche",
+          "Jour 7 : première revue hebdomadaire"
+        ]
+      },
+      "04": {
+        ready: true,
+        track: "business",
+        edition: "ÉDITION TCO STUDIO · N°04",
+        title: "Gestion de l'argent, budget & mentalité",
+        hue: "45",
+        line1: "Gestion de l'argent,",
+        line2: "budget & mentalité",
+        subtitle: "Séparer, mesurer, durer",
+        strip: [
+          { bg: "#fff8e7", char: "#m", x: 6, b1: "Les ventes arrivent !", b2: "Je dépense tout !", bx: 146, stamp: "CHING" },
+          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Loyer, frais, impôts…", b2: "Coucou, c'est moi !", bx: 70, stamp: "GRR" },
+          { bg: "#fff8e7", char: "#n", x: 6, b1: "Cash ≠ bénéfice.", b2: "On garde une réserve.", bx: 146, stamp: "TAC!" }
+        ],
+        sections: [
+          { ic: "💡", title: "1. Deux comptes, deux vies", text: "Un pour toi, un pour ton projet. Tu te paies un salaire fixe. Mélanger les deux, c'est ne jamais savoir si ton projet gagne vraiment de l'argent." },
+          { ic: "🧪", title: "2. Mesurer, c'est respirer", text: "Un tableau simple : entrées, sorties, solde. Dix minutes par semaine. Ce qu'on ne mesure pas, on le subit." },
+          { ic: "🛠️", title: "3. Le piège du « je suis rentable »", text: "Tu peux être rentable sur le papier et fauché dans la vraie vie : clients qui paient en retard, stock bloqué, charges fixes. Surveille le cash, pas seulement la marge." },
+          { ic: "🚀", title: "4. Investir sans se brûler", text: "Réserve d'urgence, puis compétences et outils, puis placements. Si on te promet un gain garanti et énorme, c'est le signal d'alerte numéro un." }
+        ],
+        chat: [
+          { cls: "you", msg: "Je double ton argent en 1 mois !" },
+          { cls: "me", msg: "D'où vient le gain ?" },
+          { cls: "you", msg: "Faut me faire confiance…" },
+          { cls: "me", msg: "Alors c'est non, merci !" }
+        ],
+        rare: [
+          "Beaucoup parlent de revenus sans parler des charges ni des délais d'encaissement.",
+          "Les petits abonnements oubliés vident un budget sans bruit.",
+          "Une réserve te donne le droit de dire non à un mauvais client."
+        ],
+        challenge: [
+          "Jour 1 : séparer perso et projet",
+          "Jour 2 : lister tous tes abonnements",
+          "Jours 3-5 : noter chaque dépense",
+          "Jours 6-7 : calculer ton point mort"
+        ]
+      },
+      "05": {
+        ready: true,
+        track: "brand",
+        edition: "ÉDITION TCO STUDIO · N°05",
+        title: "Création digitale, identité & storytelling",
+        hue: "270",
+        line1: "Création digitale, identité",
+        line2: "& storytelling",
+        subtitle: "Un univers qui te ressemble",
+        strip: [
+          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Copie le style du", b2: "voisin, c'est facile !", bx: 146, stamp: "COPIER", stretch2: true },
+          { bg: "#fff8e7", char: "#n", x: 134, b1: "Ton univers : 2 couleurs,", b2: "1 ton, 1 histoire.", bx: 70, stamp: "ZOOM", stretch1: true },
+          { bg: "#fff8e7", char: "#m", x: 6, b1: "Là, ça me", b2: "ressemble enfin !", bx: 146, stamp: "CLAC!" }
+        ],
+        sections: [
+          { ic: "💡", title: "1. Ton univers avant ton logo", text: "Quelles valeurs ? Quel ton ? Quels mots n'utiliseras-tu jamais ? Réponds avant de choisir une couleur." },
+          { ic: "
