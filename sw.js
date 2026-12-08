@@ -1,4 +1,4 @@
-const CACHE_NAME = "tco-digital-hub-v3";
+const CACHE_NAME = "tco-digital-hub-v4";
 const FICHIERS_APP = [
   "./",
   "./index.html",
