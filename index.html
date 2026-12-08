@@ -3,80 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#060b1a">
-  <title>TCO Digital Hub — Catalogue &amp; Collection E-Books (N°01 à N°09)</title>
+  <title>Catalogue TCO Studio — TCO Digital Hub</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#060b1a;color:#e6edf7;font:17px/1.75 Georgia,serif}
-    .topbar{position:sticky;top:0;z-index:20;background:rgba(6,11,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid #1f2a4d}
-    .topbar-in{max-width:1040px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:10px;font:bold 14px/1 Arial,sans-serif;color:#fff;letter-spacing:.08em}
-    .brand span{color:#22d3ee}
-    .nav{display:flex;flex-wrap:wrap;gap:6px}
-    .nav button,.btn-sm,.filter-btn{background:#0d1630;color:#e6edf7;border:1px solid #2a3b6e;border-radius:999px;padding:7px 12px;font:bold 12px/1 Arial,sans-serif;cursor:pointer;transition:.15s}
-    .nav button:hover,.btn-sm:hover,.filter-btn:hover{border-color:#22d3ee;color:#22d3ee}
-    .nav button[aria-selected="true"],.filter-btn.active{background:linear-gradient(135deg,#22d3ee,#d4af37);color:#041018;border-color:transparent}
-    .w{max-width:860px;margin:auto;padding:24px}
-    h1{font:2.3rem/1.1 Impact,Arial Black,sans-serif;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #ff2e88,6px 6px 0 #22d3ee;transform:rotate(-1.2deg);margin:14px 0 18px}
-    h2{font:1.5rem Impact,Arial Black,sans-serif;color:#fff;-webkit-text-stroke:1px #000;text-shadow:2px 2px 0 #ff2e88,4px 4px 0 #22d3ee;margin:2.2rem 0 .4rem}
-    .k{font:bold .75rem Arial;color:#d4af37;letter-spacing:.2em;margin-top:14px}
-    .ic{display:inline-block;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;background:#0d1630;border:2px dashed #d4af37;margin-right:8px;font-size:22px}
-    .lg svg{display:block;width:240px;max-width:100%;height:auto}
-    .cv svg,.strip{display:block;width:100%;height:auto;border-radius:12px}
-    .hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0d1630,#1b0f3a);border:3px solid #22d3ee;border-radius:18px;padding:10px 18px;margin:20px 0}
-    .hero svg{width:110px;height:auto;flex:none}
-    .sp{font:bold 17px Comic Sans MS,Arial}
-    .sp b{color:#ff2e88}
-    .cap{font:italic 13px Arial;color:#8aa0c8;text-align:center}
-    .chat{max-width:480px;margin:18px auto;background:#0d1630;border-radius:16px;padding:12px}
-    .chat p{margin:6px 0;padding:8px 12px;border-radius:14px;max-width:82%;font:15px/1.4 Arial}
-    .you{background:#1f2a4d}
-    .me{background:#22d3ee;color:#042;margin-left:auto}
-    .box{background:#0d1630;border:2px solid #d4af37;border-radius:14px;padding:6px 20px 14px;margin:1.8rem 0}
-    .box li{margin:8px 0}
-    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}
-    .card{background:#0d1630;border:1px solid #22d3ee;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-    .badge{display:inline-block;font:bold 11px/1 Arial,sans-serif;padding:5px 9px;border-radius:999px;background:rgba(34,211,238,.16);color:#22d3ee;letter-spacing:.06em}
-    .card h3{margin:8px 0 6px;font:bold 18px/1.3 Arial,sans-serif;color:#fff}
-    .card p{margin:0;font:14px/1.55 Arial,sans-serif;color:#b8c7e4}
-    .prog-wrap{background:#152247;border-radius:999px;height:10px;overflow:hidden;margin:10px 0 14px}
-    .prog-bar{height:100%;width:0%;background:linear-gradient(90deg,#22d3ee,#d4af37);transition:width .25s}
-    .task-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:4px 0;cursor:pointer}
-    .task-btn.done{text-decoration:line-through;color:#8aa0c8}
-    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:12px}
-    footer{border-top:1px solid #1f2a4d;margin-top:3rem;padding-top:14px;font:13px Arial;color:#8aa0c8;text-align:center}
-    @media (max-width:600px){
-      h1{font-size:1.85rem}
-      .hero{flex-direction:column;text-align:center}
-    }
-    @media print{
-      .topbar,.actions,.filters{display:none!important}
-      body{background:#fff;color:#111}
-      .box,.hero,.chat,.card{background:#fff}
-    }
+    body{margin:0;background:radial-gradient(circle at 20% 0,#1b0f3a,#060b1a 60%);color:#e6edf7;font-family:Arial,sans-serif;min-height:100vh}
+    header{text-align:center;padding:30px 16px 16px}
+    header svg{max-width:340px;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+    h1{font-family:Impact,Arial Black,sans-serif;font-size:2.3rem;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #ff2e88,6px 6px 0 #22d3ee;transform:rotate(-1.5deg);margin:16px 0 8px}
+    header p{color:#9fb2d8;margin:0}
+    .toolbar{max-width:1100px;margin:18px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .filters,.search-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .pill,.btn-action{background:#0d1630;color:#e6edf7;border:1px solid #2a3b6e;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:bold;cursor:pointer;transition:.15s}
+    .pill:hover,.btn-action:hover{border-color:#22d3ee;color:#22d3ee}
+    .pill.active{background:linear-gradient(90deg,#22d3ee,#d4af37);color:#041018;border-color:transparent}
+    input[type="search"]{background:#0d1630;color:#fff;border:1px solid #2a3b6e;border-radius:999px;padding:8px 14px;font-size:13px;min-width:210px;outline:none}
+    input[type="search"]:focus{border-color:#22d3ee}
+    .cart-status{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:#0d1630;border:1px solid #22d3ee;color:#22d3ee;font-size:13px;font-weight:bold}
+    main{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px;max-width:1100px;margin:auto;padding:20px}
+    article{position:relative;background:#0d1630;border:2px solid #1f2a4d;border-radius:16px;padding:14px;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
+    article:hover{transform:translateY(-6px);border-color:#22d3ee;box-shadow:0 12px 30px #22d3ee33}
+    .cover-box{position:relative}
+    .cover-box svg{width:100%;height:auto;border-radius:10px;display:block}
+    .n{position:absolute;top:10px;right:10px;background:#d4af37;color:#111;font-weight:bold;padding:3px 9px;border-radius:20px;font-size:12px;z-index:2}
+    h3{margin:12px 0 4px;font-size:1.05rem;color:#fff}
+    p.desc{color:#9fb2d8;font-size:13.5px;margin:0 0 12px;line-height:1.45}
+    .card-btns{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+    .btn-buy{padding:10px;border:0;border-radius:10px;background:linear-gradient(90deg,#22d3ee,#d4af37);color:#041018;font-weight:bold;cursor:pointer;font-size:13px}
+    .btn-mini{padding:10px 11px;border:1px solid #2a3b6e;border-radius:10px;background:#060b1a;color:#e6edf7;font-weight:bold;cursor:pointer;font-size:12px}
+    .btn-mini:hover{border-color:#22d3ee;color:#22d3ee}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,18,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal-backdrop.open{display:flex}
+    .modal{background:#0d1630;border:2px solid #22d3ee;border-radius:18px;max-width:780px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+    .modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .modal-top h2{margin:0;font-size:1.2rem;color:#fff}
+    .modal-grid{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+    .modal-grid svg{width:100%;height:auto;border-radius:10px}
+    pre{background:#060b1a;border:1px solid #1f2a4d;border-radius:10px;padding:12px;font-size:11.5px;color:#b8c7e4;overflow:auto;max-height:240px;white-space:pre-wrap;word-break:break-all}
+    footer{text-align:center;color:#8aa0c8;font-size:13px;padding:30px 16px}
+    @media (max-width:640px){.modal-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-in">
-      <div class="brand">TCO STUDIO <span>· DIGITAL HUB</span></div>
-      <nav class="nav" role="tablist" aria-label="Navigation e-books et catalogue">
-        <button role="tab" aria-selected="true" data-view="catalog">Catalogue (1–9)</button>
-        <button role="tab" aria-selected="false" data-view="01">N°01 · Budget</button>
-        <button role="tab" aria-selected="false" data-view="02">N°02 · Réseaux</button>
-        <button role="tab" aria-selected="false" data-view="03">N°03 · Focus</button>
-        <button role="tab" aria-selected="false" data-view="04">N°04 · Argent</button>
-        <button role="tab" aria-selected="false" data-view="05">N°05 · Identité</button>
-        <button role="tab" aria-selected="false" data-view="06">N°06 · Vente</button>
-        <button role="tab" aria-selected="false" data-view="07">N°07 · IA</button>
-        <button role="tab" aria-selected="false" data-view="08">N°08 · Cyber</button>
-        <button role="tab" aria-selected="false" data-view="09">N°09 · Web</button>
-      </nav>
-      <button class="btn-sm" type="button" onclick="window.print()">Imprimer / PDF</button>
-    </div>
-  </header>
-
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <symbol id="m" viewBox="0 0 160 200">
@@ -119,594 +86,223 @@
     </defs>
   </svg>
 
-  <div class="w">
-    <div class="lg">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#22d3ee"/>
-            <stop offset="1" stop-color="#d4af37"/>
-          </linearGradient>
-        </defs>
-        <rect width="400" height="120" rx="14" fill="#060b1a"/>
-        <polygon points="60,18 94,38 94,78 60,98 26,78 26,38" fill="none" stroke="url(#g)" stroke-width="4"/>
-        <text x="60" y="68" font-family="Arial Black,Arial" font-size="26" fill="url(#g)" text-anchor="middle">TCO</text>
-        <text x="115" y="56" font-family="Arial Black,Arial" font-size="30" fill="#fff" letter-spacing="3">TCO STUDIO</text>
-        <text x="116" y="82" font-family="Arial" font-size="13" fill="#22d3ee" letter-spacing="5">DIGITAL HUB · KIGALI</text>
-      </svg>
+  <header>
+    <svg id="brandLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#22d3ee"/>
+          <stop offset="1" stop-color="#d4af37"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="120" rx="14" fill="#060b1a"/>
+      <polygon points="60,18 94,38 94,78 60,98 26,78 26,38" fill="none" stroke="url(#g)" stroke-width="4"/>
+      <text x="60" y="68" font-family="Arial Black,Arial" font-size="26" fill="url(#g)" text-anchor="middle">TCO</text>
+      <text x="115" y="56" font-family="Arial Black,Arial" font-size="30" fill="#fff" letter-spacing="3">TCO STUDIO</text>
+      <text x="116" y="82" font-family="Arial" font-size="13" fill="#22d3ee" letter-spacing="5">DIGITAL HUB · KIGALI</text>
+    </svg>
+    <h1>LA COLLECTION TCO</h1>
+    <p>9 guides pro pour passer à l'action</p>
+    <div id="cartStatus" class="cart-status">Panier : 0 guide</div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filtrer par thème">
+      <button type="button" class="pill active" data-filter="all">Tous (01–09)</button>
+      <button type="button" class="pill" data-filter="business">Projet &amp; argent</button>
+      <button type="button" class="pill" data-filter="brand">Identité &amp; vente</button>
+      <button type="button" class="pill" data-filter="tech">Tech, IA &amp; web</button>
     </div>
-
-    <main id="app"></main>
-
-    <footer>TCHIBINDA CHRISLAIN OLSEN (T.C.O) · +250796144304 · cholsen62@gmail.com · Gisozi, Kigali · Instagram @kryslainritch</footer>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Rechercher un guide...">
+      <button type="button" class="btn-action" id="downloadLogoBtn">Télécharger Logo SVG</button>
+    </div>
   </div>
 
+  <main id="catalog"></main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h2 id="modalTitle">Aperçu SVG</h2>
+        <button type="button" class="btn-mini" id="closeModalBtn">Fermer ✕</button>
+      </div>
+      <div class="modal-grid">
+        <div id="modalPreview"></div>
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button type="button" class="btn-buy" style="width:auto;padding:8px 14px" id="copySvgBtn">Copier le SVG</button>
+            <button type="button" class="btn-mini" id="downloadSvgBtn">Télécharger .svg</button>
+          </div>
+          <pre id="modalCode"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>TCHIBINDA CHRISLAIN OLSEN (T.C.O) · +250796144304 · cholsen62@gmail.com · Gisozi, Kigali · Instagram @kryslainritch</footer>
+
   <script>
-    const BOOKS = {
-      "01": {
-        ready: true,
-        track: "business",
-        edition: "ÉDITION TCO STUDIO · N°01",
-        title: "Lancer un projet avec un petit budget",
-        hue: "190",
-        line1: "Lancer un projet",
-        line2: "avec un petit budget",
-        subtitle: "Idée → Test → Offre → Client",
-        strip: [
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "J'ai une idée géniale !", b2: "Je me lance demain !", bx: 146, stamp: "BAM!", stretch1: true },
-          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Et si personne", b2: "n'achète ? Hein ?", bx: 70, stamp: "GLOUP" },
-          { bg: "#fff8e7", char: "#n", x: 6, b1: "On teste d'abord :", b2: "20 messages, 0 euro.", bx: 146, stamp: "CLAC!" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. L'idée ne vaut rien… toute seule", text: "Tout le monde a des idées. Ce qui compte, c'est qui est prêt à payer pour la tienne. Avant de dessiner un logo, pose-toi une question : quelqu'un a-t-il déjà ce problème ET dépense-t-il déjà de l'argent ou du temps pour le contourner ?" },
-          { ic: "🧪", title: "2. Le test à zéro franc", text: "Fais une affiche numérique, un message WhatsApp, une page simple. Annonce l'offre et demande un acompte symbolique. Un compliment est gratuit ; un acompte, lui, prouve quelque chose." },
-          { ic: "🛠️", title: "3. Le prix : ni cadeau, ni arnaque", text: "Calcule ce que ça te coûte, ce que ça rapporte au client, puis compare avec ce qui existe. Un prix trop bas fait fuir les clients sérieux : ils pensent que ça ne vaut rien." },
-          { ic: "🚀", title: "4. Ton armée de départ : 10 personnes", text: "Pas besoin de 10 000 abonnés. Dix personnes qui parlent de toi autour d'elles valent mieux. Livre vite, demande un avis écrit, montre-le. La confiance est ta monnaie." }
-        ],
-        chat: [
-          { cls: "you", msg: "Salut, c'est quoi ton offre ?" },
-          { cls: "me", msg: "Je t'aide à [résultat] en [délai]. Prix de lancement : [prix]." },
-          { cls: "you", msg: "Ok, je peux réserver ?" },
-          { cls: "me", msg: "Oui ! Un petit acompte bloque ta place." }
-        ],
-        rare: [
-          "Des abonnés sans offre claire ne paient pas : l'audience ne remplace pas la proposition.",
-          "Beaucoup font du bruit pendant des mois sans jamais demander un paiement.",
-          "Un petit raté de délai ou de qualité coûte plus cher en confiance qu'en argent."
-        ],
-        challenge: [
-          "Jour 1 : noter 10 irritants autour de toi",
-          "Jour 2 : choisir un problème, écrire ta phrase d'offre",
-          "Jours 3-4 : contacter 20 personnes",
-          "Jours 5-7 : proposer une pré-vente, noter les retours"
-        ]
-      },
-      "02": {
-        ready: true,
-        track: "tech",
-        edition: "ÉDITION TCO STUDIO · N°02",
-        title: "Informatique, réseaux & administration pratique",
-        hue: "200",
-        line1: "Informatique, réseaux",
-        line2: "& administration pratique",
-        subtitle: "Architecture · VLAN · Diagnostic · Sauvegarde",
-        strip: [
-          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Le Wi-Fi est tombé !", b2: "Panique générale !", bx: 146, stamp: "BZZT" },
-          { bg: "#fff8e7", char: "#n", x: 134, b1: "Calme. Câble, lien,", b2: "IP, DNS. Dans l'ordre.", bx: 70, stamp: "CLIC", stretch2: true },
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "C'était juste", b2: "un câble débranché…", bx: 146, stamp: "OUPS" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. Dessine avant de câbler", text: "Un réseau sans schéma, c'est une ville sans plan. Note : routeur, switch, postes, imprimante, caméra. Dix minutes de crayon évitent des heures de galère." },
-          { ic: "🧪", title: "2. VLAN : séparer pour protéger", text: "Invités, caméras, postes de travail : trois mondes qui ne doivent pas se mélanger. Un VLAN, c'est des cloisons dans un open space : chacun son espace, un seul bâtiment." },
-          { ic: "🛠️", title: "3. Diagnostic de détective", text: "Câble ? Lien allumé ? Adresse IP ? Passerelle ? DNS ? Teste dans cet ordre, change une chose à la fois, note ce que tu fais." },
-          { ic: "🚀", title: "4. Sauvegarde : la règle 3-2-1", text: "3 copies, 2 supports différents, 1 hors du lieu. Et teste la restauration : une sauvegarde jamais testée est un espoir, pas une sauvegarde." }
-        ],
-        chat: [
-          { cls: "you", msg: "Internet marche plus !!" },
-          { cls: "me", msg: "Les voyants du switch sont allumés ?" },
-          { cls: "you", msg: "Non, un est éteint." },
-          { cls: "me", msg: "Reconnecte le câble. On repart !" }
-        ],
-        rare: [
-          "Le mot de passe du routeur reste souvent celui d'usine : change-le dès le premier jour.",
-          "Beaucoup de pannes suivent un changement récent : demande d'abord « qu'est-ce qui a changé ? »",
-          "La documentation est souvent oubliée, puis regrettée."
-        ],
-        challenge: [
-          "Jour 1 : dessiner ton réseau",
-          "Jour 2 : changer les mots de passe par défaut",
-          "Jour 3 : séparer le Wi-Fi invités",
-          "Jours 4-7 : faire et tester une sauvegarde"
-        ]
-      },
-      "03": {
-        ready: true,
-        track: "business",
-        edition: "ÉDITION TCO STUDIO · N°03",
-        title: "Discipline, focus & organisation personnelle",
-        hue: "160",
-        line1: "Discipline, focus",
-        line2: "& organisation personnelle",
-        subtitle: "Sortir de la procrastination, pour de vrai",
-        strip: [
-          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Encore 5 minutes de", b2: "téléphone… promis.", bx: 146, stamp: "SCROLL" },
-          { bg: "#fff8e7", char: "#n", x: 134, b1: "Règle des 5 minutes :", b2: "tu commences, c'est tout.", bx: 70, stamp: "TIC TAC", stretch2: true },
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "…ça fait 1 heure", b2: "que je bosse !?", bx: 146, stamp: "WOW!" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. Procrastiner n'est pas être nul", text: "C'est souvent fuir une tâche floue ou stressante. Découpe-la jusqu'à ce qu'elle paraisse ridiculement petite : « ouvrir le fichier » plutôt que « finir le projet »." },
-          { ic: "🧪", title: "2. Ton environnement décide pour toi", text: "Téléphone dans une autre pièce, un seul onglet, un seul dossier par projet. La volonté s'épuise, le décor reste." },
-          { ic: "🛠️", title: "3. La revue du dimanche", text: "30 minutes : ce qui a avancé, ce qui bloque, trois priorités. Comme un entraîneur qui regarde le match d'hier." },
-          { ic: "🚀", title: "4. La constance bat l'intensité", text: "45 minutes par jour pendant un mois battent un week-end héroïque suivi de trois semaines de silence." }
-        ],
-        chat: [
-          { cls: "me", msg: "Pourquoi tu n'as pas commencé ?" },
-          { cls: "you", msg: "C'est trop gros…" },
-          { cls: "me", msg: "Quelle est la plus petite action ?" },
-          { cls: "you", msg: "Ouvrir le document." },
-          { cls: "me", msg: "Fais-la maintenant." }
-        ],
-        rare: [
-          "La motivation arrive souvent après le début, pas avant.",
-          "Les applis de productivité deviennent parfois une nouvelle façon de procrastiner.",
-          "Dormir assez est une technique de productivité, pas un luxe."
-        ],
-        challenge: [
-          "Jour 1 : un dossier par projet",
-          "Jour 2 : téléphone hors de portée 45 min",
-          "Jours 3-6 : 45 minutes par jour sur UNE tâche",
-          "Jour 7 : première revue hebdomadaire"
-        ]
-      },
-      "04": {
-        ready: true,
-        track: "business",
-        edition: "ÉDITION TCO STUDIO · N°04",
-        title: "Gestion de l'argent, budget & mentalité",
-        hue: "45",
-        line1: "Gestion de l'argent,",
-        line2: "budget & mentalité",
-        subtitle: "Séparer, mesurer, durer",
-        strip: [
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "Les ventes arrivent !", b2: "Je dépense tout !", bx: 146, stamp: "CHING" },
-          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Loyer, frais, impôts…", b2: "Coucou, c'est moi !", bx: 70, stamp: "GRR" },
-          { bg: "#fff8e7", char: "#n", x: 6, b1: "Cash ≠ bénéfice.", b2: "On garde une réserve.", bx: 146, stamp: "TAC!" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. Deux comptes, deux vies", text: "Un pour toi, un pour ton projet. Tu te paies un salaire fixe. Mélanger les deux, c'est ne jamais savoir si ton projet gagne vraiment de l'argent." },
-          { ic: "🧪", title: "2. Mesurer, c'est respirer", text: "Un tableau simple : entrées, sorties, solde. Dix minutes par semaine. Ce qu'on ne mesure pas, on le subit." },
-          { ic: "🛠️", title: "3. Le piège du « je suis rentable »", text: "Tu peux être rentable sur le papier et fauché dans la vraie vie : clients qui paient en retard, stock bloqué, charges fixes. Surveille le cash, pas seulement la marge." },
-          { ic: "🚀", title: "4. Investir sans se brûler", text: "Réserve d'urgence, puis compétences et outils, puis placements. Si on te promet un gain garanti et énorme, c'est le signal d'alerte numéro un." }
-        ],
-        chat: [
-          { cls: "you", msg: "Je double ton argent en 1 mois !" },
-          { cls: "me", msg: "D'où vient le gain ?" },
-          { cls: "you", msg: "Faut me faire confiance…" },
-          { cls: "me", msg: "Alors c'est non, merci !" }
-        ],
-        rare: [
-          "Beaucoup parlent de revenus sans parler des charges ni des délais d'encaissement.",
-          "Les petits abonnements oubliés vident un budget sans bruit.",
-          "Une réserve te donne le droit de dire non à un mauvais client."
-        ],
-        challenge: [
-          "Jour 1 : séparer perso et projet",
-          "Jour 2 : lister tous tes abonnements",
-          "Jours 3-5 : noter chaque dépense",
-          "Jours 6-7 : calculer ton point mort"
-        ]
-      },
-      "05": {
-        ready: true,
-        track: "brand",
-        edition: "ÉDITION TCO STUDIO · N°05",
-        title: "Création digitale, identité & storytelling",
-        hue: "270",
-        line1: "Création digitale, identité",
-        line2: "& storytelling",
-        subtitle: "Un univers qui te ressemble",
-        strip: [
-          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Copie le style du", b2: "voisin, c'est facile !", bx: 146, stamp: "COPIER", stretch2: true },
-          { bg: "#fff8e7", char: "#n", x: 134, b1: "Ton univers : 2 couleurs,", b2: "1 ton, 1 histoire.", bx: 70, stamp: "ZOOM", stretch1: true },
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "Là, ça me", b2: "ressemble enfin !", bx: 146, stamp: "CLAC!" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. Ton univers avant ton logo", text: "Quelles valeurs ? Quel ton ? Quels mots n'utiliseras-tu jamais ? Réponds avant de choisir une couleur." },
-          { ic: "🧪", title: "2. Palette & typo, version simple", text: "Deux couleurs dominantes, une d'accent, deux polices maximum. Trop de styles tuent la confiance." },
-          { ic: "🛠️", title: "3. Raconter : situation, obstacle, transformation", text: "Les gens oublient les listes, pas les histoires. Montre un personnage avec un problème, un obstacle, et ce qui change." },
-          { ic: "🚀", title: "4. Publier sans s'épuiser", text: "Un contenu long devient cinq petits formats : carrousel, courte vidéo, citation, anecdote, question. Un rythme tenable vaut mieux qu'un sprint." }
-        ],
-        chat: [
-          { cls: "you", msg: "Ton contenu est cool mais je ne sais pas ce que tu vends." },
-          { cls: "me", msg: "Merci, je clarifie ma promesse." },
-          { cls: "you", msg: "Ajoute un bouton clair !" },
-          { cls: "me", msg: "Fait. Un seul bouton." }
-        ],
-        rare: [
-          "Trop de créateurs ont du style mais aucun appel à l'action clair.",
-          "S'inspirer n'est pas copier : change d'angle, pas seulement de décor.",
-          "La régularité compte plus que la perfection des premiers posts."
-        ],
-        challenge: [
-          "Jour 1 : 2 couleurs + 2 polices",
-          "Jour 2 : écrire ton histoire en 5 phrases",
-          "Jours 3-6 : 1 contenu par jour",
-          "Jour 7 : garder ce qui marche"
-        ]
-      },
-      "06": {
-        ready: true,
-        track: "brand",
-        edition: "ÉDITION TCO STUDIO · N°06",
-        title: "Vendre en ligne : marketing & marque perso",
-        hue: "20",
-        line1: "Vendre en ligne :",
-        line2: "marketing & marque perso",
-        subtitle: "Attirer, convaincre, fidéliser",
-        strip: [
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "Je poste 3 fois !", b2: "Pourquoi 0 vente ?", bx: 146, stamp: "SNIF" },
-          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Parce que tu ne", b2: "demandes jamais…", bx: 70, stamp: "OUCH" },
-          { bg: "#fff8e7", char: "#n", x: 6, b1: "Un message, un prix,", b2: "un bouton. Voilà !", bx: 146, stamp: "PAF!" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. Une niche vaut mieux qu'un océan", text: "« Pour tout le monde » veut dire « pour personne ». Choisis une cible précise et parle comme elle." },
-          { ic: "🧪", title: "2. La page qui convertit", text: "Promesse en gros, preuve juste dessous, prix visible, un seul bouton. Chaque élément en plus est une distraction." },
-          { ic: "🛠️", title: "3. Contenu : éduquer, montrer, prouver", text: "Enseigne un petit truc utile, montre les coulisses, partage un résultat. Termine par une invitation claire." },
-          { ic: "🚀", title: "4. Après la vente, la vraie vente", text: "Un message de suivi, un petit bonus, une demande d'avis. Un client content en ramène d'autres." }
-        ],
-        chat: [
-          { cls: "you", msg: "C'est bien mais c'est cher." },
-          { cls: "me", msg: "Je comprends. Qu'est-ce qui te manque ?" },
-          { cls: "you", msg: "Je veux voir un exemple." },
-          { cls: "me", msg: "Je t'envoie une preuve et un extrait." }
-        ],
-        rare: [
-          "Beaucoup de comptes ont de l'audience mais n'ont jamais présenté d'offre.",
-          "Une objection de prix cache souvent un manque de preuve.",
-          "Les messages de suivi après achat sont rares : donc ils marquent."
-        ],
-        challenge: [
-          "Jour 1 : choisir ta niche",
-          "Jour 2 : écrire ta promesse en 1 phrase",
-          "Jours 3-6 : 1 contenu utile par jour avec appel à l'action",
-          "Jour 7 : compter qui a répondu"
-        ]
-      },
-      "07": {
-        ready: true,
-        track: "tech",
-        edition: "ÉDITION TCO STUDIO · N°07",
-        title: "IA & automatisation pour entrepreneurs",
-        hue: "175",
-        line1: "IA & automatisation",
-        line2: "pour entrepreneurs",
-        subtitle: "Faire plus avec moins, sans perdre le contrôle",
-        strip: [
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "L'IA va tout faire", b2: "à ma place !", bx: 146, stamp: "BZZZ" },
-          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Elle peut aussi inventer…", b2: "avec aplomb.", bx: 70, stamp: "ERREUR", stretch1: true },
-          { bg: "#fff8e7", char: "#n", x: 6, b1: "Donc : je guide,", b2: "je vérifie, je décide.", bx: 146, stamp: "OK!", stretch2: true }
-        ],
-        sections: [
-          { ic: "💡", title: "1. L'IA, ton stagiaire ultra-rapide", text: "Elle rédige, résume, trie, traduit. Mais comme un stagiaire, elle a besoin d'un bon brief et d'un contrôle." },
-          { ic: "🧪", title: "2. Le brief parfait : 4 ingrédients", text: "Contexte, objectif, format, exemple. « Écris un texte » donne du flou ; « écris 3 phrases pour [public], ton chaleureux, comme cet exemple » donne du concret." },
-          { ic: "🛠️", title: "3. Automatiser ce qui se répète", text: "Tout ce que tu fais plus de trois fois par semaine : réponses types, factures, planning. Écris d'abord la procédure à la main, ensuite automatise." },
-          { ic: "🚀", title: "4. Vérifier avant de publier", text: "Chiffres, noms, dates, sources. Une IA peut se tromper avec assurance. Ne confie jamais mots de passe ni données clients à un outil dont tu ignores la politique de données." }
-        ],
-        chat: [
-          { cls: "me", msg: "Résume ce texte en 3 points, ton simple." },
-          { cls: "you", msg: "Voici 3 points…" },
-          { cls: "me", msg: "Source de ce chiffre ?" },
-          { cls: "you", msg: "Je ne peux pas la garantir." }
-        ],
-        rare: [
-          "Le vrai avantage vient de la qualité de ta demande, pas du nom de l'outil.",
-          "Beaucoup publient sans relire ce que l'IA a écrit.",
-          "Plus tu connais ton métier, mieux tu repères les erreurs."
-        ],
-        challenge: [
-          "Jour 1 : lister 5 tâches répétitives",
-          "Jour 2 : écrire un brief en 4 parties",
-          "Jours 3-5 : tester sur une tâche et comparer",
-          "Jours 6-7 : vérifier et documenter ta méthode"
-        ]
-      },
-      "08": {
-        ready: true,
-        track: "tech",
-        edition: "ÉDITION TCO STUDIO · N°08",
-        title: "Cybersécurité & souveraineté numérique",
-        hue: "0",
-        line1: "Cybersécurité &",
-        line2: "souveraineté numérique",
-        subtitle: "Protège tes comptes, tes données, ta réputation",
-        strip: [
-          { bg: "#e9e1ff", char: "#d", x: 6, b1: "Clique ! Tu as gagné", b2: "un iPhone gratuit !", bx: 146, stamp: "CLIC ?" },
-          { bg: "#fff8e7", char: "#n", x: 134, b1: "Lien bizarre :", b2: "on ne clique pas.", bx: 70, stamp: "STOP" },
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "Double auth activée.", b2: "Coffre fermé !", bx: 146, stamp: "CLAC!" }
-        ],
-        sections: [
-          { ic: "💡", title: "1. Le piège le plus simple gagne souvent", text: "Faux message de livraison, faux gain, faux support. Urgence + lien + émotion = méfiance." },
-          { ic: "🧪", title: "2. Mots de passe : phrases longues + coffre", text: "Un gestionnaire de mots de passe, une phrase longue unique par compte important, et la double authentification partout où c'est possible." },
-          { ic: "🛠️", title: "3. Ton téléphone, ton coffre", text: "Mises à jour, verrouillage, sauvegarde, applications officielles seulement. Un téléphone perdu ne doit pas ouvrir ta vie." },
-          { ic: "🚀", title: "4. Plan B quand ça arrive", text: "Changer les accès, prévenir, isoler l'appareil, restaurer. Écris ce plan avant l'incident." }
-        ],
-        chat: [
-          { cls: "you", msg: "Votre colis est bloqué ! Cliquez ici." },
-          { cls: "me", msg: "Je vérifie sur l'app officielle." },
-          { cls: "you", msg: "Urgent ! Dernier délai !" },
-          { cls: "me", msg: "L'urgence est un signal d'alerte." }
-        ],
-        rare: [
-          "Ta boîte mail principale ouvre toutes tes autres portes : protège-la en premier.",
-          "Réutiliser le même mot de passe est une des erreurs les plus courantes.",
-          "Les arnaques jouent sur l'émotion plus que sur la technique."
-        ],
-        challenge: [
-          "Jour 1 : installer un gestionnaire de mots de passe",
-          "Jour 2 : double authentification sur e-mail et réseaux",
-          "Jour 3 : mettre à jour le téléphone",
-          "Jours 4-7 : écrire ton plan B"
-        ]
-      },
-      "09": {
-        ready: true,
-        track: "tech",
-        edition: "ÉDITION TCO STUDIO · N°09",
-        title: "Créer son site web de zéro, comme un pro",
-        hue: "215",
-        line1: "Créer son site web",
-        line2: "de zéro, comme un pro",
-        subtitle: "HTML · CSS · JavaScript · Mise en ligne",
-        strip: [
-          { bg: "#fff8e7", char: "#m", x: 6, b1: "Un écran blanc…", b2: "c'est normal ?", bx: 146, stamp: "HMM" },
-          { bg: "#e9e1ff", char: "#d", x: 134, b1: "Une balise oubliée.", b2: "Mouahaha !", bx: 70, stamp: "BUG!" },
-          { bg: "#fff8e7", char: "#n", x: 6, b1: "Teste, corrige,", b2: "recommence. Normal !", bx: 146, stamp: "FIX!", stretch2: true }
-        ],
-        sections: [
-          { ic: "💡", title: "1. HTML, CSS, JavaScript : le trio", text: "HTML = le squelette, CSS = les vêtements, JavaScript = les muscles. Apprends-les en construisant un vrai petit projet, pas en collectionnant des tutos." },
-          { ic: "🧪", title: "2. Mobile d'abord", text: "La plupart des visiteurs sont sur téléphone. Grilles flexibles, texte lisible, boutons faciles à toucher." },
-          { ic: "🛠️", title: "3. Un site qui vend", text: "Cartes produits claires, panier simple, mentions légales, paiement via un prestataire reconnu." },
-          { ic: "🚀", title: "4. Publier et améliorer", text: "Hébergement gratuit pour démarrer, test sur plusieurs appareils, une amélioration par semaine. Ne stocke jamais de secret dans le JavaScript d'une page : tout y est visible." }
-        ],
-        chat: [
-          { cls: "me", msg: "Mon bouton ne marche pas !" },
-          { cls: "you", msg: "Console du navigateur ouverte ?" },
-          { cls: "me", msg: "Euh… où ça ?" },
-          { cls: "you", msg: "F12. L'erreur est écrite." }
-        ],
-        rare: [
-          "Une erreur affichée est un indice, pas une insulte.",
-          "Copier-coller du code sans le comprendre te piège plus tard.",
-          "Mentions légales et confidentialité font partie d'un site sérieux."
-        ],
-        challenge: [
-          "Jour 1 : page HTML avec titre et image",
-          "Jour 2 : style CSS",
-          "Jours 3-5 : un bouton JavaScript",
-          "Jours 6-7 : publier et tester sur téléphone"
-        ]
-      }
-    };
+    const ITEMS = [
+      { n: "N°01", slug: "cover-01-projet-petit-budget.svg", cat: "business", hue: 190, line1: "Lancer un projet", line2: "avec un petit budget", sub: "Idée → Test → Offre → Client", title: "Lancer un projet avec un petit budget", desc: "Idée → Test → Offre → Client" },
+      { n: "N°02", slug: "cover-02-reseaux-administration.svg", cat: "tech", hue: 200, line1: "Informatique, réseaux", line2: "& admin pratique", sub: "Architecture · VLAN · Diagnostic · Sauvegarde", title: "Informatique, réseaux & administration pratique", desc: "Architecture · VLAN · Diagnostic · Sauvegarde" },
+      { n: "N°03", slug: "cover-03-discipline-focus.svg", cat: "business", hue: 160, line1: "Discipline, focus", line2: "& organisation personnelle", sub: "Sortir de la procrastination, pour de vrai", title: "Discipline, focus & organisation personnelle", desc: "Sortir de la procrastination, pour de vrai" },
+      { n: "N°04", slug: "cover-04-argent-budget-mindset.svg", cat: "business", hue: 45, line1: "Gestion de l'argent,", line2: "budget & mentalité", sub: "Séparer, mesurer, durer", title: "Gestion de l'argent, budget & mentalité", desc: "Séparer, mesurer, durer" },
+      { n: "N°05", slug: "cover-05-creation-identite-storytelling.svg", cat: "brand", hue: 270, line1: "Création digitale, identité", line2: "& storytelling", sub: "Un univers qui te ressemble", title: "Création digitale, identité & storytelling", desc: "Un univers qui te ressemble" },
+      { n: "N°06", slug: "cover-06-vendre-en-ligne.svg", cat: "brand", hue: 20, line1: "Vendre en ligne :", line2: "marketing & marque perso", sub: "Attirer, convaincre, fidéliser", title: "Vendre en ligne : marketing & marque perso", desc: "Attirer, convaincre, fidéliser" },
+      { n: "N°07", slug: "cover-07-ia-automatisation.svg", cat: "tech", hue: 175, line1: "IA & automatisation", line2: "pour entrepreneurs", sub: "Faire plus avec moins, sans perdre le contrôle", title: "IA & automatisation pour entrepreneurs", desc: "Faire plus avec moins, sans perdre le contrôle" },
+      { n: "N°08", slug: "cover-08-cybersecurite-souverainete.svg", cat: "tech", hue: 0, line1: "Cybersécurité &", line2: "souveraineté numérique", sub: "Protège tes comptes, tes données, ta réputation", title: "Cybersécurité & souveraineté numérique", desc: "Protège tes comptes, tes données, ta réputation" },
+      { n: "N°09", slug: "cover-09-creer-site-web.svg", cat: "tech", hue: 215, line1: "Créer son site web", line2: "de zéro, comme un pro", sub: "HTML · CSS · JavaScript · Mise en ligne", title: "Créer son site web de zéro, comme un pro", desc: "HTML · CSS · JavaScript · Mise en ligne" }
+    ];
 
-    const STORAGE_KEY = "tco_studio_ebooks_progress_v9";
-    let currentView = "catalog";
-    let filterMode = "all";
-    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const RAYS = [
+      [1000,300],[985,446],[940,585],[866,711],[768,820],[650,906],[516,966],[373,996],
+      [227,996],[84,966],[-50,906],[-168,820],[-266,712],[-339,585],[-385,446],[-400,300],
+      [-385,155],[-340,16],[-267,-111],[-169,-220],[-50,-306],[83,-366],[226,-396],[373,-396],
+      [516,-366],[649,-307],[768,-221],[866,-112],[939,15],[985,154]
+    ];
 
-    function getDoneMap(bookId) {
-      if (!progress[bookId]) progress[bookId] = [];
-      return new Set(progress[bookId]);
+    const cart = new Set();
+    let activeFilter = "all";
+    let searchQuery = "";
+    let currentModalItem = null;
+
+    function buildCoverSvg(item, includeSymbol = true) {
+      const lines = RAYS.map(([x2, y2]) =>
+        `<line x1="300" y1="300" x2="${x2}" y2="${y2}" stroke="hsl(${item.hue},90%,60%)" stroke-opacity=".12" stroke-width="12"/>`
+      ).join("");
+
+      const sym = includeSymbol ? `
+        <symbol id="m" viewBox="0 0 160 200">
+          <rect x="35" y="120" width="90" height="75" rx="26" fill="#0e7490"/>
+          <text x="80" y="175" font-family="Arial Black" font-size="16" fill="#d4af37" text-anchor="middle">TCO</text>
+          <circle cx="80" cy="85" r="46" fill="#a0632f" stroke="#111" stroke-width="3"/>
+          <polygon points="32,70 40,18 62,48 80,8 98,48 120,18 128,70 110,52 80,60 50,52" fill="#111" stroke="#22d3ee" stroke-width="3"/>
+          <rect x="36" y="62" width="88" height="11" fill="#d4af37" stroke="#111" stroke-width="2"/>
+          <ellipse cx="62" cy="92" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="2"/>
+          <ellipse cx="98" cy="92" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="2"/>
+          <circle cx="64" cy="94" r="7" fill="#1e3a8a"/>
+          <circle cx="100" cy="94" r="7" fill="#1e3a8a"/>
+          <circle cx="67" cy="90" r="3" fill="#fff"/>
+          <circle cx="103" cy="90" r="3" fill="#fff"/>
+          <path d="M64 114 Q80 130 96 114" fill="#fff" stroke="#111" stroke-width="3"/>
+        </symbol>` : "";
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><defs>${sym}<linearGradient id="b-${item.n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${item.hue},70%,14%)"/><stop offset="1" stop-color="#060b1a"/></linearGradient></defs><rect width="600" height="800" fill="url(#b-${item.n})"/>${lines}<use href="#m" x="150" y="110" width="300" height="375"/><text x="40" y="60" font-family="Arial" font-size="16" fill="#d4af37" letter-spacing="6">TCO STUDIO · ${item.n}</text><text x="40" y="560" font-family="Impact,Arial Black" font-size="46" fill="#fff" stroke="#000" stroke-width="1.5">${item.line1}</text><text x="40" y="615" font-family="Impact,Arial Black" font-size="46" fill="hsl(${item.hue},90%,65%)" stroke="#000" stroke-width="1.5">${item.line2}</text><text x="40" y="665" font-family="Arial" font-size="18" fill="#9fb2d8">${item.sub}</text><text x="40" y="750" font-family="Arial" font-size="16" fill="#d4af37">TCHIBINDA CHRISLAIN OLSEN · TCO DIGITAL HUB</text></svg>`;
     }
 
-    function toggleTask(bookId, idx) {
-      const set = getDoneMap(bookId);
-      if (set.has(idx)) set.delete(idx); else set.add(idx);
-      progress[bookId] = [...set];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      render();
-    }
-
-    function resetBookProgress(bookId) {
-      progress[bookId] = [];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      render();
-    }
-
-    function openView(view) {
-      currentView = view;
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderRays(color, opacity, width) {
-      const pts = [
-        [1000,300],[985,446],[940,585],[866,711],[768,820],[650,906],[516,966],[373,996],
-        [227,996],[84,966],[-50,906],[-168,820],[-266,712],[-339,585],[-385,446],[-400,300],
-        [-385,155],[-340,16],[-267,-111],[-169,-220],[-50,-306],[83,-366],[226,-396],[373,-396],
-        [516,-366],[649,-307],[768,-221],[866,-112],[939,15],[985,154]
-      ];
-      return pts.map(([x2,y2]) => `<line x1="300" y1="300" x2="${x2}" y2="${y2}" stroke="${color}" stroke-opacity="${opacity}" stroke-width="${width}"/>`).join("");
-    }
-
-    function renderPanelRays() {
-      const pts = [
-        [256,95],[251,134],[236,170],[212,201],[181,225],[145,240],[106,245],[67,240],
-        [31,225],[0,201],[-24,170],[-39,134],[-44,95],[-39,56],[-24,20],[0,-11],
-        [31,-35],[67,-50],[106,-55],[145,-50],[181,-35],[212,-11],[236,20],[251,56]
-      ];
-      return pts.map(([x2,y2]) => `<line x1="106" y1="95" x2="${x2}" y2="${y2}" stroke="#000" stroke-opacity=".08" stroke-width="5"/>`).join("");
+    function updateCartLabel() {
+      const el = document.getElementById("cartStatus");
+      el.textContent = cart.size === 0
+        ? "Panier : 0 guide"
+        : `Panier : ${cart.size} guide${cart.size > 1 ? "s" : ""} (${[...cart].join(", ")})`;
     }
 
     function renderCatalog() {
-      const ids = Object.keys(BOOKS).filter(id => {
-        if (filterMode === "all") return true;
-        return BOOKS[id].track === filterMode;
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        const matchCat = activeFilter === "all" || item.cat === activeFilter;
+        const matchText = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.n.toLowerCase().includes(q);
+        return matchCat && matchText;
       });
 
-      const cards = ids.map(id => {
-        const item = BOOKS[id];
-        const doneCount = getDoneMap(id).size;
-        const totalSteps = item.challenge.length;
-        return `
-          <article class="card">
-            <div>
-              <span class="badge">COMPLET · N°${id}</span>
-              <h3>${item.title}</h3>
-              <p>${item.subtitle}</p>
-            </div>
-            <div>
-              <p style="margin-bottom:10px;font-size:12px;color:#22d3ee">Défi 7 jours : ${doneCount}/${totalSteps} complété(s)</p>
-              <button class="btn-sm" type="button" onclick="openView('${id}')">Lire l'e-book</button>
-            </div>
-          </article>
-        `;
-      }).join("");
+      const main = document.getElementById("catalog");
+      if (!filtered.length) {
+        main.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#9fb2d8">Aucun guide ne correspond à ce filtre.</p>`;
+        return;
+      }
 
-      return `
-        <p class="k">TCO DIGITAL HUB · COLLECTION COMPLÈTE N°01 À N°09</p>
-        <h1>Catalogue E-Books TCO Studio</h1>
-        <p>Toutes les éditions de <strong>N°01 à N°09</strong> sont intégrées en version complète avec couverture vectorielle, mini-manga en 3 cases, dialogues, points clés et défi 7 jours interactif.</p>
-        <div class="filters">
-          <button type="button" class="filter-btn ${filterMode === "all" ? "active" : ""}" onclick="filterMode='all';render()">Tous (01–09)</button>
-          <button type="button" class="filter-btn ${filterMode === "business" ? "active" : ""}" onclick="filterMode='business';render()">Projet, focus &amp; budget (01, 03, 04)</button>
-          <button type="button" class="filter-btn ${filterMode === "brand" ? "active" : ""}" onclick="filterMode='brand';render()">Identité &amp; vente (05, 06)</button>
-          <button type="button" class="filter-btn ${filterMode === "tech" ? "active" : ""}" onclick="filterMode='tech';render()">Tech, IA, cyber &amp; web (02, 07, 08, 09)</button>
-        </div>
-        <div class="grid">${cards}</div>
-      `;
-    }
-
-    function renderBook(id) {
-      const b = BOOKS[id];
-      const doneSet = getDoneMap(id);
-      const pct = Math.round((doneSet.size / b.challenge.length) * 100);
-
-      const stripHtml = b.strip.map((p, i) => {
-        const tx = i * 222;
-        const charLeft = p.x < 70;
-        const bubbleX = charLeft ? 146 : 70;
-        const poly = charLeft
-          ? `<polygon points="104,71 92,90 122,71" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="92" y="67" width="108" height="6" fill="#fff"/>`
-          : `<polygon points="94,71 124,90 112,71" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="16" y="67" width="108" height="6" fill="#fff"/>`;
-        const rectX = charLeft ? 82 : 6;
-        const t1Attr = p.stretch1 ? ` textLength="112" lengthAdjust="spacingAndGlyphs"` : "";
-        const t2Attr = p.stretch2 ? ` textLength="112" lengthAdjust="spacingAndGlyphs"` : "";
-
-        return `
-          <g transform="translate(${tx},0)">
-            <rect x="4" y="3" width="212" height="190" fill="${p.bg}" stroke="#111" stroke-width="4"/>
-            ${renderPanelRays()}
-            <rect x="6" y="120" width="208" height="70" fill="url(#t)" opacity=".13"/>
-            <use href="${p.char}" xlink:href="${p.char}" x="${p.x}" y="40" width="72" height="90"/>
-            <rect x="${rectX}" y="14" width="128" height="58" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
-            ${poly}
-            <text x="${bubbleX}" y="38" font-family="Comic Sans MS,Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle"${t1Attr}>${p.b1}</text>
-            <text x="${bubbleX}" y="56" font-family="Comic Sans MS,Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle"${t2Attr}>${p.b2}</text>
-            <text x="106" y="180" font-family="Impact,Arial Black" font-size="26" fill="hsl(${b.hue},90%,60%)" stroke="#111" stroke-width="1.5" text-anchor="middle" transform="rotate(-5 106 175)">${p.stamp}</text>
-          </g>
-        `;
-      }).join("");
-
-      const sec12 = b.sections.slice(0, 2).map(s =>
-        `<h2><span class="ic">${s.ic}</span>${s.title}</h2><p>${s.text}</p>`
-      ).join("");
-
-      const sec34 = b.sections.slice(2).map(s =>
-        `<h2><span class="ic">${s.ic}</span>${s.title}</h2><p>${s.text}</p>`
-      ).join("");
-
-      return `
-        <p class="k">${b.edition}</p>
-        <div class="cv">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 800">
-            <defs>
-              <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="hsl(${b.hue},70%,14%)"/>
-                <stop offset="1" stop-color="#060b1a"/>
-              </linearGradient>
-            </defs>
-            <rect width="600" height="800" fill="url(#b)"/>
-            ${renderRays(`hsl(${b.hue},90%,60%)`, ".12", "12")}
-            <use href="#m" xlink:href="#m" x="150" y="110" width="300" height="375"/>
-            <text x="40" y="60" font-family="Arial" font-size="16" fill="#d4af37" letter-spacing="6">${b.edition}</text>
-            <text x="40" y="560" font-family="Impact,Arial Black" font-size="46" fill="#fff" stroke="#000" stroke-width="1.5">${b.line1}</text>
-            <text x="40" y="615" font-family="Impact,Arial Black" font-size="46" fill="hsl(${b.hue},90%,65%)" stroke="#000" stroke-width="1.5">${b.line2}</text>
-            <text x="40" y="665" font-family="Arial" font-size="18" fill="#9fb2d8">${b.subtitle}</text>
-            <text x="40" y="750" font-family="Arial" font-size="16" fill="#d4af37">TCHIBINDA CHRISLAIN OLSEN · TCO DIGITAL HUB</text>
-          </svg>
-        </div>
-
-        <h1>${b.title}</h1>
-
-        <div class="hero">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 200"><use href="#m" xlink:href="#m"/></svg>
-          <div class="sp">Yo ! Moi c'est <b>Tco-kun</b>, avec <b>Nova</b>. Et là-bas, le gris : <b>Le Doute</b>. On t'explique tout, sans te fatiguer.</div>
-        </div>
-
-        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 196" class="strip">
-          <defs>
-            <pattern id="t" width="8" height="8" patternUnits="userSpaceOnUse">
-              <circle cx="4" cy="4" r="1.6" fill="#000"/>
-            </pattern>
-          </defs>
-          ${stripHtml}
-        </svg>
-        <p class="cap">Mini-manga : le chapitre 1 en 3 cases.</p>
-
-        ${sec12}
-
-        <div class="chat">
-          ${b.chat.map(c => `<p class="${c.cls}">${c.msg}</p>`).join("")}
-        </div>
-        <p class="cap">Exemple de conversation réelle à adapter.</p>
-
-        ${sec34}
-
-        <div class="box">
-          <h2 style="font-size:1.2rem">CE QU'ON TE DIT RAREMENT</h2>
-          <ul>${b.rare.map(item => `<li>${item}</li>`).join("")}</ul>
-        </div>
-
-        <div class="box">
-          <h2 style="font-size:1.2rem">DÉFI 7 JOURS (${doneSet.size}/${b.challenge.length} · ${pct}%)</h2>
-          <div class="prog-wrap"><div class="prog-bar" style="width:${pct}%"></div></div>
-          <ul style="list-style:none;padding-left:4px">
-            ${b.challenge.map((step, idx) => {
-              const isDone = doneSet.has(idx);
-              return `
-                <li>
-                  <button type="button" class="task-btn ${isDone ? "done" : ""}" onclick="toggleTask('${id}', ${idx})">
-                    <span>${isDone ? "☑" : "☐"}</span>
-                    <span>${step}</span>
-                  </button>
-                </li>
-              `;
-            }).join("")}
-          </ul>
-          <div class="actions">
-            <button class="btn-sm" type="button" onclick="resetBookProgress('${id}')">Réinitialiser le défi</button>
-            <button class="btn-sm" type="button" onclick="openView('catalog')">Retour au catalogue</button>
+      main.innerHTML = filtered.map(item => `
+        <article>
+          <div class="cover-box">
+            <span class="n">${item.n}</span>
+            ${buildCoverSvg(item, false)}
           </div>
-        </div>
-      `;
+          <div>
+            <h3>${item.title}</h3>
+            <p class="desc">${item.desc}</p>
+            <div class="card-btns">
+              <button type="button" class="btn-buy" onclick="addItem('${item.n}', this)">Ajouter</button>
+              <button type="button" class="btn-mini" onclick="openModal('${item.n}')">SVG</button>
+              <button type="button" class="btn-mini" onclick="downloadText('${item.slug}', buildCoverSvg(ITEMS.find(x=>x.n==='${item.n}'), true))">↓</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function render() {
-      document.querySelectorAll('[role="tab"]').forEach(tab => {
-        tab.setAttribute("aria-selected", String(tab.dataset.view === currentView));
+    function addItem(num, btn) {
+      cart.add(num);
+      updateCartLabel();
+      const prev = btn.textContent;
+      btn.textContent = "Ajouté ✓";
+      setTimeout(() => { btn.textContent = prev; }, 1100);
+    }
+
+    function openModal(num) {
+      currentModalItem = ITEMS.find(x => x.n === num);
+      if (!currentModalItem) return;
+      const svgStr = buildCoverSvg(currentModalItem, true);
+      document.getElementById("modalTitle").textContent = `${currentModalItem.n} — ${currentModalItem.title}`;
+      document.getElementById("modalPreview").innerHTML = svgStr;
+      document.getElementById("modalCode").textContent = svgStr;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      currentModalItem = null;
+    }
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderCatalog();
       });
-      const app = document.getElementById("app");
-      app.innerHTML = currentView === "catalog" ? renderCatalog() : renderBook(currentView);
-      document.title = currentView === "catalog"
-        ? "Catalogue TCO Studio (N°01 à N°09) — TCO Digital Hub"
-        : `${BOOKS[currentView].title} — TCO Studio`;
-    }
-
-    document.querySelectorAll('[role="tab"]').forEach(tab => {
-      tab.addEventListener("click", () => openView(tab.dataset.view));
     });
 
-    render();
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("downloadLogoBtn").addEventListener("click", () => {
+      const logoEl = document.getElementById("brandLogo");
+      downloadText("logo-tco-studio.svg", logoEl.outerHTML);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    document.getElementById("copySvgBtn").addEventListener("click", () => {
+      if (!currentModalItem) return;
+      navigator.clipboard?.writeText(buildCoverSvg(currentModalItem, true));
+      const btn = document.getElementById("copySvgBtn");
+      btn.textContent = "Copié ✓";
+      setTimeout(() => { btn.textContent = "Copier le SVG"; }, 1200);
+    });
+
+    document.getElementById("downloadSvgBtn").addEventListener("click", () => {
+      if (!currentModalItem) return;
+      downloadText(currentModalItem.slug, buildCoverSvg(currentModalItem, true));
+    });
+
+    renderCatalog();
   </script>
 </body>
 </html>
