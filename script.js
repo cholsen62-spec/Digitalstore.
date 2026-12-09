@@ -155,7 +155,7 @@ const MARCHAND_TCO = {
   paypalEmail: "tchibinda.christ@gmail.com",
   contactEmail: "cholsen62@gmail.com",
   telephone: "+250796144304",
-  adresse: "Kigali, Gisozi, Kibanza 0000, RWANDA",
+  adresse: "Gisozi after school belge (Kigali), Rwanda",
   releveBancaire: "TCODIGITALH",
   instagram: "https://www.instagram.com/kryslainritch/"
 };
@@ -173,7 +173,7 @@ const CLES = {
 function lire(cle, defaut) {
   try {
     const val = localStorage.getItem(cle);
-    return val ? JSON.parse(val) : defaut;
+    return val !== null ? JSON.parse(val) : defaut;
   } catch (e) {
     return defaut;
   }
@@ -254,6 +254,7 @@ const totalPanier = document.getElementById("total-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const boutonValiderCommande = document.getElementById("bouton-valider-commande");
 const boutonCommanderMail = document.getElementById("bouton-commander-mail");
+const boutonCommanderWa = document.getElementById("bouton-commander-wa");
 const clientNom = document.getElementById("client-nom");
 const clientEmail = document.getElementById("client-email");
 const clientNote = document.getElementById("client-note");
@@ -267,6 +268,7 @@ const burger = document.getElementById("burger");
 const liensMenu = document.getElementById("liens-menu");
 
 function afficherProduits() {
+  if (!catalogue) return;
   const q = texteRecherche.trim().toLowerCase();
 
   const liste = PRODUITS.filter(function (p) {
@@ -282,7 +284,7 @@ function afficherProduits() {
   if (tri === "prix-asc") liste.sort(function (a, b) { return a.prix - b.prix; });
   if (tri === "prix-desc") liste.sort(function (a, b) { return b.prix - a.prix; });
 
-  aucunResultat.hidden = liste.length > 0;
+  if (aucunResultat) aucunResultat.hidden = liste.length > 0;
 
   catalogue.innerHTML = liste.map(function (p) {
     const estFav = favoris.includes(p.id);
@@ -314,10 +316,14 @@ function afficherProduits() {
 }
 
 function calculerTotal() {
-  return panier.reduce(function (somme, l) { return somme + trouverProduit(l.id).prix * l.quantite; }, 0);
+  return panier.reduce(function (somme, l) {
+    const p = trouverProduit(l.id);
+    return somme + (p ? p.prix * l.quantite : 0);
+  }, 0);
 }
 
 function ajouterAuPanier(id) {
+  if (!trouverProduit(id)) return;
   const ligne = panier.find(function (l) { return l.id === id; });
   if (ligne) ligne.quantite += 1;
   else panier.push({ id: id, quantite: 1 });
@@ -338,11 +344,6 @@ function supprimerDuPanier(id) {
 }
 
 function mettreAJourLienCommande() {
-  if (!boutonCommanderMail) return;
-  if (panier.length === 0) {
-    boutonCommanderMail.href = "#catalogue-section";
-    return;
-  }
   const lignes = panier.map(function (l) {
     const p = trouverProduit(l.id);
     return "- [" + p.labelType + "] " + p.nom + " x" + l.quantite + " (" + formaterPrix(p.prix * l.quantite) + ")";
@@ -352,21 +353,32 @@ function mettreAJourLienCommande() {
   const emailClient = (clientEmail && clientEmail.value.trim()) || "Non renseigné";
   const noteClient = (clientNote && clientNote.value.trim()) || "Aucune précision";
 
-  const sujet = encodeURIComponent("Commande " + MARCHAND_TCO.nomEntreprise + " (" + MARCHAND_TCO.signature + ")");
-  const corps = encodeURIComponent(
+  const texteCommande =
     "Bonjour " + MARCHAND_TCO.editeur + " (" + MARCHAND_TCO.signature + "),\n\n" +
     "Client : " + nomClient + " (" + emailClient + ")\n" +
     "Précision : " + noteClient + "\n\n" +
-    "Articles / Réservations :\n" + lignes + "\n" +
+    "Articles / Réservations :\n" + (lignes || "Aucun article") + "\n" +
     "Total : " + formaterPrix(calculerTotal()) + "\n" +
-    "Compte PayPal : " + MARCHAND_TCO.paypalMerchantId + " (" + MARCHAND_TCO.paypalEmail + ")"
-  );
-  boutonCommanderMail.href = "mailto:" + MARCHAND_TCO.contactEmail + "?subject=" + sujet + "&body=" + corps;
+    "Compte PayPal : " + MARCHAND_TCO.paypalMerchantId + " (" + MARCHAND_TCO.paypalEmail + ")";
+
+  if (boutonCommanderMail) {
+    if (panier.length === 0) {
+      boutonCommanderMail.href = "#catalogue-section";
+    } else {
+      const sujet = encodeURIComponent("Commande " + MARCHAND_TCO.nomEntreprise + " (" + MARCHAND_TCO.signature + ")");
+      boutonCommanderMail.href = "mailto:" + MARCHAND_TCO.contactEmail + "?subject=" + sujet + "&body=" + encodeURIComponent(texteCommande);
+    }
+  }
+
+  if (boutonCommanderWa) {
+    const waNum = MARCHAND_TCO.telephone.replace(/[^0-9]/g, "");
+    boutonCommanderWa.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(texteCommande);
+  }
 }
 
 function mettreAJourPanier() {
   ecrire(CLES.panier, panier);
-  messageCommande.textContent = "";
+  if (messageCommande) messageCommande.textContent = "";
   afficherPanier();
   mettreAJourLienCommande();
 }
@@ -375,34 +387,42 @@ function afficherPanier() {
   let total = 0;
   let qteTotale = 0;
 
-  if (panier.length === 0) {
-    listePanier.innerHTML = `<p class="panier-vide">Ton panier est vide. <a href="#catalogue-section">Parcourir le catalogue</a></p>`;
+  if (listePanier) {
+    if (panier.length === 0) {
+      listePanier.innerHTML = `<p class="panier-vide">Ton panier est vide. <a href="#catalogue-section">Parcourir le catalogue</a></p>`;
+    } else {
+      listePanier.innerHTML = panier.map(function (ligne) {
+        const p = trouverProduit(ligne.id);
+        total += p.prix * ligne.quantite;
+        qteTotale += ligne.quantite;
+        return `
+          <div class="ligne">
+            <div>
+              <strong>${p.nom} <small style="display:inline;color:var(--cyan);">(${p.labelType})</small></strong>
+              <small>${formaterPrix(p.prix)}${p.unite} × ${ligne.quantite}</small>
+            </div>
+            <div class="ligne-actions">
+              <button type="button" data-action="moins" data-id="${p.id}" aria-label="Retirer 1 : ${p.nom}">−</button>
+              <span>${ligne.quantite}</span>
+              <button type="button" data-action="plus" data-id="${p.id}" aria-label="Ajouter 1 : ${p.nom}">+</button>
+              <button type="button" class="supprimer" data-action="supprimer" data-id="${p.id}">Supprimer</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
   } else {
-    listePanier.innerHTML = panier.map(function (ligne) {
+    panier.forEach(function (ligne) {
       const p = trouverProduit(ligne.id);
       total += p.prix * ligne.quantite;
       qteTotale += ligne.quantite;
-      return `
-        <div class="ligne">
-          <div>
-            <strong>${p.nom} <small style="display:inline;color:var(--cyan);">(${p.labelType})</small></strong>
-            <small>${formaterPrix(p.prix)}${p.unite} × ${ligne.quantite}</small>
-          </div>
-          <div class="ligne-actions">
-            <button type="button" data-action="moins" data-id="${p.id}" aria-label="Retirer 1 : ${p.nom}">−</button>
-            <span>${ligne.quantite}</span>
-            <button type="button" data-action="plus" data-id="${p.id}" aria-label="Ajouter 1 : ${p.nom}">+</button>
-            <button type="button" class="supprimer" data-action="supprimer" data-id="${p.id}">Supprimer</button>
-          </div>
-        </div>`;
-    }).join("");
+    });
   }
 
-  nombrePanier.textContent = qteTotale;
-  totalPanier.textContent = formaterPrix(total);
-  boutonVider.disabled = panier.length === 0;
+  if (nombrePanier) nombrePanier.textContent = qteTotale;
+  if (totalPanier) totalPanier.textContent = formaterPrix(total);
+  if (boutonVider) boutonVider.disabled = panier.length === 0;
   if (boutonValiderCommande) boutonValiderCommande.disabled = panier.length === 0;
-  zonePaypal.hidden = panier.length === 0;
+  if (zonePaypal) zonePaypal.hidden = panier.length === 0;
 }
 
 function basculerFavori(id) {
@@ -414,8 +434,10 @@ function basculerFavori(id) {
 
 function appliquerTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  boutonTheme.textContent = theme === "sombre" ? "☀️" : "🌙";
-  boutonTheme.setAttribute("aria-label", theme === "sombre" ? "Activer le mode clair" : "Activer le mode sombre");
+  if (boutonTheme) {
+    boutonTheme.textContent = theme === "sombre" ? "☀️" : "🌙";
+    boutonTheme.setAttribute("aria-label", theme === "sombre" ? "Activer le mode clair" : "Activer le mode sombre");
+  }
 }
 
 function renduLecteurEbook(p) {
@@ -447,11 +469,12 @@ function renduLecteurEbook(p) {
 
 function ouvrirDetails(id, modeLecteur) {
   const p = trouverProduit(id);
-  if (!p) return;
+  const detailsContenu = document.getElementById("details-contenu");
+  if (!p || !dialogue || !detailsContenu) return;
 
   if (modeLecteur && p.chapitres && p.chapitres.length > 0 && estDebloque(p.id)) {
-    document.getElementById("details-contenu").innerHTML = renduLecteurEbook(p);
-    dialogue.showModal();
+    detailsContenu.innerHTML = renduLecteurEbook(p);
+    if (!dialogue.open) dialogue.showModal();
     return;
   }
 
@@ -461,7 +484,7 @@ function ouvrirDetails(id, modeLecteur) {
         : `<p class="message-commande">🔒 eBook mis en page inclus : ajoute-le au panier et valide la commande pour débloquer la lecture et le téléchargement.</p>`)
     : "";
 
-  document.getElementById("details-contenu").innerHTML = `
+  detailsContenu.innerHTML = `
     <div class="couverture cat-${p.categorie}"><span aria-hidden="true">${p.icone}</span></div>
     <span class="type-tag">${p.labelType}</span>
     <h3>${p.nom}</h3>
@@ -471,10 +494,11 @@ function ouvrirDetails(id, modeLecteur) {
     <div style="margin-top:14px;">
       <button type="button" class="bouton" data-action="ajouter-details" data-id="${p.id}">Ajouter au panier</button>
     </div>`;
-  dialogue.showModal();
+  if (!dialogue.open) dialogue.showModal();
 }
 
 function chargerPayPal() {
+  if (!zonePaypal) return;
   if (!PAYPAL_CLIENT_ID) {
     zonePaypal.innerHTML = `<p class="message-commande">Compte PayPal : <code>${MARCHAND_TCO.paypalMerchantId}</code> (<code>${MARCHAND_TCO.paypalEmail}</code>). Ajoute ton <code>PAYPAL_CLIENT_ID</code> dans <code>script.js</code> pour activer le bouton PayPal, ou utilise <strong>Valider &amp; Débloquer mes achats</strong> / <strong>Commander par email</strong>.</p>`;
     return;
@@ -483,12 +507,13 @@ function chargerPayPal() {
   script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(PAYPAL_CLIENT_ID) + "&currency=EUR";
   script.onload = afficherBoutonsPayPal;
   script.onerror = function () {
-    messageCommande.textContent = "Impossible de charger PayPal. Contacte " + MARCHAND_TCO.contactEmail + ".";
+    if (messageCommande) messageCommande.textContent = "Impossible de charger PayPal. Contacte " + MARCHAND_TCO.contactEmail + ".";
   };
   document.head.appendChild(script);
 }
 
 function afficherBoutonsPayPal() {
+  if (typeof paypal === "undefined" || !document.getElementById("paypal-boutons")) return;
   paypal.Buttons({
     createOrder: function (data, actions) {
       return actions.order.create({
@@ -502,7 +527,7 @@ function afficherBoutonsPayPal() {
       return actions.order.capture().then(terminerCommande);
     },
     onError: function () {
-      messageCommande.textContent = "Erreur de paiement PayPal. Support : " + MARCHAND_TCO.contactEmail;
+      if (messageCommande) messageCommande.textContent = "Erreur de paiement PayPal. Support : " + MARCHAND_TCO.contactEmail;
     }
   }).render("#paypal-boutons");
 }
@@ -516,11 +541,14 @@ function terminerCommande() {
   ecrire(CLES.achats, achetes);
   panier = [];
   mettreAJourPanier();
-  messageCommande.textContent = "Commande validée pour " + nomClient + (noteClient ? " (" + noteClient + ")" : "") + ". Tes accès débloqués sont ci-dessous.";
+  if (messageCommande) {
+    messageCommande.textContent = "Commande validée pour " + nomClient + (noteClient ? " (" + noteClient + ")" : "") + ". Tes accès débloqués sont ci-dessous.";
+  }
   afficherAchats();
 }
 
 function afficherAchats() {
+  if (!telechargements) return;
   if (achetes.length === 0) {
     telechargements.innerHTML = "";
     return;
@@ -537,39 +565,45 @@ function afficherAchats() {
     }).join("")}</ul>`;
 }
 
-catalogue.addEventListener("click", function (e) {
-  const bouton = e.target.closest("[data-action]");
-  if (!bouton) return;
-  const id = Number(bouton.dataset.id);
+if (catalogue) {
+  catalogue.addEventListener("click", function (e) {
+    const bouton = e.target.closest("[data-action]");
+    if (!bouton) return;
+    const id = Number(bouton.dataset.id);
 
-  if (bouton.dataset.action === "ajouter") {
-    ajouterAuPanier(id);
-    const txt = bouton.textContent;
-    bouton.textContent = "Ajouté ✓";
-    setTimeout(function () { bouton.textContent = txt; }, 1200);
-  }
-  if (bouton.dataset.action === "favori") basculerFavori(id);
-  if (bouton.dataset.action === "details") ouvrirDetails(id, false);
-});
+    if (bouton.dataset.action === "ajouter") {
+      ajouterAuPanier(id);
+      const txt = bouton.textContent;
+      bouton.textContent = "Ajouté ✓";
+      setTimeout(function () { bouton.textContent = txt; }, 1200);
+    }
+    if (bouton.dataset.action === "favori") basculerFavori(id);
+    if (bouton.dataset.action === "details") ouvrirDetails(id, false);
+  });
+}
 
-listePanier.addEventListener("click", function (e) {
-  const bouton = e.target.closest("[data-action]");
-  if (!bouton) return;
-  const id = Number(bouton.dataset.id);
+if (listePanier) {
+  listePanier.addEventListener("click", function (e) {
+    const bouton = e.target.closest("[data-action]");
+    if (!bouton) return;
+    const id = Number(bouton.dataset.id);
 
-  if (bouton.dataset.action === "plus") changerQuantite(id, 1);
-  if (bouton.dataset.action === "moins") changerQuantite(id, -1);
-  if (bouton.dataset.action === "supprimer") supprimerDuPanier(id);
-});
+    if (bouton.dataset.action === "plus") changerQuantite(id, 1);
+    if (bouton.dataset.action === "moins") changerQuantite(id, -1);
+    if (bouton.dataset.action === "supprimer") supprimerDuPanier(id);
+  });
+}
 
-telechargements.addEventListener("click", function (e) {
-  const bouton = e.target.closest("[data-action]");
-  if (!bouton) return;
-  const p = trouverProduit(Number(bouton.dataset.id));
-  if (!p) return;
-  if (bouton.dataset.action === "lire-ebook") ouvrirDetails(p.id, true);
-  if (bouton.dataset.action === "telecharger-ebook") exporterEbookHtml(p);
-});
+if (telechargements) {
+  telechargements.addEventListener("click", function (e) {
+    const bouton = e.target.closest("[data-action]");
+    if (!bouton) return;
+    const p = trouverProduit(Number(bouton.dataset.id));
+    if (!p) return;
+    if (bouton.dataset.action === "lire-ebook") ouvrirDetails(p.id, true);
+    if (bouton.dataset.action === "telecharger-ebook") exporterEbookHtml(p);
+  });
+}
 
 if (boutonValiderCommande) {
   boutonValiderCommande.addEventListener("click", function () {
@@ -582,67 +616,81 @@ if (boutonValiderCommande) {
   if (champ) champ.addEventListener("input", mettreAJourLienCommande);
 });
 
-boutonVider.addEventListener("click", function () {
-  panier = [];
-  mettreAJourPanier();
-});
-
-selectTri.addEventListener("change", function () {
-  tri = selectTri.value;
-  afficherProduits();
-});
-
-dialogue.addEventListener("click", function (e) {
-  if (e.target === dialogue) dialogue.close();
-  const btnAjouter = e.target.closest("[data-action='ajouter-details']");
-  if (btnAjouter) {
-    ajouterAuPanier(Number(btnAjouter.dataset.id));
-    dialogue.close();
-  }
-  const btnLire = e.target.closest("[data-action='lire-ebook']");
-  if (btnLire) {
-    ouvrirDetails(Number(btnLire.dataset.id), true);
-  }
-  const btnDl = e.target.closest("[data-action='telecharger-ebook']");
-  if (btnDl) {
-    const p = trouverProduit(Number(btnDl.dataset.id));
-    if (p) exporterEbookHtml(p);
-  }
-});
-
-champRecherche.addEventListener("input", function () {
-  texteRecherche = champRecherche.value;
-  afficherProduits();
-});
-
-zoneFiltres.addEventListener("click", function (e) {
-  const bouton = e.target.closest("[data-filtre]");
-  if (!bouton) return;
-  filtreActif = bouton.dataset.filtre;
-  zoneFiltres.querySelectorAll(".filtre").forEach(function (b) {
-    b.classList.toggle("actif", b === bouton);
+if (boutonVider) {
+  boutonVider.addEventListener("click", function () {
+    panier = [];
+    mettreAJourPanier();
   });
-  afficherProduits();
-});
+}
 
-boutonTheme.addEventListener("click", function () {
-  const nouveau = document.documentElement.dataset.theme === "sombre" ? "clair" : "sombre";
-  appliquerTheme(nouveau);
-  ecrire(CLES.theme, nouveau);
-});
+if (selectTri) {
+  selectTri.addEventListener("change", function () {
+    tri = selectTri.value;
+    afficherProduits();
+  });
+}
 
-burger.addEventListener("click", function () {
-  const ouvert = liensMenu.classList.toggle("ouvert");
-  burger.setAttribute("aria-expanded", ouvert);
-  burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
-});
+if (dialogue) {
+  dialogue.addEventListener("click", function (e) {
+    if (e.target === dialogue) dialogue.close();
+    const btnAjouter = e.target.closest("[data-action='ajouter-details']");
+    if (btnAjouter) {
+      ajouterAuPanier(Number(btnAjouter.dataset.id));
+      dialogue.close();
+    }
+    const btnLire = e.target.closest("[data-action='lire-ebook']");
+    if (btnLire) {
+      ouvrirDetails(Number(btnLire.dataset.id), true);
+    }
+    const btnDl = e.target.closest("[data-action='telecharger-ebook']");
+    if (btnDl) {
+      const p = trouverProduit(Number(btnDl.dataset.id));
+      if (p) exporterEbookHtml(p);
+    }
+  });
+}
 
-liensMenu.addEventListener("click", function (e) {
-  if (e.target.closest("a")) {
-    liensMenu.classList.remove("ouvert");
-    burger.setAttribute("aria-expanded", "false");
-  }
-});
+if (champRecherche) {
+  champRecherche.addEventListener("input", function () {
+    texteRecherche = champRecherche.value;
+    afficherProduits();
+  });
+}
+
+if (zoneFiltres) {
+  zoneFiltres.addEventListener("click", function (e) {
+    const bouton = e.target.closest("[data-filtre]");
+    if (!bouton) return;
+    filtreActif = bouton.dataset.filtre;
+    zoneFiltres.querySelectorAll(".filtre").forEach(function (b) {
+      b.classList.toggle("actif", b === bouton);
+    });
+    afficherProduits();
+  });
+}
+
+if (boutonTheme) {
+  boutonTheme.addEventListener("click", function () {
+    const nouveau = document.documentElement.dataset.theme === "sombre" ? "clair" : "sombre";
+    appliquerTheme(nouveau);
+    ecrire(CLES.theme, nouveau);
+  });
+}
+
+if (burger && liensMenu) {
+  burger.addEventListener("click", function () {
+    const ouvert = liensMenu.classList.toggle("ouvert");
+    burger.setAttribute("aria-expanded", ouvert);
+    burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+  });
+
+  liensMenu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) {
+      liensMenu.classList.remove("ouvert");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+}
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -676,7 +724,9 @@ window.addEventListener("appinstalled", function () {
 const themeEnregistre = lire(CLES.theme, null);
 const themeSysteme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair";
 appliquerTheme(themeEnregistre || themeSysteme);
-document.getElementById("annee").textContent = new Date().getFullYear();
+
+const elAnnee = document.getElementById("annee");
+if (elAnnee) elAnnee.textContent = new Date().getFullYear();
 
 afficherProduits();
 afficherPanier();
@@ -685,6 +735,8 @@ afficherAchats();
 chargerPayPal();
 
 const boutonHaut = document.getElementById("retour-haut");
-window.addEventListener("scroll", function () {
-  boutonHaut.classList.toggle("visible", window.scrollY > 600);
-});
+if (boutonHaut) {
+  window.addEventListener("scroll", function () {
+    boutonHaut.classList.toggle("visible", window.scrollY > 600);
+  });
+}
