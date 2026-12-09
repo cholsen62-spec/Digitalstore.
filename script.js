@@ -159,6 +159,7 @@ const MARCHAND_TCO = {
   releveBancaire: "TCODIGITALH",
   instagram: "https://www.instagram.com/kryslainritch/"
 };
+};
 
 // Colle ici ton Client ID REST PayPal (public) pour activer les boutons SDK PayPal.
 const PAYPAL_CLIENT_ID = "";
@@ -512,24 +513,32 @@ function chargerPayPal() {
   document.head.appendChild(script);
 }
 
-function afficherBoutonsPayPal() {
-  if (typeof paypal === "undefined" || !document.getElementById("paypal-boutons")) return;
-  paypal.Buttons({
-    createOrder: function (data, actions) {
-      return actions.order.create({
-        purchase_units: [{
-          description: MARCHAND_TCO.nomEntreprise + " (" + MARCHAND_TCO.paypalMerchantId + ")",
-          amount: { currency_code: "EUR", value: calculerTotal().toFixed(2) }
-        }]
-      });
-    },
-    onApprove: function (data, actions) {
-      return actions.order.capture().then(terminerCommande);
-    },
-    onError: function () {
-      if (messageCommande) messageCommande.textContent = "Erreur de paiement PayPal. Support : " + MARCHAND_TCO.contactEmail;
-    }
-  }).render("#paypal-boutons");
+function openPaypalModal() {
+  const { count, total, lines } = getCartSummary();
+  const summaryText = count ? lines.join("\n") : (lang === "fr" ? "Aucun guide sélectionné." : "No guide selected.");
+  const paypalMail = MARCHAND_TCO.paypalEmail;
+  openModal(lang === "fr" ? "Règlement via PayPal" : "PayPal Checkout", `
+    <p class="desc">${lang === "fr"
+      ? "Copiez l'adresse PayPal de TCO DIGITAL HUB ci-dessous, indiquez la référence de votre commande, puis finalisez le transfert :"
+      : "Copy the TCO DIGITAL HUB PayPal address below, include your order reference, and complete the transfer:"}</p>
+    <div class="cart-item">
+      <div>
+        <span>PayPal : <strong class="cat-tag">${paypalMail}</strong></span><br>
+        <strong class="price">Total : $${total}</strong>
+      </div>
+      <button type="button" class="btn-mini" id="copyPaypalMailBtn">${lang === "fr" ? "Copier e-mail" : "Copy email"}</button>
+    </div>
+    <pre>${summaryText}</pre>
+    <div class="actions">
+      <a class="checkout-link pp-btn" href="https://www.paypal.com/myaccount/transfer/send" target="_blank" rel="noopener">${lang === "fr" ? "Ouvrir PayPal" : "Open PayPal"}</a>
+    </div>
+  `);
+  document.getElementById("copyPaypalMailBtn").addEventListener("click", e => {
+    navigator.clipboard?.writeText(paypalMail);
+    e.target.textContent = "✓";
+    setTimeout(() => { e.target.textContent = lang === "fr" ? "Copier e-mail" : "Copy email"; }, 1200);
+  });
+}
 }
 
 function terminerCommande() {
