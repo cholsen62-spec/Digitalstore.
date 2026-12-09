@@ -691,4 +691,104 @@ self.addEventListener("fetch", e => {
     applyLanguage();
   </script>
 </body>
+</html> 
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060b1a">
+  <meta name="description" content="TCO STUDIO · TCO DIGITAL HUB — Catalogue officiel des 9 guides pratiques et ressources digitales.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./logo-tco-studio.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>TCO STUDIO · TCO DIGITAL HUB — Catalogue &amp; App</title>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="m" viewBox="0 0 160 200">
+        <rect x="35" y="120" width="90" height="75" rx="26" fill="#0e7490"/>
+        <text x="80" y="175" font-family="Arial Black" font-size="16" fill="#d4af37" text-anchor="middle">TCO</text>
+        <circle cx="80" cy="85" r="46" fill="#a0632f" stroke="#111" stroke-width="3"/>
+        <polygon points="32,70 40,18 62,48 80,8 98,48 120,18 128,70 110,52 80,60 50,52" fill="#111" stroke="#22d3ee" stroke-width="3"/>
+        <rect x="36" y="62" width="88" height="11" fill="#d4af37" stroke="#111" stroke-width="2"/>
+        <ellipse cx="62" cy="92" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="2"/>
+        <ellipse cx="98" cy="92" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="2"/>
+        <circle cx="64" cy="94" r="7" fill="#1e3a8a"/>
+        <circle cx="100" cy="94" r="7" fill="#1e3a8a"/>
+        <circle cx="67" cy="90" r="3" fill="#fff"/>
+        <circle cx="103" cy="90" r="3" fill="#fff"/>
+        <path d="M64 114 Q80 130 96 114" fill="#fff" stroke="#111" stroke-width="3"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <img src="./logo-tco-studio.svg" alt="Logo TCO STUDIO · DIGITAL HUB · KIGALI" class="brand-logo-img">
+    <h1 id="heroTitle">LA COLLECTION TCO</h1>
+    <p id="heroSub">9 guides pratiques &amp; couvertures SVG prêts à l'emploi — TCO Digital Hub (Kigali).</p>
+
+    <div class="top-badges">
+      <button type="button" class="badge-btn" id="openCartBtn"></button>
+      <button type="button" class="badge-btn gold" id="openGithubBtn"></button>
+      <a href="./legal.html" class="badge-btn" id="legalLinkBtn">Mentions légales</a>
+      <button type="button" class="badge-btn" id="langToggleBtn">FR / EN</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filtrer par thème">
+      <button type="button" class="pill active" data-filter="all" id="fAll"></button>
+      <button type="button" class="pill" data-filter="business" id="fBiz"></button>
+      <button type="button" class="pill" data-filter="brand" id="fBrand"></button>
+      <button type="button" class="pill" data-filter="tech" id="fTech"></button>
+    </div>
+    <div class="actions">
+      <input id="searchInput" type="search">
+      <button type="button" class="btn-action" id="downloadLogoBtn"></button>
+    </div>
+  </div>
+
+  <main id="catalog"></main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="drawer">
+      <div>
+        <div class="modal-top">
+          <h2 id="drawerTitle">Votre panier</h2>
+          <button type="button" class="btn-mini" id="closeDrawerBtn">✕</button>
+        </div>
+        <div id="cartList" class="cart-list"></div>
+      </div>
+      <div class="checkout-box">
+        <div class="total-row">
+          <span id="totalLabel">Total :</span>
+          <span id="drawerTotal">$0</span>
+        </div>
+        <a id="waCheckout" class="checkout-link wa-btn" target="_blank" rel="noopener"></a>
+        <a id="mailCheckout" class="checkout-link mail-btn"></a>
+        <button type="button" id="ppCheckoutBtn" class="checkout-link pp-btn"></button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h2 id="modalTitle">Détails</h2>
+        <button type="button" class="btn-mini" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> · TCO STUDIO · TCO DIGITAL HUB<br>
+    Tel : +250796144304 · E-mail : cholsen62@gmail.com · Adresse : Gisozi after school belge (Kigali), Rwanda · Instagram : @kryslainritch<br>
+    <a href="./legal.html" class="footer-legal-link">Informations légales &amp; confidentialité</a>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
 </html>
