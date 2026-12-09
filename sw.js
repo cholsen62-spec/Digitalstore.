@@ -1,5 +1,13 @@
-const CACHE = "tco-studio-v2";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./logo-tco-studio.svg"];
+const CACHE = "tco-studio-v3";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./script.js",
+  "./manifest.json",
+  "./logo-tco-studio.svg",
+  "./legal.html"
+];
 
 self.addEventListener("install", e => {
   e.waitUntil(
