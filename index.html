@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060b1a">
-  <title>TCO STUDIO · TCO DIGITAL HUB — Catalogue & App</title>
+  <meta name="description" content="TCO STUDIO · TCO DIGITAL HUB — Catalogue officiel des 9 guides pratiques et ressources digitales.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./logo-tco-studio.svg">
+  <title>TCO STUDIO · TCO DIGITAL HUB — Catalogue &amp; App</title>
   <style>
     *{box-sizing:border-box}
     :root{
@@ -59,7 +62,7 @@
     .cart-list{flex:1;margin:14px 0;display:flex;flex-direction:column;gap:10px}
     .cart-item{background:#060b1a;border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
     .checkout-box{border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
-    .checkout-link{display:block;text-align:center;text-decoration:none;padding:10px;border-radius:10px;font-weight:bold;font-size:13px}
+    .checkout-link{display:block;text-align:center;text-decoration:none;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;border:0;cursor:pointer}
     .wa-btn{background:#16a34a;color:#fff}
     .mail-btn{background:#1d4ed8;color:#fff}
     .pp-btn{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#111}
@@ -139,55 +142,53 @@
     <p id="heroSub">9 guides pratiques &amp; couvertures SVG prêts à l'emploi — TCO Digital Hub (Kigali).</p>
 
     <div class="top-badges">
-      <button type="button" class="badge-btn" id="openCartBtn">Panier : <span id="cartCount">0</span> guide (<span id="cartTotal">$0</span>)</button>
-      <button type="button" class="badge-btn gold" id="openGithubBtn">Publier sur GitHub Pages &amp; PWA</button>
+      <button type="button" class="badge-btn" id="openCartBtn"></button>
+      <button type="button" class="badge-btn gold" id="openGithubBtn"></button>
       <button type="button" class="badge-btn" id="langToggleBtn">FR / EN</button>
     </div>
   </header>
 
   <div class="toolbar">
     <div class="filters" role="group" aria-label="Filtrer par thème">
-      <button type="button" class="pill active" data-filter="all" id="fAll">Tous (01–09)</button>
-      <button type="button" class="pill" data-filter="business" id="fBiz">Projet &amp; argent</button>
-      <button type="button" class="pill" data-filter="brand" id="fBrand">Identité &amp; vente</button>
-      <button type="button" class="pill" data-filter="tech" id="fTech">Tech, IA &amp; web</button>
+      <button type="button" class="pill active" data-filter="all" id="fAll"></button>
+      <button type="button" class="pill" data-filter="business" id="fBiz"></button>
+      <button type="button" class="pill" data-filter="brand" id="fBrand"></button>
+      <button type="button" class="pill" data-filter="tech" id="fTech"></button>
     </div>
     <div class="actions">
-      <input id="searchInput" type="search" placeholder="Rechercher un guide...">
-      <button type="button" class="btn-action" id="downloadLogoBtn">Logo SVG</button>
+      <input id="searchInput" type="search">
+      <button type="button" class="btn-action" id="downloadLogoBtn"></button>
     </div>
   </div>
 
   <main id="catalog"></main>
 
-  <!-- Panier latéral -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <aside class="drawer">
       <div>
         <div class="modal-top">
           <h2 id="drawerTitle">Votre panier</h2>
-          <button type="button" class="btn-mini" id="closeDrawerBtn">Fermer ✕</button>
+          <button type="button" class="btn-mini" id="closeDrawerBtn">✕</button>
         </div>
         <div id="cartList" class="cart-list"></div>
       </div>
       <div class="checkout-box">
         <div style="display:flex;justify-content:space-between;font-weight:bold;color:var(--gold);margin-bottom:4px">
-          <span>Total :</span>
+          <span id="totalLabel">Total :</span>
           <span id="drawerTotal">$0</span>
         </div>
-        <a id="waCheckout" class="checkout-link wa-btn" target="_blank" rel="noopener">Commander sur WhatsApp</a>
-        <a id="mailCheckout" class="checkout-link mail-btn">Commander par E-mail</a>
-        <a id="ppCheckout" class="checkout-link pp-btn" href="https://www.paypal.com" target="_blank" rel="noopener">Payer via PayPal</a>
+        <a id="waCheckout" class="checkout-link wa-btn" target="_blank" rel="noopener"></a>
+        <a id="mailCheckout" class="checkout-link mail-btn"></a>
+        <button type="button" id="ppCheckoutBtn" class="checkout-link pp-btn"></button>
       </div>
     </aside>
   </div>
 
-  <!-- Modale Détail / SVG / GitHub PWA -->
   <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-top">
         <h2 id="modalTitle">Détails</h2>
-        <button type="button" class="btn-mini" id="closeModalBtn">Fermer ✕</button>
+        <button type="button" class="btn-mini" id="closeModalBtn">✕</button>
       </div>
       <div id="modalBody"></div>
     </div>
@@ -270,10 +271,70 @@
       tech: { fr: "Tech, IA & web", en: "Tech, AI & web" }
     };
 
+    const CLEAN_LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs><rect width="400" height="120" rx="14" fill="#060b1a"/><polygon points="60,18 94,38 94,78 60,98 26,78 26,38" fill="none" stroke="url(#g)" stroke-width="4"/><text x="60" y="68" font-family="Arial Black,Arial" font-size="26" fill="url(#g)" text-anchor="middle">TCO</text><text x="115" y="56" font-family="Arial Black,Arial" font-size="30" fill="#fff" letter-spacing="3">TCO STUDIO</text><text x="116" y="82" font-family="Arial" font-size="13" fill="#22d3ee" letter-spacing="5">DIGITAL HUB · KIGALI</text></svg>`;
+
+    const MANIFEST_JSON = JSON.stringify({
+      name: "TCO STUDIO · TCO DIGITAL HUB",
+      short_name: "TCO Studio",
+      start_url: "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#060b1a",
+      theme_color: "#060b1a",
+      icons: [{ src: "./logo-tco-studio.svg", sizes: "any", type: "image/svg+xml" }]
+    }, null, 2);
+
+    const SW_JS = `const CACHE = "tco-studio-v2";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./logo-tco-studio.svg"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", e => {
+  if (e.request.mode === "navigate") {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+        return res;
+      }).catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+});`;
+
+    const STORAGE_KEY = "tco_digital_hub_cart_v1";
     let lang = "fr";
     let activeFilter = "all";
     let searchQuery = "";
-    const cart = new Map(); // n -> qty
+    const cart = new Map();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) {
+        saved.forEach(([k, v]) => {
+          if (ITEMS.some(x => x.n === k) && Number(v) > 0) cart.set(k, Number(v));
+        });
+      }
+    } catch (_) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...cart.entries()]));
+      } catch (_) {}
+    }
 
     function itemTitle(item) { return lang === "fr" ? item.titleFr : item.titleEn; }
     function itemDesc(item) { return lang === "fr" ? item.descFr : item.descEn; }
@@ -313,8 +374,23 @@
       setTimeout(() => URL.revokeObjectURL(url), 500);
     }
 
+    function getCartSummary() {
+      let count = 0;
+      let total = 0;
+      const lines = [];
+      for (const [num, qty] of cart.entries()) {
+        const it = ITEMS.find(x => x.n === num);
+        if (!it) continue;
+        count += qty;
+        total += it.price * qty;
+        lines.push(`- ${it.n} (${itemTitle(it)}) x${qty} = $${it.price * qty}`);
+      }
+      return { count, total, lines };
+    }
+
     function addToCart(num, btn) {
       cart.set(num, (cart.get(num) || 0) + 1);
+      saveCart();
       updateCartUI();
       if (btn) {
         const old = btn.textContent;
@@ -325,28 +401,26 @@
 
     function removeFromCart(num) {
       cart.delete(num);
+      saveCart();
       updateCartUI();
       renderCartDrawer();
     }
 
     function updateCartUI() {
-      let count = 0;
-      let total = 0;
-      const summaryLines = [];
-      for (const [num, qty] of cart.entries()) {
-        const it = ITEMS.find(x => x.n === num);
-        if (!it) continue;
-        count += qty;
-        total += it.price * qty;
-        summaryLines.push(`- ${it.n} (${itemTitle(it)}) x${qty} = $${it.price * qty}`);
-      }
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartTotal").textContent = `$${total}`;
+      const { count, total, lines } = getCartSummary();
+      const label = lang === "fr"
+        ? `Panier : ${count} guide${count > 1 ? "s" : ""} ($${total})`
+        : `Basket: ${count} guide${count > 1 ? "s" : ""} ($${total})`;
+      document.getElementById("openCartBtn").textContent = label;
       document.getElementById("drawerTotal").textContent = `$${total}`;
 
       const msg = count
-        ? `Bonjour TCO STUDIO, je souhaite commander :\n${summaryLines.join("\n")}\nTotal : $${total}`
-        : "Bonjour TCO STUDIO, j'aimerais des infos sur les guides de la collection.";
+        ? (lang === "fr"
+            ? `Bonjour TCO STUDIO, je souhaite commander :\n${lines.join("\n")}\nTotal : $${total}`
+            : `Hello TCO STUDIO, I would like to order:\n${lines.join("\n")}\nTotal: $${total}`)
+        : (lang === "fr"
+            ? "Bonjour TCO STUDIO, j'aimerais des infos sur les guides de la collection."
+            : "Hello TCO STUDIO, I would like information about the collection guides.");
 
       document.getElementById("waCheckout").href = `https://wa.me/250796144304?text=${encodeURIComponent(msg)}`;
       document.getElementById("mailCheckout").href = `mailto:cholsen62@gmail.com?subject=${encodeURIComponent("Commande — TCO STUDIO")}&body=${encodeURIComponent(msg)}`;
@@ -366,7 +440,7 @@
               <strong style="color:#fff">${it.n} · ${itemTitle(it)}</strong><br>
               <small style="color:var(--muted)">${qty} × $${it.price} = <strong style="color:var(--gold)">$${qty * it.price}</strong></small>
             </div>
-            <button type="button" class="btn-mini" onclick="removeFromCart('${it.n}')">✕</button>
+            <button type="button" class="btn-mini" data-remove="${it.n}">✕</button>
           </div>
         `;
       }).join("");
@@ -403,10 +477,10 @@
             <h3>${itemTitle(item)}</h3>
             <p class="desc">${itemDesc(item)}</p>
             <div class="card-btns">
-              <button type="button" class="btn-buy" onclick="addToCart('${item.n}', this)">${lang === "fr" ? "Ajouter" : "Add"}</button>
-              <button type="button" class="btn-mini" onclick="openGuideModal('${item.n}')">${lang === "fr" ? "Détail" : "Info"}</button>
-              <button type="button" class="btn-mini" onclick="openSvgModal('${item.n}')">SVG</button>
-              <button type="button" class="btn-mini" title="Télécharger SVG" onclick="downloadFile('${item.slug}', buildCoverSvg(ITEMS.find(x=>x.n==='${item.n}'), true))">↓</button>
+              <button type="button" class="btn-buy" data-action="add" data-num="${item.n}">${lang === "fr" ? "Ajouter" : "Add"}</button>
+              <button type="button" class="btn-mini" data-action="detail" data-num="${item.n}">${lang === "fr" ? "Détail" : "Info"}</button>
+              <button type="button" class="btn-mini" data-action="svg" data-num="${item.n}">SVG</button>
+              <button type="button" class="btn-mini" data-action="dl" data-num="${item.n}" title="Télécharger SVG">↓</button>
             </div>
           </div>
         </article>
@@ -433,12 +507,19 @@
             <p style="color:var(--cyan);font-weight:bold;margin-top:0">${itemDesc(item)}</p>
             <p style="color:var(--text);line-height:1.6">${itemDetail(item)}</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-              <button type="button" class="btn-buy" style="width:auto;padding:10px 16px" onclick="addToCart('${item.n}', this);closeModal()">${lang === "fr" ? "Ajouter au panier" : "Add to basket"}</button>
-              <button type="button" class="btn-mini" onclick="openSvgModal('${item.n}')">Voir code SVG</button>
+              <button type="button" class="btn-buy" style="width:auto;padding:10px 16px" id="modalAddBtn">${lang === "fr" ? "Ajouter au panier" : "Add to basket"}</button>
+              <button type="button" class="btn-mini" id="modalSeeSvgBtn">${lang === "fr" ? "Voir code SVG" : "View SVG code"}</button>
             </div>
           </div>
         </div>
       `);
+      document.getElementById("modalAddBtn").addEventListener("click", () => {
+        addToCart(item.n);
+        closeModal();
+      });
+      document.getElementById("modalSeeSvgBtn").addEventListener("click", () => {
+        openSvgModal(item.n);
+      });
     }
 
     function openSvgModal(num) {
@@ -450,70 +531,111 @@
           <div>${svgStr}</div>
           <div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-              <button type="button" class="btn-buy" style="width:auto;padding:8px 14px" id="copyCodeBtn">Copier SVG</button>
-              <button type="button" class="btn-mini" onclick="downloadFile('${item.slug}', decodeURIComponent(document.getElementById('rawSvgHolder').dataset.svg))">Télécharger .svg</button>
+              <button type="button" class="btn-buy" style="width:auto;padding:8px 14px" id="copyCodeBtn">${lang === "fr" ? "Copier SVG" : "Copy SVG"}</button>
+              <button type="button" class="btn-mini" id="dlModalSvgBtn">${lang === "fr" ? "Télécharger .svg" : "Download .svg"}</button>
             </div>
-            <div id="rawSvgHolder" data-svg="${encodeURIComponent(svgStr)}" style="display:none"></div>
             <pre>${svgStr.replace(/</g, "&lt;")}</pre>
           </div>
         </div>
       `);
       document.getElementById("copyCodeBtn").addEventListener("click", e => {
         navigator.clipboard?.writeText(svgStr);
-        e.target.textContent = "Copié ✓";
-        setTimeout(() => { e.target.textContent = "Copier SVG"; }, 1200);
+        e.target.textContent = "✓";
+        setTimeout(() => { e.target.textContent = lang === "fr" ? "Copier SVG" : "Copy SVG"; }, 1200);
+      });
+      document.getElementById("dlModalSvgBtn").addEventListener("click", () => {
+        downloadFile(item.slug, svgStr);
+      });
+    }
+
+    function openPaypalModal() {
+      const { count, total, lines } = getCartSummary();
+      const summaryText = count ? lines.join("\n") : (lang === "fr" ? "Aucun guide sélectionné." : "No guide selected.");
+      openModal(lang === "fr" ? "Règlement via PayPal" : "PayPal Checkout", `
+        <p style="color:var(--muted);margin-top:0">${lang === "fr"
+          ? "Copiez l'adresse PayPal de TCO DIGITAL HUB ci-dessous, indiquez la référence de votre commande, puis finalisez le transfert :"
+          : "Copy the TCO DIGITAL HUB PayPal address below, include your order reference, and complete the transfer:"}</p>
+        <div style="background:#060b1a;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span>PayPal : <strong style="color:var(--cyan)">cholsen62@gmail.com</strong></span>
+            <button type="button" class="btn-mini" id="copyPaypalMailBtn">${lang === "fr" ? "Copier e-mail" : "Copy email"}</button>
+          </div>
+          <p style="margin:8px 0 0;color:var(--gold);font-weight:bold">Total : $${total}</p>
+        </div>
+        <pre>${summaryText}</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a class="checkout-link pp-btn" style="padding:10px 18px" href="https://www.paypal.com/myaccount/transfer/send" target="_blank" rel="noopener">${lang === "fr" ? "Ouvrir PayPal" : "Open PayPal"}</a>
+        </div>
+      `);
+      document.getElementById("copyPaypalMailBtn").addEventListener("click", e => {
+        navigator.clipboard?.writeText("cholsen62@gmail.com");
+        e.target.textContent = "✓";
+        setTimeout(() => { e.target.textContent = lang === "fr" ? "Copier e-mail" : "Copy email"; }, 1200);
       });
     }
 
     function openGithubModal() {
-      const manifestJson = JSON.stringify({
-        name: "TCO STUDIO · TCO DIGITAL HUB",
-        short_name: "TCO Studio",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#060b1a",
-        theme_color: "#060b1a",
-        icons: [{ src: "logo-tco-studio.svg", sizes: "any", type: "image/svg+xml" }]
-      }, null, 2);
-
-      const swJs = `const CACHE = "tco-studio-v1";
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html"])));
-});
-self.addEventListener("fetch", e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-});`;
-
-      openModal("Mise en ligne sur GitHub Pages & PWA", `
+      openModal(lang === "fr" ? "Mise en ligne sur GitHub Pages & PWA" : "GitHub Pages & PWA Deployment", `
         <ol>
-          <li>Dans ton dépôt GitHub (ex. <code>Digitalstore</code>), place ce fichier à la racine sous le nom <code>index.html</code>.</li>
+          <li>Dans ton dépôt GitHub (<code>Digitalstore</code>), place <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code> et <code>logo-tco-studio.svg</code> à la racine.</li>
           <li>Va dans <strong>Settings → Pages</strong>, choisis <strong>Deploy from a branch</strong> (<code>main</code> et <code>/ (root)</code>), puis enregistre.</li>
-          <li>Attends 1 à 2 minutes et ouvre l'URL GitHub Pages (pense à faire <code>Ctrl + Shift + R</code> pour vider le cache).</li>
-          <li>Pour activer le mode PWA/hors ligne, télécharge aussi <code>manifest.json</code> et <code>sw.js</code> ci-dessous et ajoute-les au même dossier.</li>
+          <li>Patiente 1 à 2 minutes et ouvre l'URL GitHub Pages (fais <code>Ctrl + Shift + R</code> pour vider le cache).</li>
         </ol>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button type="button" class="btn-buy" style="width:auto;padding:9px 14px" onclick="downloadFile('manifest.json', \`${manifestJson.replace(/`/g, "\\`")}\`, 'application/json')">Télécharger manifest.json</button>
-          <button type="button" class="btn-mini" onclick="downloadFile('sw.js', \`${swJs.replace(/`/g, "\\`")}\`, 'application/javascript')">Télécharger sw.js</button>
+          <button type="button" class="btn-buy" style="width:auto;padding:9px 14px" id="dlManifestBtn">manifest.json</button>
+          <button type="button" class="btn-mini" id="dlSwBtn">sw.js</button>
+          <button type="button" class="btn-mini" id="dlLogoModalBtn">logo-tco-studio.svg</button>
         </div>
       `);
+      document.getElementById("dlManifestBtn").addEventListener("click", () => {
+        downloadFile("manifest.json", MANIFEST_JSON, "application/json");
+      });
+      document.getElementById("dlSwBtn").addEventListener("click", () => {
+        downloadFile("sw.js", SW_JS, "application/javascript");
+      });
+      document.getElementById("dlLogoModalBtn").addEventListener("click", () => {
+        downloadFile("logo-tco-studio.svg", CLEAN_LOGO);
+      });
     }
 
     function applyLanguage() {
+      document.documentElement.lang = lang;
       document.getElementById("heroTitle").textContent = lang === "fr" ? "LA COLLECTION TCO" : "THE TCO COLLECTION";
       document.getElementById("heroSub").textContent = lang === "fr"
         ? "9 guides pratiques & couvertures SVG prêts à l'emploi — TCO Digital Hub (Kigali)."
         : "9 practical guides & clean SVG covers ready to use — TCO Digital Hub (Kigali).";
-      document.getElementById("openGithubBtn").textContent = lang === "fr" ? "Publier sur GitHub Pages & PWA" : "Publish on GitHub Pages & PWA";
+      document.getElementById("openGithubBtn").textContent = lang === "fr" ? "GitHub Pages & PWA" : "GitHub Pages & PWA";
       document.getElementById("fAll").textContent = CAT_LABELS.all[lang];
       document.getElementById("fBiz").textContent = CAT_LABELS.business[lang];
       document.getElementById("fBrand").textContent = CAT_LABELS.brand[lang];
       document.getElementById("fTech").textContent = CAT_LABELS.tech[lang];
       document.getElementById("searchInput").placeholder = lang === "fr" ? "Rechercher un guide..." : "Search a guide...";
       document.getElementById("downloadLogoBtn").textContent = lang === "fr" ? "Logo SVG" : "SVG Logo";
+      document.getElementById("drawerTitle").textContent = lang === "fr" ? "Votre panier" : "Your basket";
+      document.getElementById("waCheckout").textContent = lang === "fr" ? "Commander sur WhatsApp" : "Order via WhatsApp";
+      document.getElementById("mailCheckout").textContent = lang === "fr" ? "Commander par E-mail" : "Order via Email";
+      document.getElementById("ppCheckoutBtn").textContent = lang === "fr" ? "Payer via PayPal" : "Pay via PayPal";
       renderCatalog();
       renderCartDrawer();
       updateCartUI();
     }
+
+    document.getElementById("catalog").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const { action, num } = btn.dataset;
+      const item = ITEMS.find(x => x.n === num);
+      if (!item) return;
+      if (action === "add") addToCart(num, btn);
+      if (action === "detail") openGuideModal(num);
+      if (action === "svg") openSvgModal(num);
+      if (action === "dl") downloadFile(item.slug, buildCoverSvg(item, true));
+    });
+
+    document.getElementById("cartList").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-remove]");
+      if (btn) removeFromCart(btn.dataset.remove);
+    });
 
     document.querySelectorAll(".pill").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -530,8 +652,7 @@ self.addEventListener("fetch", e => {
     });
 
     document.getElementById("downloadLogoBtn").addEventListener("click", () => {
-      const cleanLogo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs><rect width="400" height="120" rx="14" fill="#060b1a"/><polygon points="60,18 94,38 94,78 60,98 26,78 26,38" fill="none" stroke="url(#g)" stroke-width="4"/><text x="60" y="68" font-family="Arial Black,Arial" font-size="26" fill="url(#g)" text-anchor="middle">TCO</text><text x="115" y="56" font-family="Arial Black,Arial" font-size="30" fill="#fff" letter-spacing="3">TCO STUDIO</text><text x="116" y="82" font-family="Arial" font-size="13" fill="#22d3ee" letter-spacing="5">DIGITAL HUB · KIGALI</text></svg>`;
-      downloadFile("logo-tco-studio.svg", cleanLogo);
+      downloadFile("logo-tco-studio.svg", CLEAN_LOGO);
     });
 
     document.getElementById("openCartBtn").addEventListener("click", () => {
@@ -545,6 +666,11 @@ self.addEventListener("fetch", e => {
       if (e.target.id === "drawerBackdrop") document.getElementById("drawerBackdrop").classList.remove("open");
     });
 
+    document.getElementById("ppCheckoutBtn").addEventListener("click", () => {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      openPaypalModal();
+    });
+
     document.getElementById("openGithubBtn").addEventListener("click", openGithubModal);
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     document.getElementById("modalBackdrop").addEventListener("click", e => {
@@ -555,6 +681,12 @@ self.addEventListener("fetch", e => {
       lang = lang === "fr" ? "en" : "fr";
       applyLanguage();
     });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     applyLanguage();
   </script>
