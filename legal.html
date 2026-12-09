@@ -1,106 +1,101 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Informations légales – DigitalStore</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="entete">
-    <nav class="menu conteneur" aria-label="Navigation principale">
-      <a href="index.html" class="logo">Digital<span>Store</span></a>
-      <ul class="liens" style="display:flex">
-        <li><a href="index.html">← Retour à la boutique</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main class="conteneur page-legale">
-    <h1>Informations légales</h1>
-    <p>Modèles à compléter. Les passages en jaune sont à remplacer par tes vraies informations et à adapter aux lois de ton pays. Fais relire ces textes par un professionnel du droit avant de vendre.</p>
-
-    <section id="mentions">
-      <h2>Mentions légales</h2>
-      <p><strong>Éditeur du site :</strong> <span class="a-completer">ton nom ou celui de ta structure</span></p>
-      <p><strong>Contact :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a></p>
-      <p><strong>Adresse :</strong> <span class="a-completer">adresse postale, si la loi de ton pays l'exige</span></p>
-      <p><strong>Hébergeur :</strong> <span class="a-completer">GitHub Pages (GitHub, Inc.) ou ton hébergeur</span></p>
-    </section>
-
-    <section id="cgv">
-      <h2>Conditions de vente</h2>
-      <p><strong>Produits :</strong> eBooks et applications numériques, livrés par lien de téléchargement après paiement.</p>
-      <p><strong>Prix :</strong> affichés en euros, toutes taxes comprises <span class="a-completer">(à vérifier selon ta situation)</span>.</p>
-      <p><strong>Paiement :</strong> par PayPal. DigitalStore ne voit ni ne stocke tes données bancaires.</p>
-      <p><strong>Droit de rétractation :</strong> <span class="a-completer">précise la règle applicable aux contenus numériques dans ton pays</span>.</p>
-      <p><strong>Problème avec une commande :</strong> écris à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
-    </section>
-
-    <section id="confidentialite">
-      <h2>Confidentialité</h2>
-      <p>Ce site enregistre dans ton navigateur ton panier, tes favoris et ton choix de thème (clair ou sombre). Ces données restent sur ton appareil et ne sont pas envoyées à DigitalStore.</p>
-      <p>Le paiement est traité par PayPal, selon sa propre politique de confidentialité.</p>
-      <p>Pour toute question sur tes données : <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a>.</p>
-    </section>
-  </main>
-
-  <footer class="pied">
-    <p class="copyright">© <span id="annee"></span> DigitalStore – Tous droits réservés.</p>
-  </footer>
-  <script>document.getElementById("annee").textContent = new Date().getFullYear();</script>
-</body>
-</html>
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Informations légales — TCO STUDIO · TCO DIGITAL HUB</title>
+  <link rel="icon" type="image/svg+xml" href="./logo-tco-studio.svg">
   <link rel="stylesheet" href="./style.css">
   <style>
-    .legal-wrap { max-width: 820px; margin: 24px auto; padding: 0 20px; }
-    .legal-card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 24px; }
-    .legal-card h2 { color: var(--gold); margin-top: 20px; font-size: 1.15rem; }
-    .legal-card h2:first-child { margin-top: 0; }
-    .legal-card p { color: var(--muted); line-height: 1.65; }
+    .legal-wrap {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 18px;
+    }
+    .legal-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .legal-card h2 {
+      color: var(--gold);
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+    }
+    .legal-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .legal-card p:last-child {
+      margin-bottom: 0;
+    }
+    .legal-card a {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
   <header>
-    <img src="./logo-tco-studio.svg" alt="Logo TCO STUDIO" class="brand-logo-img">
-    <h1>MENTIONS LÉGALES</h1>
+    <img src="./logo-tco-studio.svg" alt="Logo TCO STUDIO · DIGITAL HUB · KIGALI" class="brand-logo-img">
+    <h1>INFORMATIONS LÉGALES</h1>
     <div class="top-badges">
-      <a href="./index.html" class="badge-btn">← Retour au catalogue</a>
+      <a href="./index.html" class="badge-btn">← Retour à la boutique</a>
     </div>
   </header>
 
   <main class="legal-wrap">
-    <section class="legal-card">
-      <h2>Éditeur du catalogue</h2>
+    <section id="mentions" class="legal-card">
+      <h2>Mentions légales</h2>
       <p>
-        <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> — <strong>TCO STUDIO · TCO DIGITAL HUB</strong><br>
-        Adresse : Gisozi after school belge (Kigali), Rwanda<br>
-        Téléphone / WhatsApp : +250796144304<br>
-        E-mail : cholsen62@gmail.com<br>
-        Instagram : @kryslainritch
+        <strong>Éditeur :</strong> TCHIBINDA CHRISLAIN OLSEN (T.C.O) — <strong>TCO Digital Hub / TCO Studio</strong><br>
+        <strong>Adresse :</strong> Gisozi after school belge (Kigali), Rwanda<br>
+        <strong>Téléphone / WhatsApp :</strong> <a href="tel:+250796144304">+250796144304</a><br>
+        <strong>E-mail :</strong> <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a><br>
+        <strong>Instagram :</strong> <a href="https://www.instagram.com/kryslainritch/" target="_blank" rel="noopener">@kryslainritch</a>
       </p>
-
-      <h2>Hébergement &amp; application web</h2>
       <p>
-        Application web statique et PWA publiée via GitHub Pages. Les ressources SVG de la collection et le logo TCO STUDIO sont fournis pour l'usage prévu dans le cadre des guides et visuels du studio.
+        <strong>Hébergement :</strong> GitHub Pages (GitHub, Inc.).
       </p>
+    </section>
 
-      <h2>Données &amp; commandes</h2>
+    <section id="cgv" class="legal-card">
+      <h2>Conditions de vente</h2>
       <p>
-        Le panier est enregistré localement dans le navigateur (<code>localStorage</code>). Les demandes de commande transmises par WhatsApp, e-mail ou PayPal sont traitées directement par l'éditeur.
+        <strong>Produits &amp; services :</strong> eBooks, ouvrages, outils numériques et offres/réservations présentés sur la boutique. Les eBooks débloqués sont accessibles en lecture et téléchargement (<code>.html</code>) après validation de commande.
+      </p>
+      <p>
+        <strong>Paiement :</strong> règlement via PayPal (identifiant marchand <code>#CBWCJUQ5KN9TU</code> / <code>tchibinda.christ@gmail.com</code>) ou suivi direct par e-mail / WhatsApp. Aucune donnée bancaire n'est stockée par le site.
+      </p>
+      <p>
+        <strong>Support &amp; réclamations :</strong> pour toute question ou assistance sur une commande, écrivez à <a href="mailto:cholsen62@gmail.com">cholsen62@gmail.com</a> ou contactez le <a href="tel:+250796144304">+250796144304</a>.
+      </p>
+    </section>
+
+    <section id="confidentialite" class="legal-card">
+      <h2>Confidentialité</h2>
+      <p>
+        Ce site utilise le stockage local du navigateur (<code>localStorage</code>) pour conserver votre panier, vos favoris, vos achats débloqués et vos préférences d'affichage. Ces données restent sur votre appareil.
+      </p>
+      <p>
+        Les informations transmises lors d'une commande par e-mail, WhatsApp ou PayPal sont utilisées uniquement pour traiter votre demande et assurer le suivi.
       </p>
     </section>
   </main>
 
   <footer>
-    <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> · TCO STUDIO · TCO DIGITAL HUB
+    <strong>TCHIBINDA CHRISLAIN OLSEN (T.C.O)</strong> · TCO STUDIO · TCO DIGITAL HUB<br>
+    Tel : +250796144304 · E-mail : cholsen62@gmail.com · Adresse : Gisozi after school belge (Kigali), Rwanda<br>
+    © <span id="annee"></span> TCO Digital Hub / TCO Studio — Tous droits réservés.
   </footer>
+
+  <script>
+    document.getElementById("annee").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
